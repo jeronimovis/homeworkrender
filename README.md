@@ -12,6 +12,8 @@
 <p align="center">
   <a href="https://jeronimovis.github.io/homeworkrender/"><img src="https://img.shields.io/badge/%E2%96%B6%20Open%20HomeworkRender-d64545?style=for-the-badge" alt="Open HomeworkRender" height="44"></a>
   &nbsp;
+  <a href="https://jeronimovis.github.io/homeworkrender/editor.html"><img src="https://img.shields.io/badge/Editor-fdf6e3?style=for-the-badge" alt="Editor" height="44"></a>
+  &nbsp;
   <a href="https://jeronimovis.github.io/homeworkrender/reference.html"><img src="https://img.shields.io/badge/Help%20for%20teachers-22375a?style=for-the-badge" alt="Help for teachers" height="44"></a>
 </p>
 
@@ -55,6 +57,15 @@ Videos, reading texts and vocabulary boxes that an exercise needs come along wit
 </tr>
 </table>
 
+## Edit a homework
+
+The editor changes a homework before or after you send it: fix a word or an answer, add, move or delete exercises, and add videos, pictures, reading texts or a grammar reminder.
+
+- In HomeworkRender, click **Open in the editor**, next to **Preview**. The homework opens in the editor in a new tab.
+- Or open the [editor](https://jeronimovis.github.io/homeworkrender/editor.html) and choose any homework file made with HomeworkRender.
+
+Each part of the homework is a card you can change with a small form or as Markdown. A preview beside the cards changes as you type, and cards with a problem say what to fix. **Save** makes a new homework file.
+
 ## What students get
 
 | | |
@@ -90,10 +101,13 @@ From a LessonRender lesson, the homework can also use true or false, ordering, s
 
 ```
 index.html        the tool
+editor.html       the editor, for changing a homework file
 reference.html    step-by-step help, with drawings of each step
 ```
 
 Everything runs in the browser. The only text that leaves the page is the prompt you paste into an AI chat yourself.
+
+Keep the three files in the same folder: **Open in the editor** opens `editor.html` from there.
 
 If a homework uses audio, video or image files from a LessonRender lesson, keep them in the same folder as the homework file, or put them online together.
 

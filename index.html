@@ -50,6 +50,7 @@ code{font-size:.88em;background:var(--slab);padding:1px 5px;border-radius:4px}
 .brand svg{width:32px;height:32px;display:block;filter:drop-shadow(0 3px 0 var(--tile-edge))}
 .brand i{font-style:normal;color:#ff9a8f}
 .sp{flex:1}
+@media (max-width:420px){.brand > span{display:none}}
 .tool{border:0;border-radius:8px;background:var(--tile);color:var(--tile-ink);box-shadow:0 3px 0 var(--tile-edge);cursor:pointer;height:34px;padding:0 10px;display:flex;align-items:center}
 .tool.help{font-family:var(--ui);font-size:13px;font-weight:800;text-decoration:none}
 .tool:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tile-edge)}
@@ -207,6 +208,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
 <div class="top"><div class="top-in">
   <a class="brand" href="#" aria-label="HomeworkRender"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="var(--tile)"/><text x="32" y="46" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="42" font-weight="700" fill="var(--tile-ink)">H</text><rect x="44" y="48" width="8" height="4" fill="var(--accent)"/></svg><span>Homework<i>Render</i></span></a>
   <span class="sp"></span>
+  <a class="tool help" href="editor.html" title="Open a homework file and change it">Editor</a>
   <a class="tool help" href="reference.html">Help</a>
   <button type="button" class="tool" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">
     <svg class="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
@@ -271,6 +273,9 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
         <div class="field">
           <p class="lbl"><label for="hw-title">Title</label></p>
           <input type="text" id="hw-title">
+          <p class="lbl" style="margin-top:22px"><label for="hw-teacher">Your name (optional)</label></p>
+          <input type="text" id="hw-teacher" class="teacher" placeholder="Full name or alias" autocomplete="name">
+          <p class="note">Shown under the title as “By teacher …”. Leave it blank to leave it out.</p>
           <p class="lbl" style="margin-top:22px">For the student</p>
           <label class="chk"><input type="checkbox" id="o-name" checked><span>Name line</span></label>
           <label class="chk"><input type="checkbox" id="o-date" checked><span>Date line</span></label>
@@ -289,6 +294,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
       <div class="go">
         <button type="button" class="btn big" id="make">Make homework</button>
         <button type="button" class="btn ghost" id="preview">Preview</button>
+        <button type="button" class="btn ghost" id="edit" title="Change, add, move or delete exercises before you save the homework">Open in the editor</button>
         <span class="small" id="go-note"></span>
       </div>
       <div class="box" id="needs" hidden></div>
@@ -387,6 +393,9 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
         <div class="field">
           <p class="lbl"><label for="a-title">Title</label><span class="fl" data-fl="a-title" hidden>from the lesson</span></p>
           <input type="text" id="a-title" placeholder="Leave blank to use the AI’s title">
+          <p class="lbl" style="margin-top:22px"><label for="a-teacher">Your name (optional)</label></p>
+          <input type="text" id="a-teacher" class="teacher" placeholder="Full name or alias" autocomplete="name">
+          <p class="note">Shown under the title as “By teacher …”. Leave it blank to leave it out.</p>
           <p class="lbl" style="margin-top:22px">For the student</p>
           <label class="chk"><input type="checkbox" id="a-name" checked><span>Name line</span></label>
           <label class="chk"><input type="checkbox" id="a-date" checked><span>Date line</span></label>
@@ -401,6 +410,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
       <div class="go">
         <button type="button" class="btn big" id="a-make" disabled>Make homework</button>
         <button type="button" class="btn ghost" id="a-preview" disabled>Preview</button>
+        <button type="button" class="btn ghost" id="a-edit" disabled title="Change, add, move or delete exercises before you save the homework">Open in the editor</button>
         <span class="small" id="a-go-note">Paste and read the AI’s answer first.</span>
       </div>
     </section>
@@ -514,7 +524,7 @@ th{font-family:var(--ui);font-size:13px;font-weight:600;text-transform:uppercase
 /* ===== images ===== */
 figure{margin:0}
 .imgwrap{margin:8px 0 26px}
-.imgwrap.full{max-width:520px}
+.imgwrap.full{max-width:520px;margin-left:auto;margin-right:auto}
 .imgwrap.left,.imgwrap.right{width:42%;max-width:300px;margin-bottom:18px}
 .imgwrap.left{float:left;margin-right:28px}
 .imgwrap.right{float:right;margin-left:28px}
@@ -671,6 +681,8 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
 .key-ex ul{margin:0;padding-left:1.1em;font-family:var(--ui);font-size:14.5px;line-height:1.5}
 .key-ex li{margin:2px 0}
 .made{font-family:var(--ui);font-size:12.5px;letter-spacing:.08em;color:var(--muted);text-align:center;margin:44px 0 0}
+.by{font-family:var(--ui);font-size:16px;color:var(--muted);margin:-8px 0 0}
+.by b{color:var(--ink);font-weight:600}
 /* ===== headline font, numbering ===== */
 .hero h1,.ex-head h2,.ex-num,h3.sub,.r-title,details.fold > summary,.player .label,.key-ex h3,.topbar nav b,.rtext > p:first-of-type:first-letter{font-family:var(--head)}
 .ex-num .z{display:none}
@@ -825,6 +837,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   .hero-in{padding:0 0 8pt!important}
   .kicker{font-size:8pt!important;margin:0 0 4pt!important}
   .hero h1{font-size:19pt!important;line-height:1.15!important;margin:0 auto 4pt!important}
+  .by{font-size:9.5pt;margin:0 0 2pt}
   .who{margin:8pt 0 0;gap:6pt 20pt}
   .who span{font-size:8pt}
   .who input{font-size:10.5pt;padding:1pt 2pt}
@@ -853,7 +866,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   .rtext > p{margin-bottom:6pt}
   .rtext > p:first-of-type:first-letter{color:#000!important;font-size:2.9em}
   .imgwrap,.imgrid{margin:4pt 0 10pt}
-  .imgwrap.full{max-width:60mm}
+  .imgwrap.full{max-width:60mm;margin-left:auto;margin-right:auto}
   .imgwrap.left,.imgwrap.right{max-width:45mm}
   .imgrid{grid-template-columns:repeat(4,1fr);grid-gap:8pt}
   .box-t{font-size:7.5pt;margin:0 0 3pt}
@@ -1431,6 +1444,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     var who = (HW.name ? '<label class="name"><span>' + T.name + '</span><input type="text" autocomplete="name"></label>' : '') +
               (HW.date ? '<label class="date"><span>' + T.date + '</span><input type="text" autocomplete="off"></label>' : '');
     hero.innerHTML = restore('<div class="hero-in"><p class="kicker">' + kicker + '</p><h1>' + inline(title, true) + '</h1>' +
+      (HW.teacher ? '<p class="by">By teacher <b>' + esc(HW.teacher) + '</b></p>' : '') +
       (who ? '<div class="who">' + who + '</div>' : '') + '</div>');
     nav.innerHTML = restore(NAV.map(function (e) { return '<a href="#ex' + e.n + '"><b>' + e.n + '</b>' + (e.title ? inline(e.title, true) : 'Exercise') + '</a>'; }).join(''));
     var graded = buf.join('').indexOf('btn check') > -1;
@@ -1741,6 +1755,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       '*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Georgia,"Times New Roman",serif}' +
       '.w{max-width:820px;margin:0 auto;padding:40px 22px 70px}.k{font:600 12.5px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}' +
       'h1{font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}.who{font:16px system-ui,sans-serif;color:var(--muted);margin:0}.who b{color:var(--ink)}' +
+      '.by{font:16px system-ui,sans-serif;color:var(--muted);margin:-4px 0 10px}.by b{color:var(--ink);font-weight:600}' +
       '.score{font-size:26px;font-weight:700;margin:22px 0 4px}.score small{display:block;font:15px system-ui,sans-serif;color:var(--muted);font-weight:400;margin-top:4px}' +
       'header{border-bottom:4px double var(--ink);padding-bottom:22px;margin-bottom:10px}' +
       'section{padding-top:30px}h2{display:flex;align-items:baseline;gap:12px;font-size:23px;margin:0 0 4px;border-top:1px solid var(--ink);padding-top:14px}h2 .n{color:var(--accent);font-weight:400}h2 .sc{margin-left:auto;font:700 15px system-ui,sans-serif}' +
@@ -1758,6 +1773,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       '<title>' + esc(T.r_title + ': ' + title.replace(/[*`]/g, '') + (name ? ' – ' + name : '')) + '</title>\n<style>' + css + '</style>\n</head>\n<body>\n' +
       '<button class="tb" type="button" onclick="var r=document.documentElement;r.setAttribute(\'data-theme\',r.getAttribute(\'data-theme\')===\'dark\'?\'light\':\'dark\')">' + T.r_theme + '</button>\n' +
       '<div class="w"><header><p class="k">' + esc(T.r_title) + (HW.level ? ' · ' + esc(HW.level) : '') + '</p><h1>' + esc(title.replace(/[*`]/g, '')) + '</h1>' +
+      (HW.teacher ? '<p class="by">By teacher <b>' + esc(HW.teacher) + '</b></p>' : '') +
       (name || date ? '<p class="who">' + (name ? '<b>' + esc(name) + '</b>' : '') + (name && date ? ' · ' : '') + esc(date || '') + '</p>' : '') +
       (all ? '<p class="score">' + T.r_score + ': ' + allOk + ' / ' + all + ' (' + pct + '%)' +
         (firstAll ? '<small>' + T.r_firstCheck + ': ' + firstOk + ' / ' + firstAll + '</small>' : '') + '</p>' : '') + '</header>' +
@@ -2103,7 +2119,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       if (count && timed < count) line += ' (' + (count - timed) + ' without a time)';
     }
     $('total').textContent = line; $('total').classList.toggle('none', !count && !writing);
-    $('make').disabled = $('preview').disabled = !count && !writing;
+    $('make').disabled = $('preview').disabled = $('edit').disabled = !count && !writing;
     $('go-note').textContent = count || writing ? line : '';
     var fl = Object.keys(files), box = [];
     if (fl.length) box.push('<p><b>Files this homework uses:</b> ' + fl.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') +
@@ -2163,7 +2179,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   }
   function homeworkHtml(o) {
     var look = FONTS[o.look] ? o.look : 'academic', title = o.title;
-    var data = { title: title, level: o.level, key: o.key, show: o.show, name: o.name, date: o.date, text: o.text, lang: o.lang };
+    var data = { title: title, teacher: teacherName(), level: o.level, key: o.key, show: o.show, name: o.name, date: o.date, text: o.text, lang: o.lang };
     var json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     var S = 'script';
     return '<!doctype html>\n<html lang="' + (o.lang === 'es' ? 'es' : 'en') + '" data-theme="light" data-style="' + look + '">\n<head>\n<meta charset="utf-8">\n' +
@@ -2183,14 +2199,27 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       '</div></div></div>\n<header class="hero" id="hero"></header>\n<main id="app"></main>\n<footer id="foot"></footer>\n' +
       '<' + S + '>window.HW = ' + json + ';</' + S + '>\n<' + S + '>\n' + $('hw-js').textContent.trim() + '\n</' + S + '>\n</body>\n</html>\n';
   }
+  /* ---------- teacher's name: one value for both modes, kept on this device ---------- */
+  function teacherName() { return $('hw-teacher').value.replace(/\s+/g, ' ').trim(); }
+  (function () {
+    var saved = ''; try { saved = localStorage.getItem('hr-teacher') || ''; } catch (e) {}
+    $('hw-teacher').value = $('a-teacher').value = saved;
+    ['hw-teacher', 'a-teacher'].forEach(function (id) {
+      $(id).addEventListener('input', function () {
+        var v = this.value, other = $(id === 'hw-teacher' ? 'a-teacher' : 'hw-teacher');
+        other.value = v;
+        try { if (v.trim()) localStorage.setItem('hr-teacher', v); else localStorage.removeItem('hr-teacher'); } catch (e) {}
+      });
+    });
+  })();
   function slug(s) {
     s = String(s).toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
     return s.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'homework';
   }
+  function fileName(o) { var name = slug(o.title); return (/homework/.test(name) ? name : name + '-homework') + '.html'; }
   function download(o) {
     var blob = new Blob([homeworkHtml(o)], { type: 'text/html' }), a = document.createElement('a');
-    var name = slug(o.title);
-    a.href = URL.createObjectURL(blob); a.download = (/homework/.test(name) ? name : name + '-homework') + '.html';
+    a.href = URL.createObjectURL(blob); a.download = fileName(o);
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
@@ -2199,8 +2228,21 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     var w = window.open(url, '_blank');
     if (!w) location.href = url;
   }
+  // The editor opens in a new tab and says it's ready; then this page sends it the homework. Nothing is downloaded.
+  function toEditor(o, note) {
+    var html = homeworkHtml(o), name = fileName(o), w = null;
+    function onMsg(e) {
+      if (!w || e.source !== w || !e.data || e.data.type !== 'hr-editor-ready') return;
+      window.removeEventListener('message', onMsg);
+      w.postMessage({ type: 'hr-homework', html: html, name: name }, '*');
+    }
+    window.addEventListener('message', onMsg);
+    w = window.open('editor.html', '_blank');
+    if (!w) { window.removeEventListener('message', onMsg); $(note).textContent = 'The browser blocked the new tab. Allow pop-ups for this page and try again.'; }
+  }
   $('make').addEventListener('click', function () { download(lessonOpts()); });
   $('preview').addEventListener('click', function () { preview(lessonOpts()); });
+  $('edit').addEventListener('click', function () { toEditor(lessonOpts(), 'go-note'); });
 
   /* ---------- modes ---------- */
   function setMode(m) {
@@ -2636,7 +2678,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     aiButtons();
   }
   function aiButtons() {
-    $('a-make').disabled = $('a-preview').disabled = !AI;
+    $('a-make').disabled = $('a-preview').disabled = $('a-edit').disabled = !AI;
     $('a-go-note').textContent = AI ? '' : 'Paste and read the AI’s answer first.';
   }
   function aiOpts() {
@@ -2648,6 +2690,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   $('a-json').addEventListener('paste', function () { setTimeout(readAnswer, 0); });
   $('a-make').addEventListener('click', function () { if (AI) download(aiOpts()); });
   $('a-preview').addEventListener('click', function () { if (AI) preview(aiOpts()); });
+  $('a-edit').addEventListener('click', function () { if (AI) toEditor(aiOpts(), 'a-go-note'); });
 
 
   /* ---------- loading ---------- */
