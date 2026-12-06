@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/homeworkrender-logo-dark.svg">
-    <img src="assets/homeworkrender-logo-light.svg" alt="HomeworkRender" width="440">
+    <img src="assets/homeworkrender-logo-light.svg" alt="HomeworkRender" width="300">
   </picture>
 </p>
 
