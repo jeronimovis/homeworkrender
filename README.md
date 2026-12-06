@@ -1,63 +1,138 @@
-# HomeworkRender
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/homeworkrender-logo-dark.png">
+    <img src="assets/homeworkrender-logo-light.png" alt="HomeworkRender" width="440">
+  </picture>
+</p>
 
-HomeworkRender makes self-correcting homework for students of English.
+<p align="center"><b>Self-correcting homework for students of English, in one HTML file.</b></p>
 
-The teacher downloads one `.html` file and sends it to the students, for example on WhatsApp. Students open it on a phone or a computer, do the exercises, and the page checks their answers. When they finish, they send their results back to the teacher.
+<p align="center">
+  <img src="https://img.shields.io/badge/for-English%20teachers-d64545" alt="For English teachers">
+  <img src="https://img.shields.io/badge/levels-A1%20to%20C2-22375a" alt="Levels A1 to C2">
+  <img src="https://img.shields.io/badge/works%20on-phones%20and%20computers-2a9d8f" alt="Works on phones and computers">
+  <img src="https://img.shields.io/badge/install-none-c4b58c" alt="Nothing to install">
+</p>
 
-It is a sibling of [LessonRender](https://github.com/jeronimovis/lessonrender), which renders interactive lessons from a `data.md` file.
+<p align="center">
+  <a href="index.html"><b>Open the tool</b></a> ·
+  <a href="reference.html"><b>Help for teachers</b></a> ·
+  <a href="https://github.com/jeronimovis/lessonrender">LessonRender</a>
+</p>
 
-**Open the tool:** `index.html` · **Help for teachers:** `reference.html`
+---
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["✏️ Describe the homework"] --> B["📋 Copy the prompt"]
+    B --> C["🤖 Paste it into a free AI chat"]
+    C --> D["📥 Paste the AI's answer"]
+    L["📄 LessonRender lesson"] --> E["☑️ Tick exercises"]
+    D --> F["⬇️ Download one .html file"]
+    E --> F
+    F --> G["📱 Students do it and send their results"]
+```
+
+The teacher makes the homework in a few minutes and sends one file, for example on WhatsApp. Students open it on a phone or a computer, and the page checks their answers.
 
 ## Two ways to make homework
 
-### 1. Write new exercises
+<table>
+<tr>
+<td width="50%" valign="top">
 
-A free AI writes the exercises.
+### ✏️ Write new exercises
 
-1. **Describe the homework:** level, focus, topic, words or grammar to include, exercise types and number of exercises. You can paste your own material, such as an article or an exercise, or start from a LessonRender lesson.
-2. **Copy the prompt** and paste it into a free AI chat: Gemini, ChatGPT, Claude, DeepSeek, Copilot or Grok. Each AI button copies the prompt and opens that AI.
-3. **Paste the AI's answer** back into the page. The page reads it and lists anything it had to leave out or that needs checking.
-4. **Make homework:** choose a title, a look and the extras, then download the file.
+A free AI writes them: Gemini, ChatGPT, Claude, DeepSeek, Copilot or Grok.
 
-The AI can write gap fills (with or without a word bank), multiple choice, matching, error correction, sentence transformations and a short writing task. It can also add a grammar reminder at the top.
+1. Choose the level, focus, topic and exercise types.
+2. Copy the prompt into the AI chat.
+3. Paste the AI's answer back.
+4. Download the homework.
 
-**Starting from a LessonRender lesson:** the page fills in the form from the lesson and gives the AI the lesson's texts, video transcripts, vocabulary, class sentences and discussion questions. The AI writes new items with the same language. It can also write listening exercises about the lesson's video clips. If you choose a different level, the AI adapts the material.
+Start from scratch, from your own text, from a photo of a book, or from a LessonRender lesson you taught.
 
-### 2. Reuse LessonRender exercises
+</td>
+<td width="50%" valign="top">
 
-Pick exercises from a LessonRender lesson file. This takes a few seconds and uses no AI.
+### ☑️ Reuse LessonRender exercises
 
-1. Open a LessonRender `data.md` file.
-2. Tick the exercises you want, or press **Pick for me** and choose how many. Pick for me chooses exercises that check themselves, covers listening, vocabulary and grammar, and leaves out pair and group work.
-3. Make the homework. If an exercise needs a video, reading text or vocabulary box from an earlier exercise, it comes along.
+Pick exercises from a LessonRender lesson. Ready in seconds, with no AI.
+
+1. Open the lesson's `data.md` file.
+2. Press **Pick for me**, or tick exercises by hand.
+3. Download the homework.
+
+Videos, reading texts and vocabulary boxes that an exercise needs come along with it.
+
+</td>
+</tr>
+</table>
 
 ## What students get
 
-- Exercises that check themselves, one by one or all at once. Capital letters, accents and a final full stop don't count.
-- A name line and a date line.
-- Answers saved on the device, so students can close the page and come back later.
-- Videos: online, the clip plays inside the page. Opened from a phone, students see a picture of the video and a note such as "Watch from 1:53 to 2:20", and YouTube opens at the right second.
-- **Send my answers to my teacher:** makes a results page with the score, the score at the first check, each answer marked right or wrong, and the writing in full. On a phone it opens the share menu; on a computer it downloads.
-- Optional: a "Show answers" button and an answer key at the end.
-- Spanish instructions and buttons for A1 and A2.
-- Four looks (Academic, Editorial, Concrete, Notebook), each with light and dark themes.
-- A print version for paper copies.
+| | |
+|---|---|
+| ✅ **Checks itself** | Per exercise or all at once. Capital letters, accents and a final full stop don't count. |
+| 💾 **Saves answers** | Students can close the page and come back later on the same device. |
+| 📤 **Sends results** | One button opens the share menu on a phone, or downloads the results on a computer. |
+| ▶️ **Plays clips** | YouTube clips play inside the page online. From a file, YouTube opens at the right second. |
+| 🖨️ **Prints** | Compact worksheets, with gaps as lines and writing boxes as ruled lines. |
+| 🇦🇷 **Speaks Spanish** | Instructions and buttons in Spanish for A1 and A2. |
+| 🌗 **Light and dark** | Every page has both themes. |
+
+## Exercise types
+
+| Type | Students… |
+|---|---|
+| Gap fill | type the missing words, with or without a word bank |
+| Multiple choice | choose one of three or four options |
+| Matching | match 5 to 8 pairs |
+| Error correction | rewrite a sentence with one mistake |
+| Sentence transformation | complete a sentence with the same meaning, using a key word |
+| Short writing task | write a text of a set length, with a word counter |
+
+From a LessonRender lesson, the homework can also use true or false, ordering, sorting, short answers, odd one out and open answers.
+
+## Four looks
+
+| Academic | Editorial | Concrete | Notebook |
+|:---:|:---:|:---:|:---:|
+| Journal, quiet serif | Magazine, warm paper | Modern, bold | Playful, ruled paper |
 
 ## Files
 
-| File | What it is |
-|---|---|
-| `index.html` | The tool. |
-| `reference.html` | Step-by-step help for teachers, with drawings of each step. |
+```
+index.html        the tool
+reference.html    step-by-step help, with drawings of each step
+```
 
-Everything runs in the browser. No data leaves the page, apart from the prompt you paste into an AI chat yourself.
+Everything runs in the browser. The only text that leaves the page is the prompt you paste into an AI chat yourself.
 
-If the homework uses audio, video or image files from a LessonRender lesson, put them in the same folder as the homework file, or put the homework and the files online together.
+If a homework uses audio, video or image files from a LessonRender lesson, keep them in the same folder as the homework file, or put them online together.
 
-## Hosting
+## Family
 
-The tool works from a folder on your computer or online, for example on GitHub Pages. Homework files work the same way: send the file, or put it online so YouTube videos play inside the page.
+<table>
+<tr>
+<td><b>LessonRender</b></td><td>Interactive lessons from a <code>data.md</code> file. <a href="https://github.com/jeronimovis/lessonrender">Repo</a></td>
+</tr>
+<tr>
+<td><b>Word Dealer</b></td><td>Word games for class, written by a free AI.</td>
+</tr>
+<tr>
+<td><b>HomeworkRender</b></td><td>Self-correcting homework.</td>
+</tr>
+</table>
 
-## Author
+---
 
-Jerónimo Visñovezky · [jeronimov.org](https://jeronimov.org)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/homeworkrender-icon-dark.png">
+    <img src="assets/homeworkrender-icon-light.png" alt="" width="40">
+  </picture><br>
+  Made by Jerónimo Visñovezky · <a href="https://jeronimov.org">jeronimov.org</a>
+</p>
