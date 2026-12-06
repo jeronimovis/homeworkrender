@@ -7,33 +7,17 @@
 
 <p align="center"><b>Self-correcting homework for students of English, in one HTML file.</b></p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/for-English%20teachers-d64545" alt="For English teachers">
-  <img src="https://img.shields.io/badge/levels-A1%20to%20C2-22375a" alt="Levels A1 to C2">
-  <img src="https://img.shields.io/badge/works%20on-phones%20and%20computers-2a9d8f" alt="Works on phones and computers">
-  <img src="https://img.shields.io/badge/install-none-c4b58c" alt="Nothing to install">
-</p>
+<p align="center">For English teachers · levels A1 to C2 · works on phones and computers · nothing to install</p>
 
 <p align="center">
-  <a href="index.html"><b>Open the tool</b></a> ·
-  <a href="reference.html"><b>Help for teachers</b></a> ·
-  <a href="https://github.com/jeronimovis/lessonrender">LessonRender</a>
+  <a href="https://jeronimovis.github.io/homeworkrender/"><img src="https://img.shields.io/badge/%E2%96%B6%20Open%20HomeworkRender-d64545?style=for-the-badge" alt="Open HomeworkRender" height="44"></a>
+  &nbsp;
+  <a href="https://jeronimovis.github.io/homeworkrender/reference.html"><img src="https://img.shields.io/badge/Help%20for%20teachers-22375a?style=for-the-badge" alt="Help for teachers" height="44"></a>
 </p>
+
+<p align="center">A sibling of <a href="https://github.com/jeronimovis/lessonrender">LessonRender</a></p>
 
 ---
-
-## How it works
-
-```mermaid
-flowchart LR
-    A["✏️ Describe the homework"] --> B["📋 Copy the prompt"]
-    B --> C["🤖 Paste it into a free AI chat"]
-    C --> D["📥 Paste the AI's answer"]
-    L["📄 LessonRender lesson"] --> E["☑️ Tick exercises"]
-    D --> F["⬇️ Download one .html file"]
-    E --> F
-    F --> G["📱 Students do it and send their results"]
-```
 
 The teacher makes the homework in a few minutes and sends one file, for example on WhatsApp. Students open it on a phone or a computer, and the page checks their answers.
 
