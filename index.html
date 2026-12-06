@@ -988,8 +988,8 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   function norm(s) {
     s = String(s).toLowerCase();
     if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-    return s.replace(/[‘’ʼ`]/g, "'").replace(/[“”]/g, '"').replace(/[‐-—]/g, '-')
-            .replace(/\s+/g, ' ').trim().replace(/[.!?,;:]+$/, '').trim();
+    return s.replace(/[‘’ʼ`]/g, "'").replace(/[“”]/g, '"').replace(/[‐-—-]/g, ' ')   // hyphens count as spaces
+            .replace(/[.!?,;:"]+/g, ' ').replace(/\s+/g, ' ').trim();   // punctuation doesn't count
   }
   function shuffle(a) {
     var b = a.slice(), tries = 0, same;
@@ -2326,7 +2326,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       P.push($('a-s-new').checked
         ? 'Write new items. Do not copy the sentences of the class exercises: students have already done them. Use the same words, grammar, texts and transcripts in new sentences, in exercise types that suit them.'
         : 'You may reuse sentences from the class exercises, but change the exercise type or the way each item is asked, so students do not repeat the class exercises exactly.');
-      if (clipsOn()) P.push('Students can watch the clips again. To write a listening exercise about a clip, add "clip" with its number to that exercise, for example "clip": 1. Ask about specific details that students can hear in that clip, and make every answer findable in that clip\'s words alone. Do not copy whole lines of the transcript into the exercise.');
+      if (clipsOn()) P.push('Students can watch the clips again. To write a listening exercise about a clip, add "clip" with its number to that exercise, for example "clip": 1. In "title" and "instructions", don\'t number the clip: write "the video" or "the recording". Ask about specific details that students can hear in that clip, and make every answer findable in that clip\'s words alone. Do not copy whole lines of the transcript into the exercise.');
       P.push('"""', srcText(), '"""');
     }
     P.push('', 'If an image is attached to this message, transcribe it and use it as source material, in the same way as pasted text.');
@@ -2584,6 +2584,15 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     match: 'matching', matching: 'matching', errorcorrection: 'error_correction', errors: 'error_correction', correction: 'error_correction',
     transformation: 'transformation', transformations: 'transformation', sentencetransformation: 'transformation', keywordtransformation: 'transformation',
     writing: 'writing', shortwriting: 'writing', shortwritingtask: 'writing', write: 'writing' };
+  // The AI numbers the clips; the player shows the lesson's own label. Make the instructions use the label.
+  function clipWords(t, clip) {
+    if (!clip) return t;
+    var video = YT.test(clip.src) || VIDEO_FILE.test(clip.src);
+    var name = String(clip.label || '').split(/\s+[–—-]\s+|:\s/)[0].trim() || (video ? 'the video' : 'the recording');
+    t = t.replace(/\b(clip|video|recording|extract)\s*(no\.?|number|#)?\s*\d+\b/gi, name);
+    if (video) t = t.replace(/\bListen to\b/g, 'Watch').replace(/\blisten to\b/g, 'watch');
+    return t;
+  }
   function aiToText(j) {
     var es = $('a-lang').value === 'es' && spanishOK(), out = [], warns = [], files = [], items = 0, mins = 0, count = 0;
     var own = $('a-rem-own').value.trim(), r = j.reminder;
@@ -2643,9 +2652,9 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       if (type === 'matching') { if (k < 2) { warns.push(where + ' needs at least two pairs, left out.'); return; } body = ['[match]'].concat(body, ['[/match]']); }
       if (type === 'gap_fill' && e.word_bank) body = ['[bank]'].concat(body, ['[/bank]']);
       var m = parseInt(e.minutes, 10) || 0; mins += m; items += k; count++;
-      out.push('## ' + (line(e.title) || 'Exercise') + (m ? ' | ' + m + ' min' : ''), '> ' + (plain(e.instructions) || '…'), '');
+      var clip = e.clip != null && SRC ? SRC.sum.clips[(parseInt(e.clip, 10) || 0) - 1] : null;
+      out.push('## ' + clipWords(line(e.title) || 'Exercise', clip) + (m ? ' | ' + m + ' min' : ''), '> ' + (clipWords(plain(e.instructions), clip) || '…'), '');
       if (e.clip != null) {
-        var clip = SRC && SRC.sum.clips[(parseInt(e.clip, 10) || 0) - 1];
         if (clip) { out.push(clip.line, ''); if (!YT.test(clip.src) && !/^https?:/i.test(clip.src) && files.indexOf(clip.src) < 0) files.push(clip.src); }
         else warns.push(where + ': clip ' + one(e.clip) + ' is not in the source lesson, so the exercise has no video.');
       }
