@@ -152,7 +152,7 @@ select:focus,input[type=text]:focus,textarea:focus{border-color:var(--accent);bo
 /* options */
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
 @media (max-width:640px){.opts{grid-template-columns:1fr}}
-.field > p.lbl,.srcles .lbl{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 8px}
+.field > p.lbl{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 8px}
 .field input[type=text]{width:100%}
 .chk{display:flex;align-items:flex-start;gap:10px;font-size:15.5px;line-height:1.45;margin:0 0 10px;cursor:pointer}
 .chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
@@ -162,7 +162,7 @@ select:focus,input[type=text]:focus,textarea:focus{border-color:var(--accent);bo
 .types .chk{align-items:center;gap:8px;margin:0;font-weight:700;font-size:15px;padding:6px 12px;border:2px solid var(--rule);border-radius:8px;background:var(--field)}
 .types .chk input{margin:0;width:17px;height:17px}
 .types .chk:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--field))}
-.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media (max-width:640px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .look{position:relative;display:block;border:2px solid var(--rule);border-radius:8px;background:var(--field);cursor:pointer;text-align:left;padding:0;overflow:hidden}
 .look input{position:absolute;opacity:0;pointer-events:none}
@@ -177,18 +177,12 @@ select:focus,input[type=text]:focus,textarea:focus{border-color:var(--accent);bo
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:30px 0 0;padding-top:22px;border-top:2px dashed var(--rule)}
 .box{font-size:14.5px;line-height:1.55;background:var(--slab);border-left:5px solid var(--accent);border-radius:8px;padding:12px 16px;margin:20px 0 0}
 .box p{margin:0 0 6px}.box p:last-child{margin:0}
+.box ul{margin:0 0 6px;padding-left:1.2em}
 .field select{width:100%}
 .field textarea{min-height:90px;font-family:var(--font);font-size:16px;margin:0}
 .field textarea.tall{min-height:150px}
 .field .note{font-size:13.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
 .full{grid-column:1/-1}
-.fl{display:inline-block;margin-left:10px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:0 8px;vertical-align:1px}
-.srcles{margin:16px 0 0;padding:16px 18px;border:2px dashed var(--slab-deep);border-radius:10px;background:var(--slab)}
-.srcles.over{border-color:var(--accent);background:var(--accent-soft)}
-.srcles .btn{margin:0 8px 6px 0}
-.srcles .note{font-size:13.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
-.srcles .filled{color:var(--ink);font-size:14.5px}
-.srcles .st{font-family:var(--head);font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0}
 .err .btn{margin:8px 8px 0 0;font-size:14px;padding:7px 13px}
 .ais{display:flex;flex-wrap:wrap;gap:8px}
 .ais .btn{text-decoration:none;font-size:14px;padding:5px 12px;background:var(--slab);color:var(--ink);border:2px solid transparent;border-radius:6px;box-shadow:none}
@@ -202,6 +196,14 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
 .status ul{margin:6px 0 0;padding-left:1.2em;color:var(--muted);font-size:14px}
 #a-json{min-height:170px}
 .made{font-size:13px;letter-spacing:.06em;color:var(--hd-muted);text-align:center;margin:56px 0 0}
+.mixrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:0 0 18px}
+.mixrow .chk{margin:0;flex:1;min-width:240px}
+.list-h{font-family:var(--head);font-size:21px;font-weight:600;letter-spacing:-.01em;margin:28px 0 4px}
+.card .num.plus{font-size:26px}
+.shuf{font-family:var(--ui);font-size:13px;font-weight:800;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+.shuf:hover{border-color:var(--accent)}
+.shuf:disabled{opacity:.35;cursor:default;border-color:var(--rule)}
+.ver{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -223,8 +225,8 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
   </header>
 
   <div class="modes" role="tablist">
-    <button type="button" role="tab" id="t-ai" aria-selected="true">Write new exercises<small>A free AI writes them. Start from scratch or from a LessonRender lesson.</small></button>
-    <button type="button" role="tab" id="t-lesson" aria-selected="false">Reuse LessonRender exercises<small>Pick exercises from a LessonRender lesson file. Ready in seconds, no AI.</small></button>
+    <button type="button" role="tab" id="t-ai" aria-selected="true">Write new exercises<small>A free AI writes them, from scratch or from your own material.</small></button>
+    <button type="button" role="tab" id="t-lesson" aria-selected="false">Reuse LessonRender exercises<small>Reuse a LessonRender lesson and build new exercises from it. Ready in seconds, no AI.</small></button>
   </div>
 
   <div id="lessonmode" hidden>
@@ -264,7 +266,16 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
 
     <section class="part">
       <h3><span>2</span>Exercises</h3>
+      <div class="mixrow">
+        <button type="button" class="btn big" id="reshuffle">↻ Reshuffle all</button>
+        <label class="chk"><input type="checkbox" id="o-mix" checked><span>Mix the class exercises<small>Items in a new order, and the right answer of each multiple-choice question in a new position. Untick to keep them exactly as in the lesson.</small></span></label>
+      </div>
       <div class="list" id="list"></div>
+      <div id="auto-wrap" hidden>
+        <p class="list-h">New exercises built from the lesson</p>
+        <p class="hint" style="margin:0 0 12px">Made from your transcripts, texts, vocabulary and the gaps you marked. A new gap is always one word from the lesson; your own gaps of one or two words come as you wrote them.</p>
+        <div class="list" id="alist"></div>
+      </div>
     </section>
 
     <section class="part">
@@ -306,52 +317,25 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
   <div id="aimode">
     <section class="part" style="margin-top:0">
       <h3><span>1</span>Describe the homework</h3>
-      <p class="lbl" style="font-size:14px;font-weight:800;margin:0 0 8px">Start from a LessonRender lesson (optional)</p>
-          <div class="srcles" style="margin:0 0 26px">
-            <div id="a-s-none">
-              <button type="button" class="btn ghost" id="a-s-add">Add a LessonRender file (.md)</button>
-              <button type="button" class="btn ghost" id="a-s-use" hidden></button>
-              <p class="note">The AI works from the lesson’s texts, video transcripts, vocabulary and class exercises, and the form below is filled in for you. You can also drag the file here.</p>
-              <p class="note">Only for lessons made with LessonRender. For your own material, such as a Word file, a PDF or a worksheet, paste its text in Source material below, or attach a photo of it to your AI chat.</p>
-              <div class="err" id="a-s-err" hidden></div>
-            </div>
-            <div id="a-s-card" hidden>
-              <p class="kicker" style="margin:0 0 6px">LessonRender lesson</p>
-              <p class="st" id="a-s-title"></p>
-              <p class="note" id="a-s-meta" style="margin:2px 0 6px"></p>
-              <p class="note filled" id="a-s-filled"></p>
-              <p class="lbl">Give the AI</p>
-              <div class="types">
-                <label class="chk"><input type="checkbox" id="a-s-texts"><span>Reading texts</span></label>
-                <label class="chk"><input type="checkbox" id="a-s-clips"><span>Video and audio transcripts</span></label>
-                <label class="chk"><input type="checkbox" id="a-s-vocab"><span>Vocabulary</span></label>
-                <label class="chk"><input type="checkbox" id="a-s-items"><span>Sentences from the class exercises</span></label>
-                <label class="chk"><input type="checkbox" id="a-s-disc"><span>Discussion questions</span></label>
-              </div>
-              <label class="chk" style="margin-top:8px"><input type="checkbox" id="a-s-new" checked><span>Write new items<small>The AI uses the same language and material but doesn’t copy the class exercises. Untick it to let the AI reuse class sentences in a different exercise type.</small></span></label>
-              <p class="note" id="a-s-len" hidden></p>
-              <p style="margin:12px 0 0"><button type="button" class="btn ghost" id="a-s-reset">Reset the form to the lesson</button><button type="button" class="btn ghost" id="a-s-remove">Remove the lesson</button></p>
-            </div>
-            <input type="file" id="a-s-fi" accept=".md,.txt,.markdown,text/plain,text/markdown" hidden>
-          </div>
       <div class="opts">
-        <div class="field"><p class="lbl"><label for="a-level">Level</label><span class="fl" data-fl="a-level" hidden>from the lesson</span></p>
-          <select id="a-level"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
-          <p class="note" id="a-lev-note" hidden></p></div>
-        <div class="field"><p class="lbl"><label for="a-focus">Focus</label><span class="fl" data-fl="a-focus" hidden>from the lesson</span></p>
+        <div class="field"><p class="lbl"><label for="a-level">Level</label></p>
+          <select id="a-level"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+        <div class="field"><p class="lbl"><label for="a-focus">Focus</label></p>
           <select id="a-focus"><option value="grammar">Grammar</option><option value="vocabulary">Vocabulary</option><option value="mix" selected>A mix of grammar and vocabulary</option></select></div>
-        <div class="field full"><p class="lbl"><label for="a-topic">Topic</label><span class="fl" data-fl="a-topic" hidden>from the lesson</span></p>
+        <div class="field full"><p class="lbl"><label for="a-topic">Topic</label></p>
           <input type="text" id="a-topic" placeholder="e.g. Present perfect for life experiences, or Food and cooking"></div>
         <div class="field full"><p class="lbl"><label for="a-must">Must include</label></p>
           <textarea id="a-must" placeholder="Anything the exercises have to contain, e.g. the words since and for, or questions about travel"></textarea></div>
         <div class="field full"><p class="lbl"><label for="a-src">Source material (optional)</label></p>
           <textarea id="a-src" class="tall" placeholder="Paste any text: an article, grammar rules or an exercise from your own lessons"></textarea>
           <p class="note">The AI builds the exercises from this text, for example by taking verbs or examples from it. A pasted exercise goes into the homework. If it is incomplete or has mistakes, the AI completes or corrects it first.</p>
+          <p class="note">For <b>Reading comprehension</b>, the homework shows this text exactly as you pasted it, and the AI writes only the questions. With no text here, the AI writes a short text on the topic.</p>
+          <label class="chk" style="margin-top:10px"><input type="checkbox" id="a-adapt"><span>Let the AI adapt the text for reading comprehension<small>Use it when the text is above the level of the homework, or when you pasted only part of it. The AI simplifies or completes it, and the homework shows the AI’s version.</small></span></label>
 </div>
-        <div class="field full"><p class="lbl">Exercise types<span class="fl" data-fl="a-types" hidden>from the lesson</span></p>
+        <div class="field full"><p class="lbl">Exercise types</p>
           <div class="types" id="a-types"></div>
           <p class="note">Leave blank to let the AI decide.</p></div>
-        <div class="field"><p class="lbl"><label for="a-n">Number of exercises</label><span class="fl" data-fl="a-n" hidden>from the lesson</span></p>
+        <div class="field"><p class="lbl"><label for="a-n">Number of exercises</label></p>
           <select id="a-n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
         <div class="field"><p class="lbl"><label for="a-lang">Instruction language</label></p>
           <select id="a-lang"><option value="en">English</option><option value="es">Spanish</option></select>
@@ -391,7 +375,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
       <h3><span>4</span>Make homework</h3>
       <div class="opts">
         <div class="field">
-          <p class="lbl"><label for="a-title">Title</label><span class="fl" data-fl="a-title" hidden>from the lesson</span></p>
+          <p class="lbl"><label for="a-title">Title</label></p>
           <input type="text" id="a-title" placeholder="Leave blank to use the AI’s title">
           <p class="lbl" style="margin-top:22px"><label for="a-teacher">Your name (optional)</label></p>
           <input type="text" id="a-teacher" class="teacher" placeholder="Full name or alias" autocomplete="name">
@@ -405,7 +389,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
           <label class="chk"><input type="checkbox" id="a-show"><span>“Show answers” button<small>Students can see the correct answers of each exercise after trying.</small></span></label>
           <label class="chk"><input type="checkbox" id="a-key"><span>Add the answer key<small>For printed copies. It goes at the end, on its own page.</small></span></label>
         </div>
-        <div class="field full"><p class="lbl">Look<span class="fl" data-fl="a-looks" hidden>from the lesson</span></p><div class="looks" id="a-looks"></div></div>
+        <div class="field full"><p class="lbl">Look</p><div class="looks" id="a-looks"></div></div>
       </div>
       <div class="go">
         <button type="button" class="btn big" id="a-make" disabled>Make homework</button>
@@ -514,7 +498,7 @@ th{font-family:var(--ui);font-size:13px;font-weight:600;text-transform:uppercase
 .r-title{font-size:clamp(25px,3.3vw,33px);line-height:1.15;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
 .r-source{font-family:var(--ui);font-size:13.5px;color:var(--muted);margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
 .r-title + .rtext{border-top:1px solid var(--rule);padding-top:18px}
-.rtext{font-size:1.04em;line-height:1.72}
+.rtext{font-size:1.04em;line-height:1.72;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 .rtext > p{margin-bottom:16px}
 .rtext > p:first-of-type:first-letter{float:left;font-size:4.15em;line-height:.8;font-weight:600;margin:.07em .09em 0 -.02em;color:var(--cap)}
 .reading.numbered .rtext{counter-reset:para}
@@ -822,6 +806,260 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
 .allcheck .total{font-size:17px;font-weight:700}
 .allcheck .savenote{flex-basis:100%;margin:2px 0 0;font-size:13.5px;color:var(--muted)}
 @media (min-width:641px){.allcheck{margin-left:120px}:root[data-style=academic] .allcheck{margin-left:88px}}
+/* ===== future: sci-fi interface, sans serif ===== */
+:root[data-style=future]{
+  --paper:#f3f6fb; --slab:#e8eef7; --slab-deep:#b9c6da; --ink:#0d1526; --muted:#56647d; --rule:#d3dcea;
+  --accent:#0057ff; --accent-soft:#e3ecff; --accent2:#d4119a; --field:#ffffff; --grid:rgba(0,87,255,.06); --bar:rgba(243,246,251,.86); --cap:var(--accent);
+  --ok:#00875a; --ok-soft:#dcf5ea; --no:#d4113f; --no-soft:#fde4ea; --glow:rgba(0,87,255,.22); --aura1:rgba(0,87,255,.07); --aura2:rgba(212,17,154,.05);
+  --font:"Exo 2",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; --ui:var(--font);
+  --head:"Chakra Petch",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; --r:0px; --on-accent:#ffffff;
+}
+:root[data-style=future][data-theme=dark]{
+  --paper:#060a16; --slab:#0c1428; --slab-deep:#223252; --ink:#e6f1ff; --muted:#8ea3c4; --rule:#17233d;
+  --accent:#22e3ff; --accent-soft:#082638; --accent2:#ff3df2; --field:#0a1122; --grid:rgba(34,227,255,.06); --bar:rgba(6,10,22,.84);
+  --ok:#3dffa8; --ok-soft:#06301f; --no:#ff4f7b; --no-soft:#3a0d1c; --glow:rgba(34,227,255,.45); --aura1:rgba(34,227,255,.13); --aura2:rgba(255,61,242,.12); --on-accent:#03121a;
+}
+@media screen{
+:root[data-style=future] body{font-size:18px;line-height:1.6;background-attachment:fixed;
+  background-image:radial-gradient(ellipse at 100% 0,var(--aura2),transparent 50%),radial-gradient(ellipse at 0 0,var(--aura1),transparent 45%),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,auto,40px 40px,40px 40px}
+:root[data-style=future] .chamf,:root[data-style=future] .task,:root[data-style=future] .note,:root[data-style=future] .vocab,:root[data-style=future] .phrases,:root[data-style=future] .player,:root[data-style=future] .bank,:root[data-style=future] .order li,:root[data-style=future] .chip{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+:root[data-style=future] .topbar{border-bottom:1px solid var(--rule)}
+:root[data-style=future] .topbar nav a{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+:root[data-style=future] .topbar nav a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+:root[data-style=future] .topbar nav b{font-family:"Orbitron",sans-serif;color:var(--accent);font-weight:700}
+:root[data-style=future] .hero{background:transparent;border-bottom:1px solid var(--rule);position:relative}
+:root[data-style=future] .hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent)}
+:root[data-style=future] .kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.3em;color:var(--accent);font-weight:600}
+:root[data-style=future] .kicker:before{content:"// "}
+:root[data-style=future] .hero h1{font-family:"Orbitron",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(34px,6.6vw,76px);line-height:1.02;
+  background:linear-gradient(100deg,var(--ink) 25%,var(--accent) 70%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-style=future][data-theme=dark] .hero h1{filter:drop-shadow(0 0 22px var(--glow))}
+:root[data-style=future] .hero h1:after{content:"_";color:var(--accent);-webkit-text-fill-color:var(--accent);animation:fu-blink 1.1s steps(1) infinite}
+@keyframes fu-blink{50%{opacity:0}}
+:root[data-style=future] .by{font-family:var(--mono);font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+:root[data-style=future] .who span{font-family:var(--mono);color:var(--accent)}
+:root[data-style=future] .who input{border-bottom:1px solid var(--accent);font-family:var(--font)}
+:root[data-style=future] .ex-head{border-top:0;position:relative;padding-top:26px}
+:root[data-style=future] .ex-head:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--accent),var(--rule) 45%)}
+:root[data-style=future] .ex-head:after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;background:var(--accent);box-shadow:0 0 12px var(--glow)}
+:root[data-style=future] .ex-num{font-family:"Orbitron",sans-serif;font-weight:600;font-size:60px;color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+:root[data-style=future][data-theme=dark] .ex-num{filter:drop-shadow(0 0 10px var(--glow))}
+:root[data-style=future] .ex-num .z{display:inline}
+:root[data-style=future] .ex-head h2{font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(24px,3.4vw,34px)}
+:root[data-style=future] .how{font-family:var(--mono);font-size:13px}
+:root[data-style=future] .task{border:0;background:linear-gradient(var(--accent),var(--accent)) left/4px 100% no-repeat,var(--accent-soft);padding:13px 18px 13px 22px;border-radius:0}
+:root[data-style=future] .note{background:var(--slab);border:0;box-shadow:inset 0 0 0 1px var(--slab-deep)}
+:root[data-style=future] .box-t{font-family:var(--mono);letter-spacing:.24em;color:var(--accent)}
+:root[data-style=future] .item{border-bottom:1px dashed var(--slab-deep)}
+:root[data-style=future] .item .n{background:var(--accent-soft);color:var(--accent);border-radius:0;font-family:var(--mono);font-size:13px;font-weight:600;clip-path:polygon(28% 0,100% 0,100% 72%,72% 100%,0 100%,0 28%)}
+:root[data-style=future] .gap{background:var(--field);border:1px solid var(--rule);border-bottom:2px solid var(--accent);font-family:var(--mono);font-size:.8em}
+:root[data-style=future] .gap:focus,:root[data-style=future] input.full:focus,:root[data-style=future] textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--glow),0 0 18px var(--glow)}
+:root[data-style=future] input.full,:root[data-style=future] textarea{font-family:var(--font);border-color:var(--slab-deep)}
+:root[data-style=future] .choice.mc label{border:1px solid var(--rule);background:var(--field);padding:9px 14px;margin-bottom:7px;transition:border-color .15s,box-shadow .15s}
+:root[data-style=future] .choice.mc label:hover{border-color:var(--accent)}
+:root[data-style=future] .choice.mc label:has(input:checked){border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent),0 0 14px var(--glow)}
+:root[data-style=future] .lt{font-family:var(--mono);color:var(--accent)}
+:root[data-style=future] .choice.pills span{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.12em;padding:8px 16px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+:root[data-style=future] .choice.pills input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:root[data-style=future] .match li{border-bottom:1px dashed var(--slab-deep)}
+:root[data-style=future] .match .mr b{font-family:var(--mono)}
+:root[data-style=future] .order button{border-radius:0;background:var(--accent-soft);color:var(--accent);border-color:transparent}
+:root[data-style=future] .bank{border-top:0;background:linear-gradient(var(--accent),var(--accent)) top/100% 2px no-repeat,var(--accent-soft)}
+:root[data-style=future] .bank:before{font-family:var(--mono);letter-spacing:.24em;color:var(--accent)}
+:root[data-style=future] .bank span{font-family:var(--mono);font-size:13.5px}
+:root[data-style=future] .vocab,:root[data-style=future] .phrases,:root[data-style=future] .player{border-top:2px solid var(--accent)}
+:root[data-style=future] .btn{font-family:var(--mono);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;padding:12px 22px;border:0;background:var(--accent);color:var(--on-accent);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .15s,color .15s}
+:root[data-style=future] .btn:hover{background:var(--accent2);color:#fff}
+:root[data-style=future] .btn.ghost{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-style=future] .btn.ghost:hover{background:var(--accent);color:var(--on-accent)}
+:root[data-style=future] .score{font-family:var(--mono);color:var(--accent)}
+:root[data-style=future] .r-title{text-transform:uppercase;letter-spacing:.02em}
+:root[data-style=future] .rtext{text-align:left}
+:root[data-style=future] .rtext > p:first-of-type:first-letter{font-family:"Orbitron",sans-serif;font-weight:700;font-size:3.6em}
+:root[data-style=future] .allcheck{border-top:1px solid var(--accent)}
+:root[data-style=future] .allcheck .total{font-family:var(--mono)}
+:root[data-style=future] details.fold{border-top:1px solid var(--accent)}
+:root[data-style=future] details.fold > summary{text-transform:uppercase;letter-spacing:.04em}
+:root[data-style=future] .key-ex h3 span{font-family:var(--mono);color:var(--accent);font-weight:600}
+:root[data-style=future] details.help summary,:root[data-style=future] details.tr summary,:root[data-style=future] details.sugg summary{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.1em}
+:root[data-style=future] .made{font-family:var(--mono);text-transform:uppercase}
+}
+@media screen and (prefers-reduced-motion:reduce){:root[data-style=future] .hero h1:after{animation:none}}
+
+/* ===== cartoon: comic book, thick outlines, pop colours ===== */
+:root[data-style=cartoon]{
+  --paper:#fff8e7; --slab:#fff0c2; --slab-deep:#1a1a1a; --ink:#1a1a1a; --muted:#4b4453; --rule:#d9cfb6;
+  --accent:#ff3d7f; --accent-soft:#ffe1ec; --field:#ffffff; --grid:transparent; --bar:#ffd23f; --cap:var(--accent);
+  --ok:#0f8a3c; --ok-soft:#c9f7d6; --no:#e0203d; --no-soft:#ffd6dc;
+  --pop1:#ffd23f; --pop2:#3ec6ff; --pop3:#7ee05a; --pop4:#b78cff; --line:#1a1a1a; --dots:rgba(255,61,127,.15); --dash:rgba(26,26,26,.28); --sh:#1a1a1a;
+  --font:"Fredoka",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; --ui:var(--font); --mono:var(--font);
+  --head:"Luckiest Guy","Fredoka",system-ui,sans-serif; --r:16px; --on-accent:#ffffff;
+}
+:root[data-style=cartoon][data-theme=dark]{
+  --paper:#2a1b4f; --slab:#3d2a6e; --slab-deep:#0d0820; --ink:#fff6e0; --muted:#d3c6f0; --rule:#3e2d6b;
+  --accent:#ff5fa2; --accent-soft:#4a2660; --field:#4a3589; --bar:#ff5fa2;
+  --ok:#7ef0a2; --ok-soft:#174a37; --no:#ff8aa0; --no-soft:#5a1f3a; --line:#000000; --dots:rgba(255,95,162,.16); --dash:rgba(255,246,224,.25); --sh:#000000; --on-accent:#0d0820;
+}
+@media screen{
+:root[data-style=cartoon] body{font-size:18.5px;line-height:1.6;background-image:radial-gradient(var(--dots) 2px,transparent 2.6px);background-size:18px 18px}
+:root[data-style=cartoon] .hero h1,:root[data-style=cartoon] .ex-head h2,:root[data-style=cartoon] .ex-num,:root[data-style=cartoon] h3.sub,:root[data-style=cartoon] .r-title,:root[data-style=cartoon] details.fold > summary,:root[data-style=cartoon] .player .label,:root[data-style=cartoon] .key-ex h3,:root[data-style=cartoon] .topbar nav b{font-weight:400;letter-spacing:.03em}
+:root[data-style=cartoon] .topbar{background:var(--bar);border-bottom:4px solid var(--line)}
+:root[data-style=cartoon] .topbar nav a,:root[data-style=cartoon] .tool{color:#1a1a1a;font-weight:600}
+:root[data-style=cartoon] .topbar nav b{color:#1a1a1a;font-size:17px}
+:root[data-style=cartoon] .topbar nav a:hover{border-bottom-color:#1a1a1a;color:#1a1a1a}
+:root[data-style=cartoon] .tool:hover{background:#fff;border:2px solid #1a1a1a;color:#1a1a1a}
+:root[data-style=cartoon] .hero{background:transparent;border-bottom:0}
+:root[data-style=cartoon] .hero-in{padding-top:56px}
+:root[data-style=cartoon] .kicker{display:inline-block;background:var(--accent);color:#fff;font-family:var(--head);font-size:21px;letter-spacing:.06em;text-transform:uppercase;
+  padding:7px 18px 3px;border:3px solid var(--line);border-radius:999px;box-shadow:4px 4px 0 var(--sh);transform:rotate(-4deg);margin-bottom:24px}
+:root[data-style=cartoon] .hero h1{font-size:clamp(46px,9.5vw,108px);line-height:1;color:var(--pop1);-webkit-text-stroke:3px var(--line);paint-order:stroke fill;
+  text-shadow:6px 6px 0 var(--sh);transform:rotate(-2deg);transform-origin:left;animation:ca-pop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes ca-pop{from{transform:rotate(-8deg) scale(.6);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}
+:root[data-style=cartoon] .by{font-size:18px;font-weight:600;color:var(--ink);margin-top:10px}
+:root[data-style=cartoon] .by b{color:var(--accent)}
+:root[data-style=cartoon] .who label{background:var(--field);border:3px solid var(--line);border-radius:16px;padding:8px 16px;box-shadow:4px 4px 0 var(--sh)}
+:root[data-style=cartoon] .who span{color:var(--accent);font-weight:700}
+:root[data-style=cartoon] .who input{border-bottom:2px dashed var(--ink);font-family:var(--font)}
+:root[data-style=cartoon] .ex{padding-top:84px}
+:root[data-style=cartoon] .ex:nth-of-type(4n+1){--c:var(--pop2)} :root[data-style=cartoon] .ex:nth-of-type(4n+2){--c:var(--pop3)}
+:root[data-style=cartoon] .ex:nth-of-type(4n+3){--c:var(--pop4)} :root[data-style=cartoon] .ex:nth-of-type(4n){--c:var(--pop1)}
+:root[data-style=cartoon] .ex-head{background:var(--c);border:4px solid var(--line);border-radius:24px;padding:20px 24px 16px;box-shadow:8px 8px 0 var(--sh);
+  grid-template-columns:90px 1fr;align-items:center;transform:rotate(-.8deg);margin-bottom:34px}
+:root[data-style=cartoon] .ex:nth-of-type(even) .ex-head{transform:rotate(.8deg)}
+:root[data-style=cartoon] .ex-num{position:relative;z-index:0;width:78px;height:78px;display:flex;align-items:center;justify-content:center;font-size:42px;
+  color:var(--accent);-webkit-text-stroke:2.5px #1a1a1a;paint-order:stroke fill;transform:rotate(-10deg);margin:-34px 0 -20px -40px}
+:root[data-style=cartoon] .ex-num:before{content:"";position:absolute;inset:-12px;z-index:-1;background:#1a1a1a;
+  clip-path:polygon(50.0% 0.0%,60.4% 11.4%,75.0% 6.7%,78.3% 21.7%,93.3% 25.0%,88.6% 39.6%,100.0% 50.0%,88.6% 60.4%,93.3% 75.0%,78.3% 78.3%,75.0% 93.3%,60.4% 88.6%,50.0% 100.0%,39.6% 88.6%,25.0% 93.3%,21.7% 78.3%,6.7% 75.0%,11.4% 60.4%,0.0% 50.0%,11.4% 39.6%,6.7% 25.0%,21.7% 21.7%,25.0% 6.7%,39.6% 11.4%)}
+:root[data-style=cartoon] .ex-num:after{content:"";position:absolute;inset:-6px;z-index:-1;background:#fff;
+  clip-path:polygon(50.0% 0.0%,60.4% 11.4%,75.0% 6.7%,78.3% 21.7%,93.3% 25.0%,88.6% 39.6%,100.0% 50.0%,88.6% 60.4%,93.3% 75.0%,78.3% 78.3%,75.0% 93.3%,60.4% 88.6%,50.0% 100.0%,39.6% 88.6%,25.0% 93.3%,21.7% 78.3%,6.7% 75.0%,11.4% 60.4%,0.0% 50.0%,11.4% 39.6%,6.7% 25.0%,21.7% 21.7%,25.0% 6.7%,39.6% 11.4%)}
+:root[data-style=cartoon] .ex-head h2{color:#1a1a1a;font-size:clamp(28px,4.2vw,42px);line-height:1.05}
+:root[data-style=cartoon] .how{color:#1a1a1a;font-weight:600;opacity:.8}
+:root[data-style=cartoon] .task{position:relative;background:var(--field);color:var(--ink);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--sh);
+  padding:12px 18px;margin:0 0 26px;font-weight:600;font-size:17px}
+:root[data-style=cartoon] .task:before,:root[data-style=cartoon] .task:after{content:"";position:absolute;left:30px;clip-path:polygon(0 100%,100% 100%,15% 0)}
+:root[data-style=cartoon] .task:before{top:-20px;width:30px;height:20px;background:var(--line)}
+:root[data-style=cartoon] .task:after{top:-13px;left:34px;width:22px;height:16px;background:var(--field)}
+:root[data-style=cartoon] .note{background:var(--slab);border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--sh);transform:rotate(-.6deg);padding:18px 22px 6px}
+:root[data-style=cartoon] .box-t{font-family:var(--head);font-size:18px;letter-spacing:.06em;color:var(--accent)}
+:root[data-style=cartoon] .item{border-bottom:2px dashed var(--dash)}
+:root[data-style=cartoon] .item .n{width:38px;height:38px;border:3px solid var(--line);background:var(--pop2);color:#1a1a1a;font-family:var(--head);font-size:19px;padding-top:3px;box-shadow:3px 3px 0 var(--sh);margin-top:0}
+:root[data-style=cartoon] .item:nth-child(3n+2) .n{background:var(--pop3)} :root[data-style=cartoon] .item:nth-child(3n) .n{background:var(--pop4)}
+:root[data-style=cartoon] .gap{background:var(--field);border:3px solid var(--line);border-radius:12px;padding:2px 10px;font-weight:600;box-shadow:2px 2px 0 var(--sh)}
+:root[data-style=cartoon] .gap:focus,:root[data-style=cartoon] input.full:focus,:root[data-style=cartoon] textarea:focus{outline:none;background:#fff3b0;color:#1a1a1a;border-color:var(--line)}
+:root[data-style=cartoon] input.full,:root[data-style=cartoon] textarea{border:3px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--sh);font-family:var(--font);padding:8px 12px}
+:root[data-style=cartoon] .gap.ok,:root[data-style=cartoon] input.full.ok{background:var(--ok-soft);border-color:var(--line)}
+:root[data-style=cartoon] .gap.bad,:root[data-style=cartoon] input.full.bad{background:var(--no-soft);border-color:var(--line)}
+:root[data-style=cartoon] .choice.mc label{background:var(--field);border:3px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:10px;box-shadow:3px 3px 0 var(--sh);font-size:17px;transition:transform .12s,box-shadow .12s}
+:root[data-style=cartoon] .choice.mc label:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--sh)}
+:root[data-style=cartoon] .choice.mc:not(.ok):not(.bad):not(.shown) label:has(input:checked){background:var(--pop1);color:#1a1a1a}
+:root[data-style=cartoon] .choice.mc.ok label:has(input:checked){background:var(--ok-soft)}
+:root[data-style=cartoon] .choice.mc.bad label:has(input:checked){background:var(--no-soft)}
+:root[data-style=cartoon] .choice.ok,:root[data-style=cartoon] .choice.bad,:root[data-style=cartoon] .choice.shown{box-shadow:none;padding-left:0}
+:root[data-style=cartoon] .lt{font-family:var(--head);font-weight:400;color:var(--accent);font-size:18px}
+:root[data-style=cartoon] .choice.pills span{border:3px solid var(--line);border-radius:999px;font-weight:700;box-shadow:3px 3px 0 var(--sh);background:var(--field);padding:6px 20px;font-size:16px}
+:root[data-style=cartoon] .choice.pills input:checked + span{background:var(--accent);color:#fff;border-color:var(--line)}
+:root[data-style=cartoon] .match li{border-bottom:2px dashed var(--dash)}
+:root[data-style=cartoon] .match .mr b{font-family:var(--head);font-weight:400;font-size:18px}
+:root[data-style=cartoon] .chip{border:3px solid var(--line);border-radius:999px;box-shadow:3px 3px 0 var(--sh);font-weight:600}
+:root[data-style=cartoon] .order li{border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--sh);margin-bottom:10px}
+:root[data-style=cartoon] .order button{border:2px solid var(--line);border-radius:50%;background:var(--pop1);color:#1a1a1a}
+:root[data-style=cartoon] .bank{background:var(--pop2);color:#1a1a1a;border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--sh);transform:rotate(.5deg);padding:14px 16px 6px}
+:root[data-style=cartoon] .bank:before{font-family:var(--head);font-size:16px;font-weight:400;color:#1a1a1a}
+:root[data-style=cartoon] .bank span{background:#fff;color:#1a1a1a;border:2px solid var(--line);border-radius:999px;font-weight:600;padding:3px 14px}
+:root[data-style=cartoon] .vocab,:root[data-style=cartoon] .phrases,:root[data-style=cartoon] .player{border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--sh)}
+:root[data-style=cartoon] .btn{font-family:var(--head);font-size:18px;letter-spacing:.05em;padding:10px 22px 6px;background:var(--accent);color:#fff;border:3px solid var(--line);border-radius:14px;
+  box-shadow:5px 5px 0 var(--sh);transition:transform .1s,box-shadow .1s}
+:root[data-style=cartoon] .btn:hover{background:var(--accent);color:#fff;border-color:var(--line);transform:translate(-2px,-2px) rotate(-2deg);box-shadow:7px 7px 0 var(--sh)}
+:root[data-style=cartoon] .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+:root[data-style=cartoon] .btn.ghost,:root[data-style=cartoon] .btn.ghost:hover{background:var(--pop1);color:#1a1a1a}
+:root[data-style=cartoon] .score{font-family:var(--head);font-size:20px;font-weight:400;color:var(--accent)}
+:root[data-style=cartoon] .r-title{font-size:clamp(28px,3.8vw,38px)}
+:root[data-style=cartoon] .rtext{text-align:left}
+:root[data-style=cartoon] .rtext > p:first-of-type:first-letter{font-family:var(--head);font-weight:400;color:var(--accent);text-shadow:3px 3px 0 var(--sh);font-size:4em}
+:root[data-style=cartoon] .allcheck{border-top:4px dashed var(--dash)}
+:root[data-style=cartoon] .allcheck .total{font-family:var(--head);font-weight:400;font-size:22px;color:var(--accent)}
+:root[data-style=cartoon] details.fold{border-top:4px dashed var(--dash)}
+:root[data-style=cartoon] details.fold > summary{font-size:30px;color:var(--accent)}
+:root[data-style=cartoon] .key-ex h3 span{color:var(--accent)}
+:root[data-style=cartoon] details.help summary,:root[data-style=cartoon] details.tr summary,:root[data-style=cartoon] details.sugg summary{font-weight:700;color:var(--accent)}
+:root[data-style=cartoon] details.help li{border:2px solid var(--line);border-radius:999px;background:var(--field)}
+:root[data-style=cartoon] .made{font-family:var(--head);font-size:15px;letter-spacing:.1em}
+}
+@media screen and (max-width:640px){
+  :root[data-style=cartoon] .ex-head{grid-template-columns:1fr}
+  :root[data-style=cartoon] .ex-num{margin:-44px 0 6px -6px;width:60px;height:60px;font-size:32px}
+}
+@media screen and (prefers-reduced-motion:reduce){:root[data-style=cartoon] .hero h1{animation:none}:root[data-style=cartoon] .btn,:root[data-style=cartoon] .choice.mc label{transition:none}}
+
+/* ===== academic, more serious: exam paper / journal ===== */
+:root[data-style=academic]{--accent:#2a3550; --accent-soft:#eef0f4; --cap:var(--ink); --slab:#f6f4ee; --rule:#cfcabd; --r:0px}
+:root[data-style=academic][data-theme=dark]{--accent:#c3cbdc; --accent-soft:#1e222b}
+@media screen{
+:root[data-style=academic] body{font-size:19px;line-height:1.55}
+:root[data-style=academic] .topbar{background:var(--bar);border-bottom:1px solid var(--ink)}
+:root[data-style=academic] .topbar nav a{color:var(--ink);font-variant:small-caps;letter-spacing:.06em;font-family:var(--font);font-size:15.5px}
+:root[data-style=academic] .topbar nav a:hover{border-bottom-color:var(--ink)}
+:root[data-style=academic] .topbar nav b{font-weight:400}
+:root[data-style=academic] .hero{border-bottom:0;box-shadow:none}
+:root[data-style=academic] .hero-in{padding:60px 24px 34px;border-bottom:1px solid var(--ink);max-width:780px}
+:root[data-style=academic] .kicker{font-family:var(--ui);font-variant:normal;text-transform:uppercase;font-size:11.5px;letter-spacing:.28em;color:var(--muted);margin-bottom:22px}
+:root[data-style=academic] .hero h1{font-weight:600;font-size:clamp(32px,4.6vw,46px);line-height:1.15;letter-spacing:0;margin-bottom:12px}
+:root[data-style=academic] .by{font-family:var(--font);font-style:italic;font-size:18px;margin:0}
+:root[data-style=academic] .by b{font-weight:400;font-style:normal;font-variant:small-caps;letter-spacing:.04em}
+:root[data-style=academic] .who{margin-top:30px}
+:root[data-style=academic] .who span{font-family:var(--font);font-variant:small-caps;text-transform:none;letter-spacing:.06em;font-size:16px;font-weight:400;color:var(--ink)}
+:root[data-style=academic] .who input{border-bottom:1px solid var(--ink)}
+:root[data-style=academic] .who input:focus{background:transparent}
+:root[data-style=academic] main{max-width:860px}
+:root[data-style=academic] .ex{padding-top:56px}
+:root[data-style=academic] .ex-head{border-top:0;padding-top:0;margin-bottom:14px;grid-template-columns:44px 1fr}
+:root[data-style=academic] .ex-num{font-family:var(--font);font-size:26px;line-height:1.25;font-weight:600;color:var(--ink);grid-row:span 2}
+:root[data-style=academic] .ex-head h2{font-size:26px;line-height:1.25;letter-spacing:.03em}
+:root[data-style=academic] .how{font-family:var(--font);font-style:italic;font-size:16px}
+:root[data-style=academic] .body{margin-left:68px;max-width:740px}
+:root[data-style=academic] .task{border-left:0;padding:0;margin:0 0 18px;font-size:18px;color:var(--ink)}
+:root[data-style=academic] #app > .note:first-child{margin-top:40px}
+:root[data-style=academic] .note{background:transparent;border:1px solid var(--ink);padding:16px 22px 6px;font-size:17px}
+@media (min-width:641px){:root[data-style=academic] #app > .note.rem{margin-left:68px;max-width:740px}}
+:root[data-style=academic] .box-t,:root[data-style=academic] .note.rem .box-t{font-family:var(--font);font-variant:small-caps;text-transform:none;font-size:17px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+:root[data-style=academic] .item{border-bottom:0;padding:10px 0}
+:root[data-style=academic] .item .n{color:var(--ink);font-size:19px;font-weight:600;min-width:30px}
+:root[data-style=academic] .gap{background:transparent;border-bottom:1px solid var(--ink);font-size:.95em}
+:root[data-style=academic] .gap:focus{background:var(--accent-soft)}
+:root[data-style=academic] input.full,:root[data-style=academic] textarea{border:1px solid var(--ink);background:transparent}
+:root[data-style=academic] .wrong{font-style:italic}
+:root[data-style=academic] .choice.mc label{font-family:var(--font);font-size:18px;padding:3px 0}
+:root[data-style=academic] .lt{text-transform:none;font-weight:400;color:var(--ink);margin-right:8px}
+:root[data-style=academic] .lt:before{content:"("} :root[data-style=academic] .lt:after{content:")"}
+:root[data-style=academic] .choice.mc input{accent-color:var(--ink);margin-top:6px}
+:root[data-style=academic] .choice.pills span{font-family:var(--font);font-size:17px;font-variant:small-caps;letter-spacing:.05em;background:transparent;border-color:var(--ink);padding:3px 14px}
+:root[data-style=academic] .choice.pills input:checked + span{background:var(--ink);color:var(--paper)}
+:root[data-style=academic] .match li{border-bottom-color:var(--rule)}
+:root[data-style=academic] .match .mr b{font-family:var(--font);color:var(--ink);font-weight:600}
+:root[data-style=academic] .chip,:root[data-style=academic] .order li{background:transparent;border-color:var(--ink)}
+:root[data-style=academic] .order button{background:transparent;border-color:var(--ink)}
+:root[data-style=academic] .bank{background:transparent;border:1px solid var(--ink);font-family:var(--font);font-size:17px;padding:10px 14px 2px}
+:root[data-style=academic] .bank:before{font-family:var(--font);font-variant:small-caps;text-transform:none;font-size:16px;letter-spacing:.06em;color:var(--ink)}
+:root[data-style=academic] .bank span{background:transparent;border:0;padding:2px 4px;margin:0 14px 8px 0}
+:root[data-style=academic] .vocab,:root[data-style=academic] .phrases,:root[data-style=academic] .player{background:transparent;border:1px solid var(--ink)}
+:root[data-style=academic] .r-title{font-size:24px;font-weight:600}
+:root[data-style=academic] .btn{font-family:var(--font);font-size:16.5px;font-weight:400;font-variant:small-caps;letter-spacing:.06em;padding:5px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper)}
+:root[data-style=academic] .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+:root[data-style=academic] .btn.ghost{background:transparent;color:var(--ink)}
+:root[data-style=academic] .btn.ghost:hover{background:var(--slab);color:var(--ink);border-color:var(--ink)}
+:root[data-style=academic] .score{font-family:var(--font);font-weight:400;font-style:italic;font-size:17px}
+:root[data-style=academic] details.help summary,:root[data-style=academic] details.tr summary,:root[data-style=academic] details.sugg summary{font-family:var(--font);font-style:italic;font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+:root[data-style=academic] details.help li{background:transparent;border-color:var(--rule)}
+:root[data-style=academic] .allcheck{border-top:1px solid var(--ink);margin-left:68px}
+:root[data-style=academic] .allcheck .total{font-family:var(--font);font-weight:600}
+:root[data-style=academic] details.fold{border-top:1px solid var(--ink)}
+:root[data-style=academic] details.fold > summary{font-variant:small-caps;letter-spacing:.04em}
+:root[data-style=academic] .made{font-family:var(--font);font-style:italic;letter-spacing:0;font-size:14px}
+}
+@media screen and (max-width:640px){:root[data-style=academic] .body,:root[data-style=academic] .allcheck{margin-left:0}:root[data-style=academic] .ex-head{grid-template-columns:36px 1fr}:root[data-style=academic] .ex-num{grid-row:auto}}
+
 /* ===== print ===== */
 @media print{
   @page{margin:0}                                   /* no margin: the browser leaves out the file address, page numbers and date */
@@ -1078,7 +1316,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     } else {
       html = textInput(opts.join('|'), 'gap', null, n);
       if (BANKW) BANKW.push(opts[0]);
-      EX.help.push(opts[0]);
+      if (!base) EX.help.push(opts[0]);        // word formation keeps its challenge: no help list
       EX.key.push(k(n, esc(opts.join(' / '))));
     }
     return '<span class="gw">' + html + (base ? ' <span class="base">(' + esc(base.trim()) + ')</span>' : '') + '</span>';
@@ -1440,7 +1678,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     closeEx();
     var title = HW.title || 'Homework';
     document.title = title.replace(/[*`]/g, '');
-    var kicker = [T.hw, HW.level].filter(Boolean).map(esc).join(' · ');
+    var kicker = esc(T.hw);
     var who = (HW.name ? '<label class="name"><span>' + T.name + '</span><input type="text" autocomplete="name"></label>' : '') +
               (HW.date ? '<label class="date"><span>' + T.date + '</span><input type="text" autocomplete="off"></label>' : '');
     hero.innerHTML = restore('<div class="hero-in"><p class="kicker">' + kicker + '</p><h1>' + inline(title, true) + '</h1>' +
@@ -1772,7 +2010,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     return '<!doctype html>\n<html lang="' + (HW.lang === 'es' ? 'es' : 'en') + '" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
       '<title>' + esc(T.r_title + ': ' + title.replace(/[*`]/g, '') + (name ? ' – ' + name : '')) + '</title>\n<style>' + css + '</style>\n</head>\n<body>\n' +
       '<button class="tb" type="button" onclick="var r=document.documentElement;r.setAttribute(\'data-theme\',r.getAttribute(\'data-theme\')===\'dark\'?\'light\':\'dark\')">' + T.r_theme + '</button>\n' +
-      '<div class="w"><header><p class="k">' + esc(T.r_title) + (HW.level ? ' · ' + esc(HW.level) : '') + '</p><h1>' + esc(title.replace(/[*`]/g, '')) + '</h1>' +
+      '<div class="w"><header><p class="k">' + esc(T.r_title) + '</p><h1>' + esc(title.replace(/[*`]/g, '')) + '</h1>' +
       (HW.teacher ? '<p class="by">By teacher <b>' + esc(HW.teacher) + '</b></p>' : '') +
       (name || date ? '<p class="who">' + (name ? '<b>' + esc(name) + '</b>' : '') + (name && date ? ' · ' : '') + esc(date || '') + '</p>' : '') +
       (all ? '<p class="score">' + T.r_score + ': ' + allOk + ' / ' + all + ' (' + pct + '%)' +
@@ -2040,14 +2278,18 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   var LOOKS = [
     { id: 'editorial', name: 'Editorial', desc: 'Magazine, warm paper', font: "'Fraunces', Georgia, serif", fw: 600, c: ['#faf7f2', '#1a1714', '#b3401f'] },
     { id: 'concrete', name: 'Concrete', desc: 'Modern, bold', font: "'Space Grotesk', system-ui, sans-serif", fw: 700, c: ['#e9e7e3', '#111111', '#ff4f00'] },
-    { id: 'academic', name: 'Academic', desc: 'Journal, quiet serif', font: "'Crimson Pro', Georgia, serif", fw: 600, c: ['#fdfcf9', '#1b1b1f', '#1e3a6e'] },
-    { id: 'notebook', name: 'Notebook', desc: 'Playful, ruled paper', font: "'Fraunces', Georgia, serif", fw: 900, c: ['#fdfdfb', '#1b2a4a', '#d62f2f'] }
+    { id: 'academic', name: 'Academic', desc: 'Exam paper, serious serif', font: "'Crimson Pro', Georgia, serif", fw: 600, c: ['#fdfcf9', '#1b1b1f', '#2a3550'] },
+    { id: 'notebook', name: 'Notebook', desc: 'Playful, ruled paper', font: "'Fraunces', Georgia, serif", fw: 900, c: ['#fdfdfb', '#1b2a4a', '#d62f2f'] },
+    { id: 'future', name: 'Future', desc: 'Sci-fi, neon sans', font: "'Orbitron', system-ui, sans-serif", fw: 800, c: ['#060a16', '#22e3ff', '#ff3df2'] },
+    { id: 'cartoon', name: 'Cartoon', desc: 'Comic book, bold', font: "'Luckiest Guy', system-ui, sans-serif", fw: 400, c: ['#ffd23f', '#1a1a1a', '#ff3d7f'] }
   ];
   var FONTS = {
     editorial: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;600;700&display=swap',
     concrete: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap',
     academic: 'https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap',
-    notebook: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap'
+    notebook: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap',
+    future: 'https://fonts.googleapis.com/css2?family=Orbitron:wght@500..900&family=Chakra+Petch:wght@500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap',
+    cartoon: 'https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&display=swap'
   };
   function looksHtml(name) { return LOOKS.map(function (x, i) {
     return '<label class="look"><input type="radio" name="' + name + '" value="' + x.id + '"' + (x.id === 'academic' ? ' checked' : '') + '><span class="sw" style="background:' + x.c[0] + '">' +
@@ -2055,7 +2297,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       '<span class="nm"><b>' + x.name + '</b><span>' + x.desc + '</span></span></label>';
   }).join(''); }
   $('looks').innerHTML = looksHtml('look'); $('a-looks').innerHTML = looksHtml('alook');
-  (function () { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Crimson+Pro:wght@600&display=swap'; document.head.appendChild(l); })();
+  (function () { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Crimson+Pro:wght@600&family=Orbitron:wght@800&family=Luckiest+Guy&display=swap'; document.head.appendChild(l); })();
 
   function showLesson(les) {
     LES = les; SEL = les.ex.map(function () { return false; });
@@ -2075,7 +2317,14 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       return '<label class="card' + (e.classOnly ? ' class' : '') + '" data-i="' + i + '"><input type="checkbox" data-i="' + i + '" aria-label="Exercise ' + e.n + '"><span class="num">' + e.n + '</span>' +
         '<span><span class="ct">' + esc(e.title || 'Exercise ' + e.n) + (e.classOnly ? '<span class="tag">class activity</span>' : '') + '</span>' +
         '<span class="cm">' + esc(e.types.concat(e.listen ? ['listening for ' + e.listen] : []).join(' · ') || 'No exercise items') + '</span><span class="cn"></span></span>' +
-        '<span class="cside">' + (ics ? '<span class="ics">' + ics + '</span>' : '') + '<span>' + (e.time ? e.time + ' min' : '') + '</span></span></label>';
+        '<span class="cside">' + (ics ? '<span class="ics">' + ics + '</span>' : '') + '<span>' + (e.time ? e.time + ' min' : '') + '</span>' + SHUF('c' + i) + '</span></label>';
+    }).join('');
+    VER = {}; AUTO = autoDefs(les); ASEL = AUTO.map(function () { return false; });
+    $('auto-wrap').hidden = !AUTO.length;
+    $('alist').innerHTML = AUTO.map(function (a, i) {
+      return '<label class="card auto" data-a="' + i + '"><input type="checkbox" data-a="' + i + '" aria-label="New exercise: ' + esc(a.title) + '"><span class="num plus">+</span>' +
+        '<span><span class="ct">' + esc(a.title) + '</span><span class="cm"></span><span class="cn"></span></span>' +
+        '<span class="cside"><span>' + a.time + ' min</span>' + SHUF('a' + i) + '</span></label>';
     }).join('');
     $('load').hidden = true; $('work').hidden = false;
     refresh();
@@ -2097,6 +2346,20 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       goes.forEach(function (k) { notes.push('Its ' + kindName({ kind: k.split(':')[1], from: i }) + ' goes into the homework with exercise ' + (cp.into[k] + 1) + '.'); });
       card.classList.toggle('carried', !on && goes.length > 0);
       card.querySelector('.cn').textContent = notes.join(' ');
+      card.querySelector('.shuf').disabled = !$('o-mix').checked;
+      card.querySelector('.ver').textContent = $('o-mix').checked ? 'Version ' + ver('c' + i) : 'As in the lesson';
+    });
+    each($('alist').querySelectorAll('.card'), function (card) {
+      var i = +card.getAttribute('data-a'), a = AUTO[i], m = autoMarkup(a, rngFor('a' + i));
+      card.querySelector('input').checked = ASEL[i];
+      card.classList.toggle('on', ASEL[i]);
+      card.querySelector('.cm').textContent = a.kinds;
+      card.querySelector('.cn').textContent = m ? m.note : '';
+      card.querySelector('.ver').textContent = 'Version ' + ver('a' + i);
+      if (ASEL[i]) {
+        count++; timed++; mins += a.time;
+        if (a.clip) { if (YT.test(a.clip.src)) yt = true; else if (!/^https?:/i.test(a.clip.src)) files[a.clip.src] = 1; }
+      }
     });
     var carriedSupport = {};
     SEL.forEach(function (on, i) {
@@ -2125,6 +2388,10 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     if (fl.length) box.push('<p><b>Files this homework uses:</b> ' + fl.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') +
       '. Put them in the same folder as the homework file, or put the homework and the files online together.</p>');
     if (yt) box.push('<p><b>YouTube videos</b> play inside the page when the homework is online (for example on GitHub Pages). When students open the file on their phone or computer, they see a picture of the video. Tapping it opens YouTube at the right second.</p>');
+    if (count || writing) {
+      var warn = contentWarnings(fixClipRefs(buildRaw()));
+      if (warn.length) box.push('<p><b>Check before you send it:</b></p><ul>' + warn.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>');
+    }
     $('needs').innerHTML = box.join(''); $('needs').hidden = !box.length;
   }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -2134,9 +2401,211 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     SEL[+i] = e.target.checked; refresh();
   });
   $('pick').addEventListener('click', function () { pickFor(+$('howmany').value); refresh(); });
-  $('none').addEventListener('click', function () { SEL = SEL.map(function () { return false; }); refresh(); });
+  $('none').addEventListener('click', function () { SEL = SEL.map(function () { return false; }); ASEL = ASEL.map(function () { return false; }); refresh(); });
+  $('alist').addEventListener('change', function (e) {
+    var i = e.target.getAttribute('data-a'); if (i == null) return;
+    ASEL[+i] = e.target.checked; refresh();
+  });
+  $('work').addEventListener('click', function (e) {     // the small shuffle button on one exercise
+    var b = e.target.closest && e.target.closest('.shuf'); if (!b) return;
+    e.preventDefault(); var k = b.getAttribute('data-sh'); VER[k] = ver(k) + 1; refresh();
+  });
+  $('reshuffle').addEventListener('click', function () {
+    if ($('o-mix').checked) LES.ex.forEach(function (_, i) { VER['c' + i] = ver('c' + i) + 1; });
+    AUTO.forEach(function (_, i) { VER['a' + i] = ver('a' + i) + 1; });
+    refresh();
+  });
+  $('o-mix').addEventListener('change', refresh);
   $('o-write').addEventListener('change', refresh);
   $('change').addEventListener('click', function () { $('work').hidden = true; $('load').hidden = false; $('load-err').hidden = true; window.scrollTo(0, 0); });
+
+
+  /* ---------- reshuffles and new exercises, no AI ---------- */
+  // Each exercise has a version number. The version picks the order and the gaps, so a version always looks the same.
+  var VER = {}, AUTO = [], ASEL = [];
+  function SHUF(k) { return '<button type="button" class="shuf" data-sh="' + k + '" title="Make a new version of this exercise">↻ Shuffle</button><span class="ver"></span>'; }
+  function hash(x) { var h = 2166136261; for (var i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function prng(seed) { var a = seed; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function mix(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function ver(k) { return VER[k] || 1; }
+  function rngFor(k) { return prng(hash((LES.meta.title || '') + '|' + k + '|' + ver(k))); }
+  function bx(s) { return String(s).replace(/[{}\[\]]/g, function (c) { return '\\' + c; }); }     // brackets shown as text
+  function safeLead(s) { return /^(#|>|\||=|[-*+]\s|\d+[.)]\s)/.test(s) ? '​' + s : s; }
+
+  // Class exercises: runs of items of the same kind change order; multiple-choice answers change position.
+  var ITEM = /^\s*(\d+)([.)])\s+|^\s*[-*+]\s+/;
+  function mixLines(L, r, bags) {
+    var units = [], blank = false, endBlank;
+    bags = bags || {};
+    walk(L, function (o) {
+      if (o.block) {
+        var lines = L.slice(o.s, o.e + 1);
+        if (o.tag === 'm') lines = mixChoice(lines, r, bags);
+        else if (o.tag === 'bank' && o.e > o.s) {
+          var closed = /^\[\/bank\]$/i.test(L[o.e].trim()), inner = L.slice(o.s + 1, closed ? o.e : o.e + 1);
+          lines = [L[o.s]].concat(mixLines(inner, r, bags), closed ? [L[o.e]] : []);
+        }
+        units.push({ kind: /^(m|fix|transform|long)$/.test(o.tag) ? o.tag : 'x', lines: lines, gap: blank }); blank = false;
+        return;
+      }
+      if (!o.t) { blank = true; return; }
+      var m = o.t.match(/^\[(tf|short|odd)\]/i), line = L[o.i], kind = m ? m[1].toLowerCase() : ITEM.test(line) ? 'li' : 'x';
+      if (kind === 'odd') line = line.replace(/^(\s*\[odd\]\s*)(.*)$/i, function (_, a, b) { return a + mix(b.split(',').map(function (w) { return w.trim(); }).filter(Boolean), r).join(', '); });
+      units.push({ kind: kind, lines: [line], gap: blank }); blank = false;
+    });
+    endBlank = blank;
+    for (var i = 0; i < units.length;) {
+      var j = i;
+      while (units[i].kind !== 'x' && j + 1 < units.length && units[j + 1].kind === units[i].kind) j++;
+      if (j > i) {
+        var first = units[i].lines[0].match(/^\s*(\d+)[.)]\s/), start = first ? +first[1] : 1;
+        var p = mix(units.slice(i, j + 1).map(function (u) { return u.lines; }), r);
+        for (var k = i; k <= j; k++) {
+          units[k].lines = p[k - i].slice();
+          if (units[k].kind === 'li') units[k].lines[0] = units[k].lines[0].replace(/^(\s*)\d+([.)]\s)/, function (_, sp, d) { return sp + (start + k - i) + d; });
+        }
+      }
+      i = j + 1;
+    }
+    var out = [];
+    units.forEach(function (u) { if (u.gap) out.push(''); out = out.concat(u.lines); });
+    if (endBlank) out.push('');
+    return out;
+  }
+  function mixChoice(lines, r, bags) {
+    var pos = [], opts = [], idx = -1;
+    lines.forEach(function (l, i) {
+      var m = l.trim().match(/^([*-])\s+(.*)$/);
+      if (m && i > 0 && !/^\[\/m\]$/i.test(l.trim())) { if (m[1] === '*' && idx < 0) idx = opts.length; pos.push(i); opts.push(m[2]); }
+    });
+    if (idx < 0 || opts.length < 2) return lines;
+    var order = mixOptions(opts, idx, r, bags), was = pos.map(function (p) { return lines[p]; }), out = lines.slice();
+    order.forEach(function (x, n) { out[pos[n]] = was[x]; });
+    return out;
+  }
+
+  // Words of the lesson: one-word vocabulary items and one-word gaps you marked.
+  var STOP = /^(that|this|with|from|have|they|them|their|there|what|when|where|which|about|would|could|should|into|your|just|like|very|really|because|then|than|these|those|were|been|being|some|also|will|does|make|made|more|most|other|over|only|such|much|many)$/;
+  function lessonWords(les, S) {
+    var seen = {}, out = [];
+    function add(x) {
+      x = String(x).toLowerCase().replace(/’/g, "'").replace(/^(a|an|the|to)\s+/, '').trim();
+      if (!/^[a-z][a-z'-]{2,}$/.test(x) || STOP.test(x) || seen[x]) return;
+      seen[x] = 1; out.push(x);
+    }
+    S.vocab.forEach(function (v) { var i = v.indexOf(' = '); add(i > 0 ? v.slice(0, i) : v); });
+    les.ex.forEach(function (e) { e.lines.forEach(function (l) {
+      var re = /\{([^{}\n]+)\}(\([^()\n]+\))?/g, g;
+      while ((g = re.exec(l))) { if (g[2] || g[1].indexOf('*') > -1) continue; var a = g[1].split('|')[0].trim(); if (a.length >= 4) add(a); }
+    }); });
+    return out;
+  }
+  function formsOf(w) {
+    var f = [w, w + 's', w + 'es', w + 'ed', w + 'd', w + 'ing', w + 'er', w + 'ers'], last = w.slice(-1);
+    if (/e$/.test(w)) f.push(w.slice(0, -1) + 'ing');
+    if (/[^aeiou]y$/.test(w)) f.push(w.slice(0, -1) + 'ies', w.slice(0, -1) + 'ied');
+    if (/[^aeiou][aeiou][bdgklmnprt]$/.test(w)) f.push(w + last + 'ed', w + last + 'ing');
+    return f;
+  }
+  // paras: paragraphs as lists of sentences. One gap per sentence, each lesson word once, at most max gaps.
+  function gapText(paras, words, r, max) {
+    var map = {}, cand = [];
+    words.forEach(function (w) { formsOf(w).forEach(function (f) { if (!map[f]) map[f] = w; }); });
+    paras.forEach(function (units, p) { units.forEach(function (u, k) {
+      var re = /[A-Za-z][A-Za-z'’-]*/g, m;
+      while ((m = re.exec(u))) { var low = m[0].toLowerCase().replace(/’/g, "'"); if (map[low]) cand.push({ p: p, k: k, at: m.index, form: m[0], base: map[low] }); }
+    }); });
+    var used = {}, busy = {}, pick = [];
+    mix(cand, r).forEach(function (c) {
+      if (pick.length >= max || used[c.base] || busy[c.p + ':' + c.k]) return;
+      used[c.base] = 1; busy[c.p + ':' + c.k] = c; pick.push(c);
+    });
+    if (pick.length < 3) return null;
+    var ps = pick.map(function (c) { return c.p; }), from = Math.max(0, Math.min.apply(null, ps) - 1), to = Math.min(paras.length - 1, Math.max.apply(null, ps) + 1);
+    var out = [];
+    for (var p = from; p <= to; p++) out.push(safeLead(paras[p].map(function (u, k) {
+      var c = busy[p + ':' + k];
+      return c ? bx(u.slice(0, c.at)) + '{' + c.form + '}' + bx(u.slice(c.at + c.form.length)) : bx(u);
+    }).join(' ')));
+    pick.sort(function (a, b) { return a.p - b.p || a.k - b.k; });
+    return { paras: out, answers: pick.map(function (c) { return c.form; }), extras: mix(words.filter(function (w) { return !used[w]; }), r).slice(0, 2) };
+  }
+  function sentences(p) { return p.replace(/([.!?]["”’)]?)\s+(?=["“‘(]?[A-Z0-9])/g, '$1\n').split('\n'); }
+  // Sentences from the class exercises with gaps you marked, when every gap is one or two words.
+  function markedLines(les) {
+    var out = [], seen = {};
+    les.ex.forEach(function (e) {
+      var L = e.lines;
+      walk(L, function (o) {
+        var ls = [];
+        if (!o.block) ls = [L[o.i]];
+        else if (o.tag === 'bank') { var closed = /^\[\/bank\]$/i.test(L[o.e].trim()); ls = [o.first].concat(L.slice(o.s + 1, closed ? o.e : o.e + 1)); }
+        ls.forEach(function (l) {
+          var t = String(l || '').trim().replace(/^(\d+[.)]|[-*+])\s+/, '');
+          if (!t || /^[\[>#|]/.test(t) || seen[t]) return;
+          var gs = t.match(/\{[^{}\n]+\}/g);
+          if (!gs) return;
+          if (gs.some(function (g) {
+            var a = g.slice(1, -1).split('|'), s = a.filter(function (x) { return x.trim().charAt(0) === '*'; })[0] || a[0];
+            return s.replace(/^\s*\*/, '').trim().split(/\s+/).length > 2;
+          })) return;
+          seen[t] = 1; out.push(t);
+        });
+      });
+    });
+    return out;
+  }
+  function autoDefs(les) {
+    var S = summarize(les), words = lessonWords(les, S), list = [];
+    S.clips.forEach(function (c, i) {
+      var video = YT.test(c.src) || VIDEO_FILE.test(c.src);
+      list.push({ kind: 'clip', clip: c, words: words, time: 6, kinds: (video ? 'Video' : 'Listening') + ' · one-word gaps · word bank',
+        title: 'Missing words: ' + (c.label || (video ? 'video ' : 'recording ') + (i + 1)) });
+    });
+    S.texts.forEach(function (t) {
+      list.push({ kind: 'text', text: t, words: words, time: 6, kinds: 'Reading · one-word gaps · word bank', title: 'Missing words: ' + (t.title || 'the text') });
+    });
+    var marked = markedLines(les);
+    if (marked.length >= 3) list.push({ kind: 'marked', lines: marked, words: words, time: 5, kinds: 'Your gaps · word bank', title: 'Language from the lesson' });
+    var pairs = [];
+    S.vocab.forEach(function (v) { var i = v.indexOf(' = '); if (i > 0 && v.slice(i + 3).trim()) pairs.push([v.slice(0, i), v.slice(i + 3)]); });
+    if (pairs.length >= 3) list.push({ kind: 'vocab', pairs: pairs, time: 4, kinds: 'Matching', title: 'Vocabulary from the lesson' });
+    return list.filter(function (a) { return autoMarkup(a, prng(1)); });     // only the ones the lesson has enough material for
+  }
+  function autoMarkup(a, r) {
+    var out, note;
+    if (a.kind === 'clip' || a.kind === 'text') {
+      var paras = a.kind === 'clip' ? a.clip.tr.map(function (l) { return [l]; }) : a.text.body.map(sentences);
+      var g = gapText(paras, a.words, r, 8);
+      if (!g) return null;
+      var c = a.clip, video = c && (YT.test(c.src) || VIDEO_FILE.test(c.src));
+      out = ['## ' + bx(a.title), '> ' + (c ? (video ? 'Watch the video' : 'Listen to the recording') + ' and complete what the speakers say with the words in the box.' : 'Complete the text with the words in the box.'), ''];
+      if (c) out.push(c.line, '');
+      out.push('[bank' + (g.extras.length ? ' +' + g.extras.join(', ') : '') + ']');
+      g.paras.forEach(function (p, i) { if (i) out.push(''); out.push(p); });
+      out.push('[/bank]');
+      note = 'Gaps: ' + g.answers.join(', ');
+    } else if (a.kind === 'marked') {
+      var ls = mix(a.lines, r).slice(0, 8), ans = [], got = {};
+      ls.forEach(function (l) {
+        var re = /\{([^{}\n]+)\}/g, m;
+        while ((m = re.exec(l))) { if (m[1].indexOf('*') > -1) continue; var w = m[1].split('|')[0].trim(); ans.push(w); got[w.toLowerCase()] = 1; }
+      });
+      var extras = mix(a.words.filter(function (w) { return !got[w]; }), r).slice(0, 2);
+      out = ['## ' + a.title, '> Complete the sentences from the lesson' + (ans.length ? ' with the words in the box.' : '.'), ''];
+      if (ans.length) out.push('[bank' + (extras.length ? ' +' + extras.join(', ') : '') + ']');
+      ls.forEach(function (l, i) { out.push((i + 1) + '. ' + l); });
+      if (ans.length) out.push('[/bank]');
+      note = 'Sentences: ' + ls.length + (ans.length ? ' · answers: ' + ans.join(', ') : '');
+    } else {
+      var ps = mix(a.pairs, r).slice(0, 8);
+      out = ['## ' + a.title, '> Match each word or phrase with its meaning.', '', '[match]'].concat(ps.map(function (p) {
+        return bx(p[0]).replace(/=/g, '-') + ' = ' + bx(p[1]);
+      }), ['[/match]']);
+      note = 'Words: ' + ps.map(function (p) { return p[0]; }).join(', ');
+    }
+    return { text: out.join('\n'), note: note };
+  }
 
   /* ---------- building the homework ---------- */
   function pull(src, kind) {                 // the clip, text or box blocks of an earlier exercise
@@ -2151,7 +2620,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     return out;
   }
   function exMarkup(e, carry) {
-    var out = ['## ' + (e.title || 'Exercise') + (e.time ? ' | ' + e.time + ' min' : '')], L = e.lines, at = -1, inInstr = false;
+    var out = ['## ' + (e.title || 'Exercise')], L = e.lines, at = -1, inInstr = false;
     walk(L, function (o) {
       if (o.block) { inInstr = false; if (o.tag !== 'teacher') out = out.concat(L.slice(o.s, o.e + 1)); return; }
       if (/^\[timer\s/i.test(o.t)) return;
@@ -2162,24 +2631,75 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     if (carry.length) out.splice(at > 0 ? at : 1, 0, '', carry.join('\n'));
     return out.join('\n');
   }
-  function buildText() {
+  function buildText() { return fixClipRefs(buildRaw()).text; }
+  function buildRaw() {
     var cp = carryPlan(), out = [];
     SEL.forEach(function (on, i) {
       if (!on) return;
       var carry = [];
       (cp.plan[i] || []).forEach(function (d) { carry = carry.concat(pull(LES.ex[d.from], d.kind)); });
-      out.push(exMarkup(LES.ex[i], carry));
+      var e = LES.ex[i];
+      if ($('o-mix').checked) e = { title: e.title, lines: mixLines(e.lines, rngFor('c' + i)) };
+      out.push(exMarkup(e, carry));
     });
-    if ($('o-write').checked && LES.discuss) out.push('## Writing | ' + WRITE_MIN + ' min\n> Write 80–100 words to answer this question.\n[write 80-100] ' + LES.discuss);
+    AUTO.forEach(function (a, i) { var m = ASEL[i] && autoMarkup(a, rngFor('a' + i)); if (m) out.push(m.text); });
+    if ($('o-write').checked && LES.discuss) out.push('## Writing\n> Write 80–100 words to answer this question.\n[write 80-100] ' + LES.discuss);
     return out.join('\n\n') + '\n';
+  }
+  // Clips are named by the part of their label before the dash: "Clip B – knocking on doors" is "Clip B".
+  function clipName(label) { return String(label || '').split(/\s+[–—-]\s+|:\s/)[0].trim(); }
+  var CLIP_REF = /\b(clips?|videos?|extracts?|recordings?)\s+([A-Z]|\d{1,2})\b/gi;
+  function clipsIn(text) {
+    var have = {};
+    text.split('\n').forEach(function (l) { var m = l.trim().match(/^\[play\s.*"([^"]+)"[^\]]*\]$/i); if (m) have[clipName(m[1]).toLowerCase()] = 1; });
+    return have;
+  }
+  function refName(m) { return m[1].replace(/s$/i, '').charAt(0).toUpperCase() + m[1].replace(/s$/i, '').slice(1).toLowerCase() + ' ' + m[2]; }
+  // "(Clip C)" after a quote or an example is dropped when the homework has no Clip C.
+  function fixClipRefs(text) {
+    var have = clipsIn(text), removed = {};
+    text = text.replace(/\s*\(((?:clips?|videos?|extracts?|recordings?)\s+(?:[A-Z]|\d{1,2}))(?:[,;][^)\n]*)?\)/gi, function (all, ref) {
+      var m = ref.match(/^(\S+)\s+(\S+)$/), name = refName(m);
+      if (have[name.toLowerCase()]) return all;
+      removed[name] = 1; return '';
+    });
+    return { text: text, removed: Object.keys(removed) };
+  }
+  // What the teacher should check: clips, texts, boxes and exercise numbers the homework doesn't have,
+  // and quotes said to come from a clip that aren't in its transcript.
+  function contentWarnings(fixed) {
+    var text = fixed.text, have = clipsIn(text), out = [], words = {};
+    summarize(LES).clips.forEach(function (c) { if (c.label) words[clipName(c.label).toLowerCase()] = norm(c.tr.join(' ')); });
+    function norm(s) { return String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+    if (fixed.removed.length) out.push('Removed the labels ' + fixed.removed.join(', ') + ' after examples, because the homework doesn’t have ' + (fixed.removed.length > 1 ? 'those clips.' : 'that clip.'));
+    var parts = text.split(/\n(?=## )/), seenText = false, prevBox = false;
+    parts.forEach(function (p, n) {
+      var title = (p.match(/^## (.*)/) || [, 'The grammar reminder'])[1], body = p.replace(/^## .*\n/, ''), lines = body.split('\n');
+      var prose = lines.filter(function (l) { return !/^\[(play|transcript|\/transcript)/i.test(l.trim()); }).join('\n');
+      var miss = {}, m;
+      CLIP_REF.lastIndex = 0;
+      while ((m = CLIP_REF.exec(prose))) { var name = refName(m); if (!have[name.toLowerCase()]) miss[name] = 1; }
+      if (Object.keys(miss).length) out.push('“' + title + '” mentions ' + Object.keys(miss).join(', ') + ', which ' + (Object.keys(miss).length > 1 ? 'are' : 'is') + ' not in this homework.');
+      var qre = /["“]([^"”\n]{8,}?)["”]\s*\(((?:clip|video|extract|recording)\s+(?:[A-Z]|\d{1,2}))/gi, q;
+      while ((q = qre.exec(prose))) {
+        var key = refName(q[2].match(/^(\S+)\s+(\S+)$/)).toLowerCase(), tw = words[key];
+        if (tw && tw.indexOf(norm(q[1])) < 0) out.push('“' + title + '”: “' + q[1] + '” is not in the transcript of ' + refName(q[2].match(/^(\S+)\s+(\S+)$/)) + '.');
+      }
+      if (/\bexercises?\s+\d+/i.test(prose)) out.push('“' + title + '” mentions an exercise by its number. The numbers in the homework may be different.');
+      var hasText = /^\[read\b/im.test(body), hasBox = /^\[(bank|vocab|phrases)\b/im.test(body);
+      if (/\b(the|this) (text|article|passage|story)\b/i.test(prose) && !hasText && !seenText) out.push('“' + title + '” mentions a text, but the homework has no reading text before it.');
+      if (/\b(the box|word box|word bank)\b/i.test(prose) && !hasBox && !prevBox) out.push('“' + title + '” mentions a box, but there is no word bank or vocabulary box with it.');
+      seenText = seenText || hasText; prevBox = hasBox;
+    });
+    return out;
   }
   function lessonOpts() {
     return { look: (document.querySelector('input[name=look]:checked') || {}).value, title: $('hw-title').value.trim() || LES.meta.title || 'Homework',
-      level: LES.meta.level || '', key: $('o-key').checked, show: $('o-show').checked, name: $('o-name').checked, date: $('o-date').checked, text: buildText(), lang: 'en' };
+      key: $('o-key').checked, show: $('o-show').checked, name: $('o-name').checked, date: $('o-date').checked, text: buildText(), lang: 'en' };
   }
   function homeworkHtml(o) {
     var look = FONTS[o.look] ? o.look : 'academic', title = o.title;
-    var data = { title: title, teacher: teacherName(), level: o.level, key: o.key, show: o.show, name: o.name, date: o.date, text: o.text, lang: o.lang };
+    var data = { title: title, teacher: teacherName(), key: o.key, show: o.show, name: o.name, date: o.date, text: o.text, lang: o.lang };
     var json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     var S = 'script';
     return '<!doctype html>\n<html lang="' + (o.lang === 'es' ? 'es' : 'en') + '" data-theme="light" data-style="' + look + '">\n<head>\n<meta charset="utf-8">\n' +
@@ -2258,7 +2778,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
 
   /* ---------- AI mode: the prompt ---------- */
   var ATYPES = [['gap_fill', 'Gap fill'], ['multiple_choice', 'Multiple choice'], ['matching', 'Matching'],
-    ['error_correction', 'Error correction'], ['transformation', 'Sentence transformation'], ['writing', 'Short writing task']];
+    ['error_correction', 'Error correction'], ['reading_comprehension', 'Reading comprehension'], ['writing', 'Short writing task']];
   $('a-types').innerHTML = ATYPES.map(function (t) { return '<label class="chk"><input type="checkbox" value="' + t[0] + '"><span>' + t[1] + '</span></label>'; }).join('');
   function spanishOK() { return /^A[12]$/.test($('a-level').value); }
   function syncLang() {
@@ -2283,8 +2803,9 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     '      "items": [{ "left": "I have never", "right": "been to Asia." }, { "left": "Have you ever", "right": "met a famous person?" }] },',
     '    { "type": "error_correction", "title": "Find the mistake", "instructions": "Each sentence has one mistake. Write the correct sentence.", "minutes": 5,',
     '      "items": [{ "wrong": "I have saw that film.", "correct": ["I have seen that film.", "I\'ve seen that film."] }] },',
-    '    { "type": "transformation", "title": "Same meaning", "instructions": "Complete the second sentence so it means the same as the first. Use the word given.", "minutes": 6,',
-    '      "items": [{ "sentence": "This is my first visit to Paris.", "key_word": "NEVER", "start": "I", "answer": ["have never been to", "\'ve never been to"], "end": "Paris before." }] },',
+    '    { "type": "reading_comprehension", "title": "A life on the road", "instructions": "Read the text. Then answer the questions.", "minutes": 10,@TEXT@',
+    '      "items": [{ "statement": "Ana has visited more than ten countries.", "answer": false, "evidence": "she has been to eight countries" },',
+    '        { "question": "Why did Ana start travelling?", "options": ["For her job", "To learn languages", "To visit her family"], "answer": "For her job", "evidence": "her new job took her to Lisbon" }] },',
     '    { "type": "writing", "title": "Your experiences", "instructions": "Write about something you have done.", "minutes": 15,',
     '      "items": [{ "prompt": "Write about the most interesting place you have ever visited.", "min": 80, "max": 100 }] }',
     '  ]',
@@ -2292,7 +2813,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   ].join('\n');
   function makePrompt() {
     var level = $('a-level').value, focus = $('a-focus').value, topic = $('a-topic').value.trim(), must = $('a-must').value.trim(), src = $('a-src').value.trim();
-    var n = +$('a-n').value, es = $('a-lang').value === 'es' && spanishOK(), own = $('a-rem-own').value.trim(), rem = $('a-rem').checked && !own;
+    var n = +$('a-n').value, es = $('a-lang').value === 'es' && spanishOK(), adapt = $('a-adapt').checked, own = $('a-rem-own').value.trim(), rem = $('a-rem').checked && !own;
     var types = Array.prototype.map.call($('a-types').querySelectorAll('input:checked'), function (x) { return x.value; });
     var P = [];
     P.push('You are an experienced teacher of English as a foreign language. Write self-correcting homework for students at CEFR level ' + level + '.');
@@ -2303,7 +2824,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     if (must) P.push('- The exercises must include: ' + must);
     P.push('- Number of exercises: ' + n + '.');
     if (types.length) P.push('- Exercise types: use only these: ' + types.join(', ') + '.' + (types.length > n ? ' Choose the ' + n + ' that suit the topic best.' : types.length < n ? ' You can use a type more than once.' : ''));
-    else P.push('- Exercise types: choose the best mix for the level and topic from gap_fill, multiple_choice, matching, error_correction, transformation and writing.');
+    else P.push('- Exercise types: choose the best mix for the level and topic from gap_fill, multiple_choice, matching, error_correction, reading_comprehension and writing.');
     P.push(es ? '- Language: write every "title", "instructions" and the reminder "rule" in Spanish from Argentina (use vos). All sentences that students read or answer stay in English.'
               : '- Language: write everything in English. Keep the instructions short and clear.');
     P.push(rem ? '- Grammar reminder: fill in "reminder": the rule in one or two short sentences, the form pattern, and exactly two example sentences. Make sure they are correct.'
@@ -2312,22 +2833,6 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       P.push('', 'SOURCE MATERIAL');
       P.push('Build the exercises from the text between the lines of quotation marks. You can take verbs, words or example sentences from it. If it contains an exercise, use that exercise as one of the ' + n + ' exercises. If it is incomplete or has mistakes, complete or correct it first.');
       P.push('"""', src, '"""');
-    }
-    if (SRC) {
-      var LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], from = LV.indexOf(SRC.cefr), to = LV.indexOf(level);
-      if (from > -1 && to > -1 && from !== to) {
-        P.push('', 'LEVEL CHANGE');
-        P.push(to < from
-          ? 'The LessonRender lesson below was for ' + SRC.cefr + ' students. This homework is for a ' + level + ' student: use the same topic and material, but choose easier words and grammar from it, write simpler sentences and ask easier questions. For listening, ask about the clearest parts of the clips.'
-          : 'The LessonRender lesson below was for ' + SRC.cefr + ' students. This homework is for a ' + level + ' student: use the same topic and material, but make the items more demanding, with less common words, more complex grammar and questions that need closer listening or reading.');
-      }
-      P.push('', 'LESSON MATERIAL');
-      P.push('The students had a class with the lesson summarised between the lines of quotation marks below. Its texts and transcripts are authentic material: real people writing and speaking. Base the homework on this material and on the language the class practised.');
-      P.push($('a-s-new').checked
-        ? 'Write new items. Do not copy the sentences of the class exercises: students have already done them. Use the same words, grammar, texts and transcripts in new sentences, in exercise types that suit them.'
-        : 'You may reuse sentences from the class exercises, but change the exercise type or the way each item is asked, so students do not repeat the class exercises exactly.');
-      if (clipsOn()) P.push('Students can watch the clips again. To write a listening exercise about a clip, add "clip" with its number to that exercise, for example "clip": 1. In "title" and "instructions", don\'t number the clip: write "the video" or "the recording". Ask about specific details that students can hear in that clip, and make every answer findable in that clip\'s words alone. Do not copy whole lines of the transcript into the exercise.');
-      P.push('"""', srcText(), '"""');
     }
     P.push('', 'If an image is attached to this message, transcribe it and use it as source material, in the same way as pasted text.');
     P.push('', 'RULES');
@@ -2338,22 +2843,21 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     P.push('- multiple_choice: three or four options. "answer" is the exact text of the correct option.');
     P.push('- matching: 5 to 8 pairs. Each left side matches only one right side.');
     P.push('- error_correction: each "wrong" sentence has exactly one mistake. "correct" lists the whole corrected sentence and any other correct versions.');
-    P.push('- transformation: "start" + answer + "end" make a second sentence with the same meaning as "sentence". The answer has 2 to 5 words and includes "key_word", which students may not change.');
+    P.push('- reading_comprehension: at most one in the homework. 6 to 8 items about the text, in the order of the text: true or false "statement"s ("answer" is true or false) and multiple-choice "question"s (three options; "answer" is the exact text of the correct option). Ask only about what the text says, not about opinions. Each item has "evidence": 5 to 20 words copied exactly, character by character, from the text, that prove the answer.');
+    P.push(src && !adapt ? '- reading_comprehension uses the text in SOURCE MATERIAL. Don\'t copy the text into your answer: the page adds it. Copy "evidence" from it exactly.'
+      : src ? '- reading_comprehension: put in "text" a version of the text in SOURCE MATERIAL for ' + level + ' students. Simplify the words and grammar where they are above ' + level + '. If the text is cut off or incomplete, complete it in the same style. Keep the facts, the people and the order of events. Separate paragraphs with a blank line. Copy "evidence" exactly from your "text".'
+      : '- reading_comprehension: write in "text" an original text of 150 to 300 words on the topic, for ' + level + ' students. Separate paragraphs with a blank line. Copy "evidence" exactly from your "text".');
     P.push('- writing: "prompt" is the task. "min" and "max" are the number of words.');
-    P.push('- "minutes" is how long a student needs for the exercise.');
-    if (clipsOn()) P.push('- "clip" is optional. Use it only for exercises about one of the lesson\'s clips. An exercise with "clip" asks only about that clip. For questions about another clip, write a separate exercise with that clip\'s number.');
+    P.push('- "minutes" is how long a student needs for the exercise. Never mention the level or the time in any text students see.');
     P.push('', 'ANSWER FORMAT');
     P.push('Reply with only one JSON object in a code block, with no comments, in this format. It shows every exercise type; include only the types you use, with all their items:');
-    P.push('```json', clipsOn() ? EXAMPLE.replace('"title": "Choose the answer",', '"title": "Choose the answer", "clip": 1,') : EXAMPLE, '```');
+    P.push('```json', EXAMPLE.replace('@TEXT@', src && !adapt ? '' : ' "text": "Ana is a nurse. Two years ago her new job took her to Lisbon …",'), '```');
     return P.join('\n');
   }
   function showPrompt() {
     syncLang(); $('a-prompt').textContent = makePrompt();
-    var long = SRC && srcText().length > 12000;
-    $('a-s-len').hidden = !long;
-    if (long) $('a-s-len').textContent = 'This lesson makes a long prompt. If the AI stops before the end of its answer, untick the parts you don\u2019t need, such as some transcripts.';
   }
-  ['a-level', 'a-focus', 'a-topic', 'a-must', 'a-src', 'a-n', 'a-lang', 'a-rem', 'a-rem-own', 'a-types'].forEach(function (id) {
+  ['a-level', 'a-focus', 'a-topic', 'a-must', 'a-src', 'a-adapt', 'a-n', 'a-lang', 'a-rem', 'a-rem-own', 'a-types'].forEach(function (id) {
     $(id).addEventListener('input', showPrompt); $(id).addEventListener('change', showPrompt);
   });
   showPrompt();
@@ -2376,10 +2880,8 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     if (a) copyPrompt(a.textContent.trim());
   });
 
-  /* ---------- AI mode: a LessonRender lesson as source material ---------- */
-  // The AI gets a plain summary: texts, transcripts, vocabulary and the class sentences with their answers filled in.
-  // Markup, teacher's notes, timers, role cards, pictures and links stay out.
-  var SRC = null;                            // { les, title, level, clips, parts }
+  /* ---------- what the new exercises are made from ---------- */
+  // The texts, clip transcripts and vocabulary of a LessonRender lesson, as plain text.
   function fillGaps(t) {
     return String(t).replace(/\\([{}\[\]])/g, '$1').replace(/\{([^{}\n]+)\}(?:\([^()\n]+\))?/g, function (_, g) {
       var opts = g.split('|').map(function (x) { return x.trim(); }), star = opts.filter(function (x) { return x.charAt(0) === '*'; });
@@ -2395,171 +2897,35 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     return a.map(function (x) { return String(x || '').trim(); }).filter(Boolean);
   }
   function summarize(les) {
-    var vocab = [], texts = [], clips = [], items = [], discuss = [], seen = {};
+    var vocab = [], texts = [], clips = [], seen = {};
     les.ex.forEach(function (e) {
-      var L = e.lines, mine = [], last = null;
+      var L = e.lines, last = null;
       walk(L, function (o) {
         var m;
         if (!o.block) {
-          var t = o.t;
-          if (!t || t.charAt(0) === '>' || /^#/.test(t)) return;
-          if ((m = t.match(/^\[play\s+(.+)\]$/i))) {
-            var pa = unquoted(m[1]).split(/\s+/), lab = (m[1].match(/"([^"]*)"/) || [])[1] || '', key = pa.slice(0, 3).join(' ');
-            last = seen[key] || (seen[key] = { line: t, label: lab, src: pa[0], st: pa[1] ? secs(pa[1]) : 0, en: pa[2] ? secs(pa[2]) : 0, tr: [] });
+          if ((m = o.t.match(/^\[play\s+(.+)\]$/i))) {
+            var pa = unquoted(m[1]).split(/\s+/), key = pa.slice(0, 3).join(' ');
+            last = seen[key] || (seen[key] = { line: o.t, label: (m[1].match(/"([^"]*)"/) || [])[1] || '', src: pa[0], tr: [] });
             if (clips.indexOf(last) < 0) clips.push(last);
-            return;
           }
-          if ((m = t.match(/^\[tf\]\s*(.*?)\s*\[(t|f)\]\s*$/i))) { mine.push(clean(m[1]) + ' (' + (m[2].toLowerCase() === 't' ? 'true' : 'false') + ')'); return; }
-          if ((m = t.match(/^\[short\]\s*(.*)$/i))) { var q = m[1].lastIndexOf('='); if (q > 0) mine.push(clean(m[1].slice(0, q)) + ' — ' + clean(m[1].slice(q + 1).split('|')[0])); return; }
-          if ((m = t.match(/^\[discuss\]\s*(.*)$/i))) { discuss.push(clean(m[1])); return; }
-          if (/^\[/.test(t)) return;               // odd one out, pictures, timers, links
-          if (/\{[^{}\n]+\}/.test(t)) mine.push(clean(t.replace(/^([-*+]|\d+[.)])\s+/, '')));
           return;
         }
         var B = blockLines(L, o);
         if (o.tag === 'vocab') B.forEach(function (x) { var i = x.indexOf('='); if (i > 0) vocab.push(clean(x.slice(0, i)) + ' = ' + clean(x.slice(i + 1))); });
         else if (o.tag === 'phrases') B.forEach(function (x) { vocab.push(clean(x.replace(/^[-*]\s+/, ''))); });
         else if (o.tag === 'read') {
-          var head = o.first.split('|'), body = L.slice(o.s + 1, o.e).join('\n').split(/\n\s*\n/).map(clean).filter(Boolean);
-          if (body.length) texts.push({ title: clean(head[0] || ''), source: clean(head[1] || ''), body: body });
+          var body = L.slice(o.s + 1, o.e).join('\n').split(/\n\s*\n/).map(clean).filter(Boolean);
+          if (body.length) texts.push({ title: clean(o.first.split('|')[0] || ''), body: body });
         }
-        else if (o.tag === 'quote') { var who = (L[o.s].match(/"([^"]*)"/) || [])[1]; texts.push({ title: 'Quotation' + (who ? ' by ' + who : ''), source: '', body: [B.map(clean).join(' ')] }); }
         else if (o.tag === 'transcript') {
           var lines = B.filter(function (x) { return !/^\[.*\]$/.test(x); }).map(clean);
           if (last && !last.tr.length) last.tr = lines;
-          else if (lines.length) texts.push({ title: 'Transcript', source: '', body: lines });
+          else if (lines.length) texts.push({ title: 'Transcript', body: lines });
         }
-        else if (o.tag === 'm') {
-          var qs = B.filter(function (x) { return !/^[*-]\s/.test(x); }).map(clean).join(' '), ok = B.filter(function (x) { return /^\*\s/.test(x); })[0];
-          if (ok) mine.push(qs + ' — ' + clean(ok.replace(/^\*\s+/, '')));
-        }
-        else if (o.tag === 'match' || o.tag === 'timeline') B.forEach(function (x) { var i = x.indexOf('='); if (i > 0) mine.push(clean(x.slice(0, i)) + ' = ' + clean(x.slice(i + 1))); });
-        else if (o.tag === 'fix') B.forEach(function (x) { if (x.charAt(0) === '=') mine.push(clean(x.slice(1).split('|')[0])); });
-        else if (o.tag === 'transform' && B.length >= 2) {
-          var parts = B.slice(1).join(' ').split(/\s*=\s*/);
-          if (parts.length >= 2) mine.push(clean([parts[0], parts[1].split('|')[0], parts.slice(2).join(' ')].join(' ')));
-        }
-        else if (o.tag === 'order') mine.push(B.map(clean).join(' / '));
-        else if (o.tag === 'sort') B.forEach(function (x) { mine.push(clean(x)); });
-        else if (o.tag === 'bank') B.forEach(function (x) { if (/\{[^{}\n]+\}/.test(x)) mine.push(clean(x.replace(/^([-*+]|\d+[.)])\s+/, ''))); });
-        else if (o.tag === 'long') { var lq = B.filter(function (x) { return x.charAt(0) !== '='; }).map(clean).join(' '); if (lq) mine.push(lq); }
-        // note, roles and teacher blocks stay out
       });
-      if (mine.length) items.push({ title: clean(e.title), lines: mine });
     });
-    clips = clips.filter(function (c) { return c.tr.length; });   // a clip is useful only with its words
-    clips.forEach(function (c, i) { c.n = i + 1; });
-    return { vocab: vocab, texts: texts, clips: clips, items: items, discuss: discuss };
+    return { vocab: vocab, texts: texts, clips: clips.filter(function (c) { return c.tr.length; }) };   // a clip is useful only with its words
   }
-  function range(c) { return c.st || c.en ? fmtT(c.st) + (c.en ? '–' + fmtT(c.en) : ' to the end') : 'whole recording'; }
-  function fmtT(s) { s = Math.round(s); var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
-  function srcText() {                       // the summary that goes into the prompt
-    if (!SRC) return '';
-    var S = SRC.sum, P = ['Lesson: ' + SRC.title + (SRC.level ? ' (' + SRC.level + ')' : '')];
-    if ($('a-s-texts').checked) S.texts.forEach(function (t) { P.push('', 'TEXT' + (t.title ? ': ' + t.title : '') + (t.source ? ' (source: ' + t.source + ')' : ''), t.body.join('\n')); });
-    if ($('a-s-clips').checked) S.clips.forEach(function (c) { P.push('', 'CLIP ' + c.n + (c.label ? ': ' + c.label : '') + ' (' + range(c) + '). What the speakers say:', c.tr.join('\n')); });
-    if ($('a-s-vocab').checked && S.vocab.length) P.push('', 'VOCABULARY FROM THE LESSON', S.vocab.map(function (v) { return '- ' + v; }).join('\n'));
-    if ($('a-s-items').checked && S.items.length) {
-      P.push('', 'SENTENCES FROM THE CLASS EXERCISES (with the answers)');
-      S.items.forEach(function (x) { P.push(x.title + ':', x.lines.map(function (l) { return '- ' + l; }).join('\n')); });
-    }
-    if ($('a-s-disc').checked && S.discuss.length) P.push('', 'DISCUSSION QUESTIONS FROM THE LESSON', S.discuss.map(function (d) { return '- ' + d; }).join('\n'));
-    return P.join('\n');
-  }
-  function clipsOn() { return !!(SRC && $('a-s-clips').checked && SRC.sum.clips.length); }
-  function setSource(les) {
-    var S = summarize(les);
-    SRC = { title: les.meta.title || 'Untitled lesson', level: les.meta.level || '', sum: S };
-    SRC.les = les;
-    SRC.cefr = (String(SRC.level).toUpperCase().match(/\b[ABC][12]\b/) || [''])[0];
-    fillFromLesson(true);
-    function n(x, one, many) { return x + ' ' + (x === 1 ? one : many); }
-    $('a-s-title').textContent = SRC.title;
-    $('a-s-meta').textContent = [SRC.level, n(S.texts.length, 'text', 'texts'), n(S.clips.length, 'clip with transcript', 'clips with transcripts'),
-      n(S.vocab.length, 'vocabulary item', 'vocabulary items'), n(S.items.reduce(function (a, x) { return a + x.lines.length; }, 0), 'class sentence', 'class sentences')].filter(Boolean).join(' · ');
-    [['a-s-texts', S.texts.length], ['a-s-clips', S.clips.length], ['a-s-vocab', S.vocab.length], ['a-s-items', S.items.length], ['a-s-disc', S.discuss.length]].forEach(function (x) {
-      var c = $(x[0]); c.checked = !!x[1]; c.disabled = !x[1]; c.parentNode.classList.toggle('off', !x[1]);
-    });
-    $('a-s-new').checked = true;
-    $('a-s-none').hidden = true; $('a-s-card').hidden = false; $('a-s-err').hidden = true;
-    showPrompt();
-  }
-  // What the lesson sets in the form. Loading a lesson always replaces these fields; the teacher's later changes win.
-  var TYPE_OF = { gap: 'gap_fill', wf: 'gap_fill', drop: 'gap_fill', short: 'gap_fill', m: 'multiple_choice', tf: 'multiple_choice',
-    match: 'matching', sort: 'matching', fix: 'error_correction', transform: 'transformation', long: 'writing', write: 'writing' };
-  var FROM = {};                             // field id -> value set from the lesson
-  function lessonValues(les) {
-    var v = {}, ex = les.ex.filter(cand), cats = {}, types = {};
-    if (SRC.cefr) v['a-level'] = SRC.cefr;
-    v['a-topic'] = [les.meta.title, les.meta.subtitle].filter(Boolean).join(': ');
-    ex.forEach(function (e) {
-      cats[e.cat] = 1;
-      Object.keys(TYPE_OF).forEach(function (k) { if (e.c[k]) types[TYPE_OF[k]] = 1; });
-    });
-    v['a-focus'] = cats.grammar && !cats.vocabulary ? 'grammar' : cats.vocabulary && !cats.grammar ? 'vocabulary' : 'mix';
-    v['a-types'] = Object.keys(types).sort().join(',');
-    v['a-n'] = String(Math.max(1, Math.min(6, ex.length)));
-    v['a-title'] = les.meta.title || '';
-    var st = String(les.meta.style || '').toLowerCase();
-    v['a-looks'] = FONTS[st] ? st : 'academic';
-    return v;
-  }
-  function readField(id) {
-    if (id === 'a-types') return Array.prototype.filter.call($('a-types').querySelectorAll('input'), function (x) { return x.checked; }).map(function (x) { return x.value; }).sort().join(',');
-    if (id === 'a-looks') return (document.querySelector('input[name=alook]:checked') || {}).value;
-    return $(id).value;
-  }
-  function writeField(id, val) {
-    if (id === 'a-types') each($('a-types').querySelectorAll('input'), function (x) { x.checked = val.split(',').indexOf(x.value) > -1; });
-    else if (id === 'a-looks') { var r = document.querySelector('input[name=alook][value=' + val + ']'); if (r) r.checked = true; }
-    else $(id).value = val;
-  }
-  var DEFAULTS = { 'a-lang': 'en', 'a-rem': false };   // options the lesson can't set go back to their defaults
-  function fillFromLesson(note) {
-    var v = lessonValues(SRC.les), replaced = [];
-    Object.keys(v).forEach(function (id) {
-      var before = readField(id);
-      if (note && id === 'a-topic' && before.trim() && before !== v[id] && !FROM[id]) replaced.push('Your topic “' + before.trim() + '” was replaced.');
-      writeField(id, v[id]);
-    });
-    $('a-lang').value = DEFAULTS['a-lang']; $('a-rem').checked = DEFAULTS['a-rem'];
-    FROM = v;
-    var typeNames = v['a-types'] ? v['a-types'].split(',').map(function (t) { return t.replace('_', ' '); }).join(', ') : 'chosen by the AI';
-    $('a-s-filled').textContent = 'Filled in from the lesson: ' + [v['a-level'], v['a-topic'], v['a-n'] + ' exercises', typeNames].filter(Boolean).join(' · ') + '. ' + replaced.join(' ');
-    tags();
-  }
-  function tags() {                          // "from the lesson" next to each field that still holds the lesson's value
-    each(document.querySelectorAll('.fl'), function (t) { var id = t.getAttribute('data-fl'); t.hidden = !SRC || !(id in FROM) || readField(id) !== FROM[id]; });
-    var ln = $('a-lev-note'), lv = $('a-level').value;
-    ln.hidden = !SRC || !SRC.cefr || lv === SRC.cefr;
-    if (!ln.hidden) ln.textContent = 'Lesson: ' + SRC.cefr + ' · homework: ' + lv + '. The AI adapts the material to ' + lv + '.';
-  }
-  ['a-level', 'a-focus', 'a-topic', 'a-n', 'a-title', 'a-types', 'a-looks'].forEach(function (id) { $(id).addEventListener('input', tags); $(id).addEventListener('change', tags); });
-  $('a-s-reset').addEventListener('click', function () { fillFromLesson(false); showPrompt(); });
-  function addSourceText(t) {
-    var les = parseLesson(cleanPaste(t));
-    if (!les.ex.length) {
-      STRAY = t;
-      showErr($('a-s-err'), 'This file has no LessonRender exercises. If it’s your own material, you can use its text as source material.' +
-        '<br><button type="button" class="btn ghost" data-act="stray-src">Use this text as source material</button>');
-      return;
-    }
-    setSource(les);
-  }
-  function addSourceFile(f) {
-    var kind = otherKind(f);
-    if (kind === 'a photo') { showErr($('a-s-err'), 'This is a photo, not a LessonRender lesson. Attach it to your AI chat instead: the AI reads it and uses it as source material.'); return; }
-    if (kind) { showErr($('a-s-err'), 'This is ' + kind + ', not a LessonRender lesson. To use your own material, open it, copy its text and paste it in Source material below.'); return; }
-    var r = new FileReader(); r.onload = function () { addSourceText(String(r.result)); }; r.readAsText(f, 'utf-8');
-  }
-  $('a-s-add').addEventListener('click', function () { $('a-s-fi').click(); });
-  $('a-s-fi').addEventListener('change', function () { if (this.files && this.files[0]) addSourceFile(this.files[0]); this.value = ''; });
-  $('a-s-use').addEventListener('click', function () { if (LES) setSource(LES); });
-  $('a-s-remove').addEventListener('click', function () { SRC = null; FROM = {}; tags(); $('a-s-card').hidden = true; $('a-s-none').hidden = false; showPrompt(); });
-  ['a-s-texts', 'a-s-clips', 'a-s-vocab', 'a-s-items', 'a-s-disc', 'a-s-new'].forEach(function (id) { $(id).addEventListener('change', showPrompt); });
-  $('t-ai').addEventListener('click', function () {   // offer the lesson opened in the other tab
-    $('a-s-use').hidden = !LES; if (LES) $('a-s-use').textContent = 'Use “' + (LES.meta.title || 'the open lesson') + '”';
-  });
 
   /* ---------- AI mode: reading the answer ---------- */
   var AI = null;
@@ -2582,19 +2948,41 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   }
   var TYPE_ALIAS = { gapfill: 'gap_fill', gap: 'gap_fill', gaps: 'gap_fill', fill: 'gap_fill', multiplechoice: 'multiple_choice', mc: 'multiple_choice', choice: 'multiple_choice',
     match: 'matching', matching: 'matching', errorcorrection: 'error_correction', errors: 'error_correction', correction: 'error_correction',
-    transformation: 'transformation', transformations: 'transformation', sentencetransformation: 'transformation', keywordtransformation: 'transformation',
-    writing: 'writing', shortwriting: 'writing', shortwritingtask: 'writing', write: 'writing' };
-  // The AI numbers the clips; the player shows the lesson's own label. Make the instructions use the label.
-  function clipWords(t, clip) {
-    if (!clip) return t;
-    var video = YT.test(clip.src) || VIDEO_FILE.test(clip.src);
-    var name = String(clip.label || '').split(/\s+[–—-]\s+|:\s/)[0].trim() || (video ? 'the video' : 'the recording');
-    t = t.replace(/\b(clip|video|recording|extract)\s*(no\.?|number|#)?\s*\d+\b/gi, name);
-    if (video) t = t.replace(/\bListen to\b/g, 'Watch').replace(/\blisten to\b/g, 'watch');
-    return t;
+    writing: 'writing', shortwriting: 'writing', shortwritingtask: 'writing', write: 'writing',
+    readingcomprehension: 'reading_comprehension', reading: 'reading_comprehension', comprehension: 'reading_comprehension' };
+  // Reading: every answer must rest on words that are really in the text.
+  function flat(s) {
+    s = String(s || '').toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // accents don't count
+    return s.replace(/[‘’]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim();
+  }
+  function readingBlock(text) {
+    var ps = String(text).replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/);
+    if (ps.length === 1) ps = ps[0].split('\n');
+    ps = ps.map(one).filter(Boolean);
+    return ['[read]'].concat(ps.map(function (p, i) { return (i ? '\n' : '') + safeLead(bx(p)); }), ['[/read]', '']);
+  }
+  // AIs tend to put the right option first. Put it in a new position for each question, spread evenly
+  // (a bag of positions, refilled when empty). "All of the above" and the like stay at the end.
+  var BAGS = {}, LAST_OPT = /\b(all|none|both|neither) of (the )?(above|these|them)\b|^both [a-d] and [a-d]$/i;
+  function slot(n, r, bags) {
+    r = r || Math.random; bags = bags || BAGS;
+    var b = bags[n];
+    if (!b || !b.length) { b = bags[n] = []; for (var i = 0; i < n; i++) b.push(i); for (i = n - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = b[i]; b[i] = b[j]; b[j] = x; } }
+    return b.pop();
+  }
+  function mixOptions(opts, idx, r, bags) {
+    r = r || Math.random;
+    var free = [], fixed = [];
+    opts.forEach(function (o, i) { (LAST_OPT.test(o) ? fixed : free).push(i); });
+    if (free.indexOf(idx) < 0) return free.concat(fixed);
+    var rest = free.filter(function (i) { return i !== idx; });
+    for (var i = rest.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = rest[i]; rest[i] = rest[j]; rest[j] = x; }
+    rest.splice(slot(free.length, r, bags), 0, idx);
+    return rest.concat(fixed);
   }
   function aiToText(j) {
-    var es = $('a-lang').value === 'es' && spanishOK(), out = [], warns = [], files = [], items = 0, mins = 0, count = 0;
+    var es = $('a-lang').value === 'es' && spanishOK(), out = [], warns = [], items = 0, mins = 0, count = 0;
+    var src = $('a-src').value.trim(), keepText = src && !$('a-adapt').checked, readDone = false, readFlat = '';
     var own = $('a-rem-own').value.trim(), r = j.reminder;
     if (own) {
       out.push('[note reminder "' + (es ? 'Recordatorio de gramática' : 'Grammar reminder') + '"]');
@@ -2611,8 +2999,31 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     (Array.isArray(j.exercises) ? j.exercises : []).forEach(function (e, n) {
       var where = 'Exercise ' + (n + 1), type = TYPE_ALIAS[String(e && e.type || '').toLowerCase().replace(/[^a-z]/g, '')], body = [], k = 0, based = 0, bare = [];
       if (!type) { warns.push(where + ': unknown type “' + one(e && e.type) + '”, left out.'); return; }
+      var rtext = '', rflat = '', ritems = [];
+      if (type === 'reading_comprehension') {
+        rtext = keepText ? src : one(e.text) ? String(e.text) : '';
+        if (!rtext && !readDone) { warns.push(where + ': the text is missing, left out.'); return; }
+        rflat = readDone ? readFlat : flat(rtext);        // a second reading exercise uses the text already shown
+      }
       (Array.isArray(e.items) ? e.items : []).forEach(function (it, i) {
         var at = where + ', item ' + (i + 1);
+        if (type === 'reading_comprehension') {
+          var ev = flat(it && it.evidence), pos = ev ? rflat.indexOf(ev) : -1;
+          if (pos < 0) { warns.push(at + ': its evidence is not in the text, left out.'); return; }
+          if (it.statement != null) {
+            var tv = String(it.answer).toLowerCase();
+            if (!/^(true|false|t|f)$/.test(tv)) { warns.push(at + ': the answer is not true or false, left out.'); return; }
+            ritems.push({ pos: pos, lines: ['[tf] ' + line(it.statement) + ' [' + tv.charAt(0) + ']'] });
+          } else {
+            var ro = (it.options || []).map(one).filter(Boolean), ra = one(it.answer), ri = ro.indexOf(ra);
+            if (ri < 0) ri = ro.map(function (o) { return o.toLowerCase(); }).indexOf(ra.toLowerCase());
+            if (ro.length < 2 || ri < 0) { warns.push(at + ': the answer is not one of the options, left out.'); return; }
+            var ml = ['[m]', line(it.question || '')];
+            mixOptions(ro, ri).forEach(function (x) { ml.push((x === ri ? '* ' : '- ') + line(ro[x])); });
+            ritems.push({ pos: pos, lines: ml.concat(['[/m]']) });
+          }
+          k++; return;
+        }
         if (type === 'gap_fill') {
           var t = one(typeof it === 'string' ? it : it && (it.text || it.sentence)).replace(/^\d+[.)]\s*/, '');
           if (!/\{[^{}]+\}/.test(t)) { warns.push(at + ': no gap {…}, left out.'); return; }
@@ -2627,7 +3038,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
           if (idx < 0) idx = opts.map(function (o) { return o.toLowerCase(); }).indexOf(ans.toLowerCase());
           if (opts.length < 2 || idx < 0 || idx >= opts.length) { warns.push(at + ': the answer is not one of the options, left out.'); return; }
           body.push('[m]', line(it.question || ''));
-          opts.forEach(function (o, x) { body.push((x === idx ? '* ' : '- ') + line(o)); });
+          mixOptions(opts, idx).forEach(function (x) { body.push((x === idx ? '* ' : '- ') + line(opts[x])); });
           body.push('[/m]', ''); k++;
         } else if (type === 'matching') {
           var lft = line(it.left).replace(/=/g, '-'), rgt = line(it.right);
@@ -2637,11 +3048,6 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
           var c = alts(it.correct);
           if (!it.wrong || !c.length) { warns.push(at + ': the sentence or its correction is missing, left out.'); return; }
           body.push('[fix]', line(it.wrong), '= ' + c.join(' | '), '[/fix]', ''); k++;
-        } else if (type === 'transformation') {
-          var a = alts(it.answer), kw = one(it.key_word || it.keyword).replace(/[()]/g, '').toUpperCase();
-          if (!it.sentence || !a.length) { warns.push(at + ': the sentence or the answer is missing, left out.'); return; }
-          body.push('[transform]', line(it.sentence) + (kw ? ' (' + kw + ')' : ''),
-            plain(it.start).replace(/=/g, '-') + ' = ' + a.join(' | ') + ' = ' + plain(it.end).replace(/=/g, '-'), '[/transform]', ''); k++;
         } else if (type === 'writing') {
           var lo = parseInt(it.min, 10) || 80, hi = parseInt(it.max, 10) || Math.max(lo + 20, 100);
           body.push('[write ' + lo + '-' + hi + '] ' + plain(typeof it === 'string' ? it : it.prompt || it.task || '')); k++;
@@ -2651,16 +3057,18 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       if (based && bare.length) warns.push(where + ', item' + (bare.length > 1 ? 's ' : ' ') + bare.join(', ') + ': a gap has no word in brackets, so students can’t tell which word to use. Ask the AI to add it.');
       if (type === 'matching') { if (k < 2) { warns.push(where + ' needs at least two pairs, left out.'); return; } body = ['[match]'].concat(body, ['[/match]']); }
       if (type === 'gap_fill' && e.word_bank) body = ['[bank]'].concat(body, ['[/bank]']);
-      var m = parseInt(e.minutes, 10) || 0; mins += m; items += k; count++;
-      var clip = e.clip != null && SRC ? SRC.sum.clips[(parseInt(e.clip, 10) || 0) - 1] : null;
-      out.push('## ' + clipWords(line(e.title) || 'Exercise', clip) + (m ? ' | ' + m + ' min' : ''), '> ' + (clipWords(plain(e.instructions), clip) || '…'), '');
-      if (e.clip != null) {
-        if (clip) { out.push(clip.line, ''); if (!YT.test(clip.src) && !/^https?:/i.test(clip.src) && files.indexOf(clip.src) < 0) files.push(clip.src); }
-        else warns.push(where + ': clip ' + one(e.clip) + ' is not in the source lesson, so the exercise has no video.');
+      if (type === 'reading_comprehension') {           // the text once, then the items in the order of the text
+        ritems.sort(function (a, b) { return a.pos - b.pos; });
+        body = readDone ? [] : readingBlock(rtext);
+        ritems.forEach(function (x) { body = body.concat(x.lines, ['']); });
+        if (!readDone) readFlat = rflat;
+        readDone = true;
       }
+      var m = parseInt(e.minutes, 10) || 0; mins += m; items += k; count++;
+      out.push('## ' + (line(e.title) || 'Exercise'), '> ' + (plain(e.instructions) || '…'), '');
       out = out.concat(body, ['', '']);
     });
-    return { text: out.join('\n'), warns: warns, files: files, count: count, items: items, mins: mins, title: one(j.title) };
+    return { text: out.join('\n'), warns: warns, count: count, items: items, mins: mins, title: one(j.title) };
   }
   function readAnswer() {
     var st = $('a-status'), t = $('a-json').value;
@@ -2682,8 +3090,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     st.className = 'status ok';
     st.innerHTML = 'Ready: ' + (r.title ? '“' + esc(r.title) + '” · ' : '') + r.count + (r.count === 1 ? ' exercise' : ' exercises') + ' · ' + r.items + ' items' +
       (r.mins ? ' · about ' + minutes(r.mins) : '') +
-      (r.warns.length ? '<ul>' + r.warns.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
-      (r.files.length ? '<p class="note">This homework uses ' + r.files.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') + '. Put it in the same folder as the homework file.</p>' : '');
+      (r.warns.length ? '<ul>' + r.warns.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '');
     aiButtons();
   }
   function aiButtons() {
@@ -2692,7 +3099,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   }
   function aiOpts() {
     return { look: (document.querySelector('input[name=alook]:checked') || {}).value, title: $('a-title').value.trim() || AI.title || 'Homework',
-      level: $('a-level').value, key: $('a-key').checked, show: $('a-show').checked, name: $('a-name').checked, date: $('a-date').checked, text: AI.text,
+      key: $('a-key').checked, show: $('a-show').checked, name: $('a-name').checked, date: $('a-date').checked, text: AI.text,
       lang: $('a-lang').value === 'es' && spanishOK() ? 'es' : 'en' };
   }
   $('a-read').addEventListener('click', readAnswer);
@@ -2759,7 +3166,6 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     var act = b.getAttribute('data-act');
     if (act === 'to-ai') { $('load-err').hidden = true; toAI(''); }
     else if (act === 'stray-ai') { $('load-err').hidden = true; toAI(STRAY); }
-    else if (act === 'stray-src') { $('a-s-err').hidden = true; toAI(STRAY); }
   });
   $('choose').addEventListener('click', function () { $('fi').click(); });
   $('fi').addEventListener('change', function () { if (this.files && this.files[0]) readFile(this.files[0]); this.value = ''; });
@@ -2768,14 +3174,13 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     if (!t.trim()) { $('load-err').textContent = 'The box is empty. Paste the lesson text first.'; $('load-err').hidden = false; $('paste').focus(); return; }
     loadText(t);
   });
-  function dropZone() { return $('aimode').hidden ? $('drop') : document.querySelector('.srcles'); }
-  document.addEventListener('dragover', function (e) { e.preventDefault(); dropZone().classList.add('over'); });
-  document.addEventListener('dragleave', function () { dropZone().classList.remove('over'); });
+  document.addEventListener('dragover', function (e) { e.preventDefault(); if ($('aimode').hidden) $('drop').classList.add('over'); });
+  document.addEventListener('dragleave', function () { $('drop').classList.remove('over'); });
   document.addEventListener('drop', function (e) {
-    e.preventDefault(); dropZone().classList.remove('over');
+    e.preventDefault(); $('drop').classList.remove('over');
     var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if (!f) return;
-    if ($('aimode').hidden) readFile(f); else addSourceFile(f);
+    if ($('aimode').hidden) readFile(f);
   });
 })();
 </script>

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/homeworkrender-logo-dark.png">
-    <img src="assets/homeworkrender-logo-light.png" alt="HomeworkRender" width="440">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/homeworkrender-logo-dark.svg">
+    <img src="assets/homeworkrender-logo-light.svg" alt="HomeworkRender" width="440">
   </picture>
 </p>
 
@@ -38,20 +38,21 @@ A free AI writes them: Gemini, ChatGPT, Claude, DeepSeek, Copilot or Grok.
 3. Paste the AI's answer back.
 4. Download the homework.
 
-Start from scratch, from your own text, from a photo of a book, or from a LessonRender lesson you taught.
+Start from scratch, from your own text, or from a photo of a book.
 
 </td>
 <td width="50%" valign="top">
 
 ### ☑️ Reuse LessonRender exercises
 
-Pick exercises from a LessonRender lesson. Ready in seconds, with no AI.
+Reuse a LessonRender lesson and build new exercises from it. Ready in seconds, with no AI.
 
 1. Open the lesson's `data.md` file.
 2. Press **Pick for me**, or tick exercises by hand.
-3. Download the homework.
+3. Tick new exercises built from the lesson, if you like.
+4. Press **Reshuffle all** for a new version, then download the homework.
 
-Videos, reading texts and vocabulary boxes that an exercise needs come along with it.
+Class exercises come with their items in a new order and each multiple-choice answer in a new position. Videos, reading texts and vocabulary boxes that an exercise needs come along with it.
 
 </td>
 </tr>
@@ -70,7 +71,7 @@ Each part of the homework is a card you can change with a small form or as Markd
 
 | | |
 |---|---|
-| ✅ **Checks itself** | Per exercise or all at once. Capital letters, accents and a final full stop don't count. |
+| ✅ **Checks itself** | Per exercise or all at once. Capital letters, accents, punctuation and hyphens don't count. |
 | 💾 **Saves answers** | Students can close the page and come back later on the same device. |
 | 📤 **Sends results** | One button opens the share menu on a phone, or downloads the results on a computer. |
 | ▶️ **Plays clips** | YouTube clips play inside the page online. From a file, YouTube opens at the right second. |
@@ -86,16 +87,31 @@ Each part of the homework is a card you can change with a small form or as Markd
 | Multiple choice | choose one of three or four options |
 | Matching | match 5 to 8 pairs |
 | Error correction | rewrite a sentence with one mistake |
-| Sentence transformation | complete a sentence with the same meaning, using a key word |
+| Reading comprehension | read a text and answer true or false and multiple-choice questions |
 | Short writing task | write a text of a set length, with a word counter |
 
-From a LessonRender lesson, the homework can also use true or false, ordering, sorting, short answers, odd one out and open answers.
+For reading comprehension, the homework shows your text exactly as you pasted it, and the AI writes only the questions. Each answer must quote words from the text, and HomeworkRender leaves out any question whose quote isn't there. If the text is above the level or cut off, you can let the AI adapt it.
 
-## Four looks
+The AI places the right answer of each multiple-choice question; HomeworkRender moves it, so it lands on a, b, c and d about equally.
 
-| Academic | Editorial | Concrete | Notebook |
-|:---:|:---:|:---:|:---:|
-| Journal, quiet serif | Magazine, warm paper | Modern, bold | Playful, ruled paper |
+From a LessonRender lesson, the homework reuses the class exercises, including true or false, ordering, sorting, short answers, odd one out, sentence transformation and open answers. It can also build new exercises from the lesson, with no AI:
+
+| New exercise | Students… |
+|---|---|
+| Missing words from a clip | listen and fill one-word gaps in the transcript, with a word bank |
+| Missing words from a text | fill one-word gaps in a reading text, with a word bank |
+| Language from the lesson | complete class sentences with the gaps you marked, with a word bank |
+| Vocabulary from the lesson | match words from the vocabulary box with their meanings |
+
+Every new gap is one word taken from the lesson's own sentences, so the answer key is always right. Each word bank has two extra words.
+
+## Six looks
+
+| Academic | Editorial | Concrete | Notebook | Future | Cartoon |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Exam paper, serious serif | Magazine, warm paper | Modern, bold | Playful, ruled paper | Sci-fi, neon sans | Comic book, bold |
+
+Each look has a light and a dark theme. Printed copies leave out the colours and keep the layout compact.
 
 ## Files
 

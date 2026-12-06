@@ -147,7 +147,7 @@ h4{font-family:var(--head);font-weight:700;font-size:21px;margin:30px 0 10px}
 .score{display:inline-block;font-weight:800;font-size:11px;margin-left:6px}
 .phone{width:150px;flex:none;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:12px 10px 14px;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
 .phone .ph-h{font-family:var(--head);font-weight:700;font-size:13px;margin:0 0 6px}
-.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:300px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:300px}
 .sw div{border:2px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--paper);font-size:10.5px;font-weight:800}
 .sw div i{display:block;height:44px;border-bottom:1px solid var(--rule);font-style:normal;font-size:20px;padding:8px 8px 0;line-height:1}
 .sw div span{display:block;padding:4px 6px}
@@ -215,8 +215,7 @@ footer a{color:var(--hd)}
     <ul class="toc">
       <li><a href="#tabs">The two tabs</a></li>
       <li><a href="#write">Write new exercises</a></li>
-      <li><a href="#lesson">Start from a lesson</a></li>
-      <li><a href="#reuse">Reuse exercises</a></li>
+      <li><a href="#reuse">Reuse a lesson</a></li>
       <li><a href="#make">Make homework</a></li>
       <li><a href="#edit">Edit a homework</a></li>
       <li><a href="#students">For students</a></li>
@@ -233,12 +232,12 @@ footer a{color:var(--hd)}
       <div class="step">
         <div class="art navy"><div class="chooser"><div class="on">Write new exercises<small>A free AI writes them.</small></div><div>Reuse LessonRender exercises<small>No AI.</small></div></div></div>
         <h3><span class="n">A</span>Write new exercises</h3>
-        <p>A free AI chat writes new exercises from your instructions. You can start from scratch, from your own text, or from a LessonRender lesson. It takes a few minutes.</p>
+        <p>A free AI chat writes new exercises from your instructions. You can start from scratch, from your own text or from a photo of a book. It takes a few minutes.</p>
       </div>
       <div class="step">
         <div class="art navy"><div class="chooser"><div>Write new exercises<small>A free AI writes them.</small></div><div class="on" style="transform:rotate(2deg) translateY(-3px)">Reuse LessonRender exercises<small>No AI.</small></div></div></div>
         <h3><span class="n">B</span>Reuse LessonRender exercises</h3>
-        <p>You open a LessonRender lesson and tick the exercises you want. No AI is involved, so it’s ready in seconds. Use it to give students the class exercises again as homework.</p>
+        <p>You open a LessonRender lesson, tick the class exercises you want and add new exercises built from the lesson. No AI is involved, so it’s ready in seconds, and every answer comes from your lesson.</p>
       </div>
     </div>
   </section>
@@ -313,81 +312,22 @@ footer a{color:var(--hd)}
         <tr><td>Focus</td><td>Grammar, vocabulary, or a mix of both.</td></tr>
         <tr><td>Topic</td><td>What the homework is about, for example <i>Present perfect for life experiences</i> or <i>Food and cooking</i>.</td></tr>
         <tr><td>Must include</td><td>Anything the exercises have to contain, such as certain words or a kind of question.</td></tr>
-        <tr><td>Source material</td><td>Paste any text: an article, grammar rules, or an exercise from your own lessons. The AI builds the exercises from it. A pasted exercise goes into the homework; if it is incomplete or has mistakes, the AI completes or corrects it first.</td></tr>
-        <tr><td>Exercise types</td><td>Gap fill, multiple choice, matching, error correction, sentence transformation and a short writing task. Leave them all blank to let the AI choose.</td></tr>
+        <tr><td>Source material</td><td>Paste any text: an article, grammar rules, or an exercise from your own lessons. The AI builds the exercises from it. A pasted exercise goes into the homework; if it is incomplete or has mistakes, the AI completes or corrects it first. For reading comprehension, this is the text students read.</td></tr>
+        <tr><td>Let the AI adapt the text</td><td>For reading comprehension. Unticked, the homework shows your text exactly as you pasted it. Ticked, the AI simplifies it for the level of the homework, or completes it if you pasted only part of it, and the homework shows the AI’s version.</td></tr>
+        <tr><td>Exercise types</td><td>Gap fill, multiple choice, matching, error correction, reading comprehension and a short writing task. Leave them all blank to let the AI choose.</td></tr>
         <tr><td>Number of exercises</td><td>From 1 to 8. Each exercise has 6 to 10 items; a writing task has one.</td></tr>
         <tr><td>Instruction language</td><td>English, or Spanish for A1 and A2. With Spanish, the instructions, buttons and results page are in Spanish, and the sentences stay in English.</td></tr>
         <tr><td>Grammar reminder</td><td>Tick it and the AI writes a short box with the rule, the form and two examples. Or paste your own reminder in the box below: yours is used.</td></tr>
       </tbody>
     </table>
 
-    <div class="tip"><p><b>See the prompt</b>, under the AI buttons, shows the whole prompt. It changes as you fill in the form.</p></div>
-  </section>
-
-  <!-- ============ lesson as starting point ============ -->
-  <section class="sec" id="lesson">
-    <h2>Start from a LessonRender lesson <small>optional, in Write new exercises</small></h2>
-    <p class="lead">Give the AI a LessonRender lesson you taught. It writes new exercises with the same texts, clips and language, and the form is filled in for you.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="art">
-          <div><div class="file md"><b>.md</b></div><span class="cap">data.md</span></div>
-          <span class="arrow">→</span>
-          <div class="drop" style="max-width:150px"><span class="mb g ring cur" style="white-space:normal">Add a LessonRender file (.md)</span></div>
-        </div>
-        <h3><span class="n">1</span>Add the lesson</h3>
-        <p>Click <b>Add a LessonRender file (.md)</b>, or drag the file onto the box. If a lesson is open in the other tab, a button offers to use it.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
-          <p class="fl" style="margin-top:0">Level <span class="tag">from the lesson</span></p><div class="fd">C1</div>
-          <p class="fl">Topic <span class="tag">from the lesson</span></p><div class="fd t">Concrete furniture</div>
-          <p class="fl">Number of exercises <span class="tag">from the lesson</span></p><div class="fd">4</div>
-        </div></div>
-        <h3><span class="n">2</span>Check the form</h3>
-        <p>The level, topic, focus, exercise types, number of exercises, title and look are filled in. Each one shows <b>from the lesson</b> until you change it. Your changes always win.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
-          <p class="fl" style="margin-top:0">Give the AI</p>
-          <div style="display:flex;flex-wrap:wrap;gap:5px"><span class="pill">☑ Reading texts</span><span class="pill">☑ Transcripts</span><span class="pill">☑ Vocabulary</span><span class="pill">☑ Class sentences</span><span class="pill">☐ Discussion</span></div>
-          <p class="fl" style="margin-top:10px">☑ Write new items</p>
-        </div></div>
-        <h3><span class="n">3</span>Choose what the AI gets</h3>
-        <p>Untick any part you don’t need. With <b>Write new items</b> ticked, the AI doesn’t copy the class exercises. Untick it to let the AI reuse class sentences in a different exercise type.</p>
-      </div>
-    </div>
-
-    <div class="cols" style="margin-top:20px">
-      <div class="box">
-        <h3>What the AI gets</h3>
-        <ul>
-          <li>a plain summary of the lesson, never the markup</li>
-          <li>reading texts</li>
-          <li>clip transcripts, numbered and with their times</li>
-          <li>vocabulary</li>
-          <li>sentences from the class exercises, with the answers filled in</li>
-          <li>discussion questions</li>
-        </ul>
-        <p>Teacher’s notes, timers, role cards, pictures, links, odd one out and clips without a transcript stay out.</p>
-      </div>
-      <div class="box">
-        <h3>Good to know</h3>
-        <ul>
-          <li><b>Listening:</b> the AI can tie an exercise to a lesson clip. The homework then shows that clip above the exercise.</li>
-          <li><b>Another level:</b> change the level and a note says, for example, “Lesson: C1 · homework: B1”. The AI makes the language easier or harder.</li>
-          <li><b>Reset the form to the lesson</b> puts the lesson’s values back. <b>Remove the lesson</b> keeps the form as it is.</li>
-          <li><b>Long lessons:</b> if the prompt gets very long, a note suggests unticking some parts, such as some transcripts.</li>
-          <li>Adding a lesson replaces the fields above. Text you typed in Must include, Source material and the reminder box stays.</li>
-        </ul>
-      </div>
-    </div>
+    <div class="tip"><p><b>See the prompt</b>, under the AI buttons, shows the whole prompt. It changes as you fill in the form.</p><p><b>A LessonRender lesson?</b> Use the other tab, <b>Reuse LessonRender exercises</b>. It builds homework from the lesson with no AI.</p></div>
   </section>
 
   <!-- ============ reuse ============ -->
   <section class="sec" id="reuse">
-    <h2>Reuse LessonRender exercises <small>ready in seconds, no AI</small></h2>
-    <p class="lead">Use the exercises of a LessonRender lesson as homework. One screen, three parts.</p>
+    <h2>Reuse a LessonRender lesson <small>ready in seconds, no AI</small></h2>
+    <p class="lead">Use the exercises of a LessonRender lesson as homework, and add new exercises built from its transcripts, texts and vocabulary. Every answer comes from your lesson.</p>
     <div class="steps">
       <div class="step">
         <div class="art"><div class="drop">
@@ -404,21 +344,73 @@ footer a{color:var(--hd)}
           <p style="font-family:var(--head);font-weight:700;font-size:15px;margin:14px 0 0">4 exercises · about 24 minutes</p>
         </div></div>
         <h3><span class="n">2</span>Quick choice</h3>
-        <p>Choose how many exercises and click <b>Pick for me</b>. The page ticks the best ones and shows the total time. <b>Untick all</b> starts again.</p>
+        <p>Choose how many exercises and click <b>Pick for me</b>. The page ticks the best class exercises and shows the total time. <b>Untick all</b> starts again.</p>
       </div>
       <div class="step">
         <div class="art"><div class="win">
-          <div class="ex on"><span class="bx"></span><span class="nm">1</span><span class="t">Watch the clip<small>True or false · listening for detail</small></span><span class="mn">5 min</span></div>
-          <div class="ex on"><span class="bx"></span><span class="nm">2</span><span class="t">Key words<small>Gap fill</small><em>Brings the video from exercise 1.</em></span><span class="mn">6 min</span></div>
+          <div style="margin:0 0 6px"><span class="mb ring cur">↻ Reshuffle all</span></div>
+          <div class="ex on"><span class="bx"></span><span class="nm">1</span><span class="t">Watch the clip<small>Multiple choice · Version 2</small></span><span class="pill">↻ Shuffle</span></div>
+          <div class="ex on"><span class="bx"></span><span class="nm">2</span><span class="t">Key words<small>Gap fill · Version 1</small><em>Brings the video from exercise 1.</em></span><span class="pill">↻ Shuffle</span></div>
           <div class="ex cls"><span class="bx"></span><span class="nm">3</span><span class="t">Discuss<small>class activity</small></span><span class="mn">10 min</span></div>
         </div></div>
-        <h3><span class="n">3</span>Check the list and make it</h3>
-        <p>Tick or untick exercises by hand. Then choose the title, options and look, and click <b>Make homework</b>. A box lists any audio or image files the homework needs.</p>
+        <h3><span class="n">3</span>Class exercises</h3>
+        <p>Tick or untick exercises by hand. With <b>Mix the class exercises</b> ticked, the items come in a new order and each multiple-choice answer moves to a new position. <b>↻ Shuffle</b> makes a new version of one exercise; <b>↻ Reshuffle all</b> does it for every exercise.</p>
+      </div>
+      <div class="step">
+        <div class="art"><div class="win">
+          <p class="fl" style="margin-top:0">NEW EXERCISES BUILT FROM THE LESSON</p>
+          <div class="ex on"><span class="bx"></span><span class="nm">+</span><span class="t">Missing words: Clip A<small>Video · one-word gaps · word bank</small><em>Gaps: exploit, payload, firewalls</em></span><span class="pill">↻ Shuffle</span></div>
+          <div class="ex"><span class="bx"></span><span class="nm">+</span><span class="t">Vocabulary from the lesson<small>Matching</small></span><span class="pill">↻ Shuffle</span></div>
+        </div></div>
+        <h3><span class="n">4</span>New exercises</h3>
+        <p>Below the class exercises, the page offers new ones made from the lesson. Each card shows what it picked, for example the words that became gaps. Tick the ones you want; <b>↻ Shuffle</b> picks other words.</p>
+      </div>
+      <div class="step">
+        <div class="art"><div class="msg">
+          <p class="bad-line" style="margin:0 0 6px">Check before you send it:</p>
+          <p style="margin:0 0 4px">• Removed the labels Clip C, Clip D after examples, because the homework doesn’t have those clips.</p>
+          <p style="margin:0">• “Grammar” mentions an exercise by its number.</p>
+        </div></div>
+        <h3><span class="n">5</span>Check before you send it</h3>
+        <p>Under <b>Make homework</b>, a box lists what the homework refers to but doesn’t have: a clip, a reading text, a word box, or an exercise number. It also checks that a quote marked “(Clip B)” is in Clip B’s transcript. Fix those sentences in the editor.</p>
+      </div>
+      <div class="step">
+        <div class="art">
+          <div class="win" style="max-width:170px"><span class="mb ring cur">Make homework</span><p class="fl" style="margin-top:14px">or</p><span class="mb g">Preview</span></div>
+          <span class="arrow">→</span>
+          <div><div class="file"><b>.html</b></div><span class="cap">homework.html</span></div>
+        </div>
+        <h3><span class="n">6</span>Make homework</h3>
+        <p>Choose the title, options and look, and click <b>Make homework</b>. A box lists any audio or image files the homework needs.</p>
+      </div>
+    </div>
+
+    <div class="cols" style="margin-top:20px">
+      <div class="box">
+        <h3>New exercises from the lesson</h3>
+        <ul>
+          <li><b>Missing words: a clip</b> – the clip’s player and its transcript, with one-word gaps.</li>
+          <li><b>Missing words: a text</b> – a reading text from the lesson, with one-word gaps.</li>
+          <li><b>Language from the lesson</b> – class sentences with the gaps you marked, when each gap is one or two words.</li>
+          <li><b>Vocabulary from the lesson</b> – words from the vocabulary box to match with their meanings.</li>
+        </ul>
+        <p>The gap exercises have a word bank with two extra words. A card only appears when the lesson has enough material for it.</p>
+      </div>
+      <div class="box">
+        <h3>How the gaps are chosen</h3>
+        <ul>
+          <li>A new gap is always one word, taken from a sentence of the lesson, so its answer is always right.</li>
+          <li>The words come from the vocabulary box (one-word items) and from one-word gaps you marked. Forms such as <i>exploits</i>, <i>exploited</i> and <i>exploiting</i> count too; irregular forms such as <i>broke</i> don’t.</li>
+          <li>One gap per sentence, each word once, up to 8 gaps.</li>
+          <li>The page doesn’t make new ordering exercises. Ordering exercises from the lesson are reused.</li>
+          <li>Each card shows its version number. A new homework from the same version gets the same gaps and the same order.</li>
+        </ul>
       </div>
     </div>
 
     <h4>How Pick for me chooses</h4>
     <ol class="rules">
+      <li>It picks class exercises only; new exercises are ticked by hand.</li>
       <li>It leaves out class work: exercises for pairs or groups, and discussion, role cards and timers with nothing to check.</li>
       <li>It prefers exercises that check themselves.</li>
       <li>It brings what an exercise needs. If an exercise uses a clip, a reading text or a vocabulary box from an earlier exercise, that part comes along and doesn’t count toward the number.</li>
@@ -427,13 +419,13 @@ footer a{color:var(--hd)}
       <li>It prefers listening for detail. When a gist exercise and a detail exercise use the same part of a video, it takes the detail one.</li>
       <li>Teacher’s notes and timers never go into the homework.</li>
     </ol>
-    <div class="tip"><p><b>Writing task:</b> if the lesson has a discussion question, you can tick <b>Turn the discussion into a short writing task</b>. Students write 80–100 words, and it adds 15 minutes.</p></div>
+    <div class="tip"><p><b>Writing task:</b> if the lesson has a discussion question, you can tick <b>Turn the discussion into a short writing task</b>. Students write 80–100 words, and it adds 15 minutes to the total.</p></div>
   </section>
 
   <!-- ============ make ============ -->
   <section class="sec" id="make">
     <h2>Make homework <small>the options at the end, in both tabs</small></h2>
-    <p class="lead">Every option here changes the homework file you download. Nothing is saved between visits: each new homework starts from the defaults. Next to <b>Preview</b>, <b>Open in the editor</b> takes the homework to the editor, where you can change it before you save it.</p>
+    <p class="lead">Every option here changes the homework file you download. The homework never shows the level or the time of each exercise; the times only help you plan. Nothing is saved between visits: each new homework starts from the defaults. Next to <b>Preview</b>, <b>Open in the editor</b> takes the homework to the editor, where you can change it before you save it.</p>
     <div class="steps">
       <div class="step">
         <div class="art"><div class="win">
@@ -454,13 +446,15 @@ footer a{color:var(--hd)}
       </div>
       <div class="step">
         <div class="art"><div class="sw">
-          <div class="on"><i style="font-family:Georgia,serif;border-bottom:4px solid #1e3a6e">Aa</i><span>Academic</span></div>
+          <div class="on"><i style="font-family:Georgia,serif;border-bottom:4px solid #2a3550">Aa</i><span>Academic</span></div>
           <div><i style="font-family:Georgia,serif;border-bottom:4px solid #b3401f">Aa</i><span>Editorial</span></div>
           <div><i style="font-weight:800;border-bottom:4px solid #ff4f00">Aa</i><span>Concrete</span></div>
           <div><i style="font-family:Georgia,serif;font-weight:900;border-bottom:4px solid #d62f2f">Aa</i><span>Notebook</span></div>
+          <div><i style="font-weight:800;letter-spacing:.06em;background:#060a16;color:#22e3ff;border-bottom:4px solid #ff3df2">AA</i><span>Future</span></div>
+          <div><i style="font-weight:900;background:#ffd23f;color:#ff3d7f;-webkit-text-stroke:1px #1a1a1a;border-bottom:4px solid #1a1a1a">Aa</i><span>Cartoon</span></div>
         </div></div>
         <h3><span class="n">3</span>Look</h3>
-        <p>Four looks: Academic (the default), Editorial, Concrete and Notebook. Each has a light and a dark theme; students can switch, and it starts in light.</p>
+        <p>Six looks: Academic (the default), Editorial, Concrete, Notebook, Future and Cartoon. Each has a light and a dark theme; students can switch, and it starts in light. Printed copies leave out the colours.</p>
       </div>
     </div>
   </section>
@@ -645,10 +639,11 @@ footer a{color:var(--hd)}
       <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
       <tbody>
         <tr><td>Copy prompt doesn’t copy</td><td>Open <b>See the prompt</b>, select all of it and copy it by hand.</td></tr>
-        <tr><td>“This is a Word file” (or PDF, presentation, spreadsheet)</td><td>Only LessonRender lessons can be added. Open your file, copy its text and paste it in <b>Source material</b>.</td></tr>
-        <tr><td>“This is a photo”</td><td>Attach the photo to your AI chat instead. The AI reads it and uses it as source material.</td></tr>
-        <tr><td>“No LessonRender exercises”</td><td>The file is plain text. Click <b>Use this text as source material</b> to use it in Write new exercises.</td></tr>
-        <tr><td>A clip is missing in the homework</td><td>The AI used a clip number that isn’t in the lesson. The page says so when it reads the answer. The exercise stays, without the video.</td></tr>
+        <tr><td>“This is a Word file” (or PDF, photo, presentation, spreadsheet)</td><td>Reuse opens LessonRender lessons only. Click <b>Go to Write new exercises</b>, then paste your file’s text in <b>Source material</b>, or attach the photo to your AI chat.</td></tr>
+        <tr><td>“No LessonRender exercises”</td><td>The file is plain text. Click <b>Use this text in Write new exercises</b> to use it as source material.</td></tr>
+        <tr><td>“Check before you send it”</td><td>The homework mentions a clip, text, box or exercise number it doesn’t have, or a quote that isn’t in its clip. Open the homework in the editor and change those sentences.</td></tr>
+        <tr><td>“Its evidence is not in the text, left out”</td><td>In reading comprehension, the AI quoted words that aren’t in the text, so that question can’t be trusted. Ask the AI to copy the evidence exactly from the text, or keep the homework without that question.</td></tr>
+        <tr><td>Few gaps in a new exercise</td><td>The page makes one gap per sentence, from one-word vocabulary items. A short transcript or a vocabulary list of phrases gives few gaps; <b>↻ Shuffle</b> may pick the same words.</td></tr>
         <tr><td>Audio or video doesn’t play</td><td>Lesson clips that are files (mp3, mp4) must be next to the homework file, or online with it.</td></tr>
         <tr><td>A student’s answers are gone</td><td>Answers are kept in one browser on one device. A different browser, a private window or another phone starts empty.</td></tr>
         <tr><td>Send my answers only downloads a file</td><td>On computers that is normal: the student sends you the downloaded results file.</td></tr>
@@ -669,11 +664,13 @@ footer a{color:var(--hd)}
         <tr><td>Multiple choice</td><td>Choose one of three or four options.</td></tr>
         <tr><td>Matching</td><td>Match 5 to 8 pairs, for example words and meanings.</td></tr>
         <tr><td>Error correction</td><td>Each sentence has one mistake. Students write the whole sentence correctly.</td></tr>
-        <tr><td>Sentence transformation</td><td>Complete a second sentence with the same meaning, using a key word.</td></tr>
+        <tr><td>Reading comprehension</td><td>Read a text, then answer true or false and multiple-choice questions, in the order of the text. The text is yours from <b>Source material</b>, the AI’s adapted version, or, with no source, a short text the AI writes on the topic.</td></tr>
         <tr><td>Short writing task</td><td>Write a text of a set number of words. A counter shows how many words they’ve written. It isn’t checked; you read it in the results.</td></tr>
       </tbody>
     </table>
-    <p>When more than one answer is correct, for example <i>have visited</i> and <i>’ve visited</i>, the AI lists them all and the page accepts any of them. Capital letters and a final full stop don’t matter.</p>
+    <p>When more than one answer is correct, for example <i>have visited</i> and <i>’ve visited</i>, the AI lists them all and the page accepts any of them. Capital letters, punctuation and hyphens don’t matter: <i>operating system</i> and <i>operating-system</i> are both right. The page moves the right answer of each multiple-choice question, so it lands on a, b, c and d about equally.</p>
+    <p>In reading comprehension, the AI must copy, for each question, the words of the text that prove the answer. The page looks for those words in the text and leaves out any question whose words aren’t there. Capital letters, punctuation and accents don’t count in that check.</p>
+    <p>For gaps with a word in brackets, such as <i>{adjustment}(adjust)</i>, the homework doesn’t offer the “Need help? Word bank” list, so the task keeps its challenge.</p>
   </section>
 </main>
 
