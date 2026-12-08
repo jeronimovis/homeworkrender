@@ -286,7 +286,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       var o = alts(g), st = o.filter(function (x) { return x.charAt(0) === '*'; });
       var shown = st.length && o.length > 1 ? st[0].slice(1).trim() + ' ▾' : o.join(' / ');
       return '<mark class="gap">' + shown + '</mark>' + (base ? '<span class="base">(' + base + ')</span>' : '');
-    }).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    }).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*((?:[^*]|\*(?!\*))+?)\*\*/g, '<b>$1</b>')
       .replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<i>$2</i>')
       .replace(/[\u0001-\u0004]/g, function (c) { return '{}[]'.charAt(c.charCodeAt(0) - 1); });
   }
@@ -423,7 +423,11 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
         case 'odd': p = pOdd(t); return '<p>' + p.words.map(function (w) { return '<span class="chip' + (w === p.odd ? ' ok' : '') + '">' + esc(w) + '</span>'; }).join('') + '</p>';
         case 'write': p = pWrite(t); return '<p>' + hl(p.q) + '</p><p class="s-meta">' + p.lo + '–' + p.hi + ' words</p>';
         case 'discuss': return '<p>' + hl(f.replace(/^\[discuss\]\s*/i, '')) + '</p>';
-        case 'note': case 'phrases': case 'transcript': case 'quote': case 'roles': case 'teacher':
+        case 'note': b = block(t); p = content(b).map(function (x) { return x.replace(/^#{1,6}\s+/, '').replace(/^([-*+]|\d+[.)])\s+/, ''); });
+          var hs = content(b).filter(function (x) { return /^#{1,6}\s+/.test(x); }).map(function (x) { return x.replace(/^#{1,6}\s+/, '').replace(/\*\*/g, ''); });
+          return (quoted(b.args) ? '<p class="s-title">' + esc(quoted(b.args)) + '</p>' : '') +
+            (hs.length ? '<p>' + hs.map(function (h) { return '<span class="chip">' + hl(h) + '</span>'; }).join('') + '</p>' : '') + '<p>' + hl(excerpt(p.join(' ').replace(/\*/g, ''), hs.length ? 160 : 260)) + '</p>';
+        case 'phrases': case 'transcript': case 'quote': case 'roles': case 'teacher':
           b = block(t); return (quoted(b.args) ? '<p class="s-title">' + esc(quoted(b.args)) + '</p>' : '') + '<p>' + hl(excerpt(content(b).join(' '), 260)) + '</p>';
         case 'read': b = block(t); p = b.first.split('|');
           return (p[0].trim() ? '<p class="s-title">' + hl(p[0].trim()) + '</p>' : '') + (p[1] ? '<p class="s-meta">' + esc(p[1].trim()) + '</p>' : '') + '<p>' + hl(excerpt(b.inner.join(' '), 300)) + '</p>';
@@ -593,7 +597,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     },
     discuss: { build: function (t) { return fld('Question', 's', t.lines[0].trim().replace(/^\[discuss\]\s*/i, ''), { area: 1, hint: 'Students answer in their heads or out loud. Nothing is checked.' }); }, compose: function (F) { return ['[discuss] ' + (oneLine(F.s) || 'Question?')]; } },
     note: {
-      build: function (t) { var b = block(t); if (b.same) return null; return fld('Box title', 'title', quoted(b.args)) + fld('Text', 's', body(b), { body: 1, area: 1, rows: 5, hint: 'Use <code>**bold**</code> and <code>*italics*</code>. Start a line with <code>- </code> for a list.' }); },
+      build: function (t) { var b = block(t); if (b.same) return null; return fld('Box title', 'title', quoted(b.args)) + fld('Text', 's', body(b), { body: 1, area: 1, rows: 5, hint: 'Use <code>**bold**</code> and <code>*italics*</code>. Start a line with <code>- </code> for a list; indent a line with two spaces, or end the line above with a colon, to put it under the one above. <code>### Heading</code> starts a section. In a grammar reminder, the sections sit in two columns on wide screens and in print.' }); },
       compose: function (F, t) { var rem = /\breminder\b/i.test(unquoted(block(t).args)); return blk('note', (rem ? ' reminder' : '') + titleArg(F.title), lines2(F.s)); }
     },
     vocab: {
@@ -845,7 +849,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     vocab: ['[vocab "Key words"]', 'word = meaning', '[/vocab]'],
     phrases: ['[phrases "Useful language"]', 'A useful phrase.', '[/phrases]'],
     note: ['[note "Did you know?"]', 'A short fact.', '[/note]'],
-    reminder: ['[note reminder "Grammar reminder"]', 'The rule in one or two short sentences.', '', '**Form:** …', '', '**Examples:**', '- *Example one.*', '- *Example two.*', '[/note]']
+    reminder: ['[note reminder "Grammar reminder"]', '### Use', '- The rule in one or two short sentences.', '- **Form:** …', '', '### Examples', '- *Example one.*', '- *Example two.*', '[/note]']
   };
   var MENU = [
     ['Exercises', [['gaps', 'Gap fill'], ['bank', 'Gap fill with a word bank'], ['m', 'Multiple choice'], ['tf', 'True or false'], ['short', 'Short answer'], ['match', 'Matching'],

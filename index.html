@@ -733,6 +733,17 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
 :root[lang=es] .bank:before{content:"Banco de palabras"}
 @media (min-width:641px){#app > .note.rem{margin-left:120px;max-width:780px}:root[data-style=academic] #app > .note.rem{margin-left:88px}}
 .note.rem .box-t{color:var(--accent)}
+/* compact reminder: markdown kept, two columns on wide screens */
+#app .note.rem{font-size:.8em;line-height:1.45;padding:14px 22px 8px}
+#app .note.rem .box-t{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--slab-deep)}
+#app .note.rem p{margin:0 0 6px}
+#app .note.rem ul,#app .note.rem ol{margin:0 0 8px;padding-left:1.15em}
+#app .note.rem li{margin:0 0 3px;break-inside:avoid;-webkit-column-break-inside:avoid}
+#app .note.rem li > ul,#app .note.rem li > ol{margin:3px 0 0}
+#app .note.rem h3.sub{font-size:1.06em;line-height:1.3;font-weight:700;letter-spacing:0;margin:0 0 5px;font-variant:normal;break-after:avoid}
+#app .note.rem .rs{padding-bottom:6px}
+#app .note.rem .rb.secs .rs{break-inside:avoid;-webkit-column-break-inside:avoid}
+@media (min-width:720px){#app .note.rem .rb{-webkit-columns:2;columns:2;-webkit-column-gap:34px;column-gap:34px;column-rule:1px solid var(--slab-deep)}}
 /* ===== notebook: playful, ruled paper (from LessonRender) ===== */
 /* notebook: playful, ruled paper */
 :root[data-style=notebook]{
@@ -1072,6 +1083,12 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   main,footer,.hero-in{padding:0!important;max-width:none}
   p{margin:0 0 6pt}
   .note{transform:none!important;box-shadow:none!important;padding:6pt 10pt 1pt;margin:0 0 10pt;font-size:9.5pt}
+  #app .note.rem{font-size:9pt!important;line-height:1.35;padding:5pt 9pt 2pt!important;margin:10pt 0 4pt!important;max-width:none!important;break-inside:auto;page-break-inside:auto}
+  #app .note.rem .box-t{margin:0 0 4pt;padding-bottom:3pt}
+  #app .note.rem .rb{-webkit-columns:2;columns:2;-webkit-column-gap:14pt;column-gap:14pt;column-rule:.5pt solid #999}
+  #app .note.rem h3.sub{font-size:9.5pt!important;margin:0 0 2pt}
+  #app .note.rem p,#app .note.rem li{margin:0 0 2pt}
+  #app .note.rem ul{margin:0 0 4pt}
   .pr-only{display:block!important;font-family:var(--ui);font-size:8.5pt;margin:2pt 0 0;word-break:break-all}
   .hero{background:none!important;border-bottom:1.5pt solid #000!important;box-shadow:none!important}
   .hero-in{padding:0 0 8pt!important}
@@ -1300,7 +1317,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     if (!noGaps && !NOGAP) t = t.replace(/\{([^{}\n]+)\}(?:\(([^()\n]+)\))?/g, function (_, g, base) { gaps.push([g, base]); return '\u0005' + (gaps.length - 1) + '\u0006'; });
     t = esc(t)
       .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*\*((?:[^*]|\*(?!\*))+?)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<em>$2</em>')
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, txt, url) { return safeUrl(url) === null ? txt : '<a href="' + url + '" target="_blank" rel="noopener">' + txt + '</a>'; });
     if (gaps.length) { need(); t = t.replace(/\u0005(\d+)\u0006/g, function (_, i) { return gapHtml(gaps[+i][0], gaps[+i][1]); }); }
@@ -1467,8 +1484,18 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       else buf.push('<div class="tr-solo">' + html + '</div>');
     },
     note: function (args, first, L, s, e) {
-      var t = quoted(args), rem = /\breminder\b/i.test(unquoted(args));
-      buf.push('<aside class="note' + (rem ? ' rem' : '') + '">' + (t ? '<p class="box-t">' + esc(t) + '</p>' : '') + sub(L, s, e, first) + '</aside>');
+      var t = quoted(args), rem = /\breminder\b/i.test(unquoted(args)), inner;
+      if (rem) {                             // a reminder: one section per heading, in two columns on wide screens
+        var cuts = [s], parts = [];
+        for (var x = s + 1; x < e; x++) if (/^#{1,6}\s/.test(L[x].trim())) cuts.push(x);
+        cuts.push(e);
+        for (var c = 0; c < cuts.length - 1; c++) {
+          var h = sub(L, cuts[c], cuts[c + 1], c ? '' : first);
+          if (h.replace(/<[^>]*>|\s/g, '')) parts.push('<section class="rs">' + h + '</section>');
+        }
+        inner = '<div class="rb' + (parts.length > 1 ? ' secs' : '') + '">' + parts.join('') + '</div>';
+      } else inner = sub(L, s, e, first);
+      buf.push('<aside class="note' + (rem ? ' rem' : '') + '">' + (t ? '<p class="box-t">' + esc(t) + '</p>' : '') + inner + '</aside>');
     },
     vocab: function (args, first, L, s, e) {
       var items = linesOf(L, s, e, first).map(function (x) {
@@ -1629,17 +1656,35 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
         while (i < end && L[i].trim().charAt(0) === '|') { rows.push(L[i].trim()); i++; }
         table(rows); continue;
       }
-      if ((m = line.match(/^\s*([-*+]|\d+[.)])\s+(.*)$/))) {
-        flush(); var ordered = /\d/.test(m[1]), items = [];
-        while (i < end && (m = L[i].match(/^\s*([-*+]|\d+[.)])\s+(.*)$/))) { items.push(m[2]); i++; }
-        if (items.some(hasGap)) need();
-        var lis = items.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('');
-        buf.push(ordered ? '<ol>' + lis + '</ol>' : '<ul>' + lis + '</ul>');
+      if (LI.test(line)) {
+        flush(); var items = [];
+        while (i < end && (m = L[i].match(LI))) { items.push({ ind: m[1].replace(/\t/g, '    ').length, ord: /\d/.test(m[2]), t: m[3] }); i++; }
+        if (items.some(function (x) { return hasGap(x.t); })) need();
+        buf.push(listHtml(items));
         continue;
       }
       para.push(t); i++;
     }
     flush();
+  }
+  // Lists can nest: by indentation, or (when nothing is indented) under an item that ends with a colon.
+  var LI = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  function listHtml(items) {
+    var levels = [];
+    items.forEach(function (x) { if (levels.indexOf(x.ind) < 0) levels.push(x.ind); });
+    levels.sort(function (a, b) { return a - b; });
+    if (levels.length > 1) items.forEach(function (x) { x.d = levels.indexOf(x.ind); });
+    else { var under = false; items.forEach(function (x) { var c = /:\s*(\*{1,2}|_)?\s*$/.test(x.t); x.d = c ? 0 : under ? 1 : 0; if (c) under = true; }); }
+    var out = '', stack = [];
+    items.forEach(function (x) {
+      while (stack.length && stack[stack.length - 1].d > x.d) out += '</li></' + stack.pop().tag + '>';
+      var top = stack[stack.length - 1];
+      if (!top || top.d < x.d) { var tag = x.ord ? 'ol' : 'ul'; stack.push({ d: x.d, tag: tag }); out += '<' + tag + '>'; }
+      else out += '</li>';
+      out += '<li>' + inline(x.t);
+    });
+    while (stack.length) out += '</li></' + stack.pop().tag + '>';
+    return out;
   }
   function table(rows) {
     var cells = function (r) {
@@ -2982,14 +3027,26 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     rest.splice(slot(free.length, r, bags), 0, idx);
     return rest.concat(fixed);
   }
+  function remLine(l) {
+    l = l.replace(/\t/g, '    ').replace(/\s+$/, '');
+    if (/^\s*([-*_])(\s*\1){2,}$/.test(l)) return '';                       // horizontal rule
+    l = l.replace(/[{}\[\]]/g, function (c) { return '\\' + c; }).replace(/^\s*>\s?/, '');
+    if (/^\s*#{1,6}\s+/.test(l)) return '### ' + l.replace(/^\s*#{1,6}\s+/, '').replace(/^\*\*((?:[^*]|\*(?!\*))+)\*\*:?$/, '$1');
+    var b = l.trim().match(/^\*\*((?:[^*]|\*(?!\*))+)\*\*:?$/);       // a line that is all bold is a subheading
+    return b ? '### ' + b[1] : l;
+  }
   function aiToText(j) {
     var es = $('a-lang').value === 'es' && spanishOK(), out = [], warns = [], items = 0, mins = 0, count = 0;
     var src = $('a-src').value.trim(), keepText = src && !$('a-adapt').checked, readDone = false, readFlat = '';
     var own = $('a-rem-own').value.trim(), r = j.reminder;
-    if (own) {
-      out.push('[note reminder "' + (es ? 'Recordatorio de gramática' : 'Grammar reminder') + '"]');
-      own.split(/\n\s*\n|\n/).forEach(function (p) { if (p.trim()) out.push(plain(p), ''); });
-      out.push('[/note]', '');
+    if (own) {                               // pasted rules keep their markdown; a first heading becomes the box title
+      var ol = own.replace(/\r\n?/g, '\n').split('\n'), fi = 0, ttl = es ? 'Recordatorio de gramática' : 'Grammar reminder';
+      while (fi < ol.length && !ol[fi].trim()) fi++;
+      var hm = ol[fi] && ol[fi].match(/^\s*#{1,6}\s+(.*)$/);
+      if (hm && hm[1].replace(/[*_`"]/g, '').trim()) { ttl = hm[1].replace(/[*_`"]/g, '').trim(); ol = ol.slice(fi + 1); }
+      out.push('[note reminder "' + ttl + '"]');
+      ol.forEach(function (l) { out.push(remLine(l)); });
+      out.push('', '[/note]', '');
     } else if (r && $('a-rem').checked && (r.rule || r.form)) {
       out.push('[note reminder "' + (es ? 'Recordatorio de gramática' : 'Grammar reminder') + '"]');
       if (r.rule) out.push(plain(r.rule), '');
