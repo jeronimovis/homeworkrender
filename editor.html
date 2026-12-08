@@ -102,6 +102,16 @@ body.over .drop{background:var(--accent-soft)}
 .checks{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:15px}
 .checks label{display:flex;align-items:center;gap:7px;cursor:pointer}
 .checks input{width:17px;height:17px;accent-color:var(--accent)}
+.looks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (max-width:760px){.looks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.look{position:relative;display:block;border:2px solid var(--rule);border-radius:8px;background:var(--field);cursor:pointer;overflow:hidden}
+.look input{position:absolute;opacity:0;pointer-events:none}
+.look .sw{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 10px;border-bottom:1px solid var(--rule)}
+.look .sw b{font-size:24px;line-height:1}
+.look .sw i{width:18px;height:5px}
+.look .nm{display:block;padding:5px 8px 6px;font-size:13px;font-weight:800}
+.look:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
+.look input:focus-visible + .sw{outline:3px solid var(--accent);outline-offset:-3px}
 .gl{margin:0;padding:14px 20px 0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .pre.empty{background:none;box-shadow:none;border:0}
 .pre.empty .addend{color:var(--hd-muted);border-color:var(--frame)}
@@ -154,9 +164,16 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
 .clipl{display:flex;align-items:center;gap:10px}
 .clipl svg{width:22px;height:22px;flex:none;color:var(--accent)}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 2px}
-.thumbs figure{margin:0;width:120px}
-.thumbs .im{width:120px;height:84px;border-radius:6px;background:var(--slab);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;color:var(--muted);padding:0}
+.thumbs figure{margin:0;width:96px}
+.thumbs.tall figure{width:77px}
+.thumbs.wide figure{width:168px}
+.thumbs .im{width:100%;height:96px;border-radius:4px;background:var(--slab);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;color:var(--muted);padding:0}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs.original figure{width:auto;max-width:240px}
+.thumbs.original .im{width:auto;min-width:60px;background:none}
+.thumbs.original img{width:auto;max-width:240px;object-fit:contain;border-radius:4px}
+.thumbs .im.clear{background:none;border-radius:0}
+.thumbs .im.clear img{object-fit:contain}
 .thumbs .im.bad{color:var(--no);border:1px dashed var(--no);padding:6px}
 .thumbs figcaption{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.3}
 
@@ -378,8 +395,8 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
   function pClip(t) { var m = t.lines[0].trim().match(/^\[play\s+(.+)\]$/i), w = unquoted(m[1]).split(/\s+/); return { src: w[0], st: w[1] || '', en: w[2] || '', label: quoted(m[1]), extra: w.slice(3) }; }
   function pImg(line) {
     var m = line.trim().match(/^\[img\s+(.+)\]$/i); if (!m) return null;
-    var w = unquoted(m[1]).split(/\s+/), r = { src: w[0], pos: 'full', clear: false, cap: quoted(m[1]) };
-    w.slice(1).forEach(function (x) { x = x.toLowerCase(); if (/^(left|right|full)$/.test(x)) r.pos = x; else if (/^(transparent|clear)$/.test(x)) r.clear = true; });
+    var w = unquoted(m[1]).split(/\s+/), r = { src: w[0], pos: 'full', shape: '', clear: false, cap: quoted(m[1]) };
+    w.slice(1).forEach(function (x) { x = x.toLowerCase(); if (/^(left|right|full)$/.test(x)) r.pos = x; else if (/^(square|tall|wide|original)$/.test(x)) r.shape = x; else if (x === 'zoom') r.zoom = true; else if (/^(transparent|clear)$/.test(x)) r.clear = true; });
     return r;
   }
   function pLink(t) { var m = t.lines[0].trim().match(/^\[link\s+(.+)\]$/i); return { url: unquoted(m[1]).split(/\s+/)[0], title: quoted(m[1]) }; }
@@ -393,12 +410,40 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     play: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
     audio: '<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>'
   };
-  function thumbsHtml(list) {
-    return '<div class="thumbs">' + list.map(function (p) {
-      return '<figure><div class="im">' + (isWeb(p.src) ? '<img src="' + esc(p.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : 'No web address yet') + '</div>' +
+  // Pictures in their shape. With no shape written, the box starts in the default and autoBox() measures the pictures.
+  function defShape(n, pos) { return n > 1 || pos !== 'full' ? 'square' : 'wide'; }
+  function thumbsHtml(list, shape, pos) {
+    pos = list.length > 1 ? 'full' : pos || 'full';
+    return '<div class="thumbs ' + (shape || defShape(list.length, pos)) + '"' + (shape ? '' : ' data-auto="' + pos + '"') + '>' + list.map(function (p) {
+      return '<figure><div class="im' + (p.clear ? ' clear' : '') + '">' + (isWeb(p.src) ? '<img src="' + esc(p.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : 'No web address yet') + '</div>' +
         (p.cap ? '<figcaption>' + esc(p.cap) + '</figcaption>' : '') + '</figure>';
     }).join('') + '</div>';
   }
+  function fitShape(r) { return r < 0.894 ? 'tall' : r < 1.323 ? 'square' : 'wide'; }
+  function ratioText(r) {                     // 1.5 → "3:2"
+    for (var b = 1; b <= 9; b++) { var a = Math.round(r * b); if (a && Math.abs(a / b - r) / r < 0.01) return a + ':' + b; }
+    return r.toFixed(2) + ':1';
+  }
+  function autoBox(box, done) {               // done(shape, ratio of a single picture, true when a wide picture stays square)
+    var ims = box.querySelectorAll('img'), left = ims.length, side = box.dataset.auto !== 'full';
+    if (!left) return;
+    function one() {
+      if (--left > 0 || !box.isConnected) return;
+      var n = { square: 0, tall: 0, wide: 0 }, got = 0, r = 0, kept = false;
+      ims.forEach(function (im) {
+        if (!im.naturalWidth) return;
+        r = im.naturalWidth / im.naturalHeight; var s = fitShape(r);
+        if (side && s === 'wide') { s = 'square'; kept = true; }
+        n[s]++; got++;
+      });
+      if (!got) return;
+      var best = n.tall > n.square && n.tall > n.wide ? 'tall' : n.wide > n.square && n.wide > n.tall ? 'wide' : 'square';
+      box.classList.remove('square', 'tall', 'wide'); box.classList.add(best);
+      if (done) done(best, ims.length === 1 ? r : 0, kept);
+    }
+    ims.forEach(function (im) { if (im.complete) one(); else { im.addEventListener('load', one); im.addEventListener('error', one); } });
+  }
+  function groupShape(ps) { return (ps.filter(function (p) { return p.shape; })[0] || {}).shape || ''; }
   function sum(t) {
     var L = t.lines, f = (L[0] || '').trim(), b, p;
     try {
@@ -434,7 +479,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
         case 'clip': p = pClip(t);
           return '<div class="clipl">' + (YT.test(p.src) || /\.(mp4|m4v|webm|mov|ogv)(?:[?#]|$)/i.test(p.src) ? IC.play : IC.audio) + '<div><b>' + esc(p.label || (YT.test(p.src) ? 'YouTube video' : 'Recording')) + '</b>' +
             '<p class="s-meta">' + (p.st || p.en ? esc(p.st || '0:00') + ' → ' + esc(p.en || 'the end') + ' · ' : '') + esc(excerpt(p.src.replace(/^https?:\/\/(www\.)?/, ''), 60)) + '</p></div></div>';
-        case 'img': return thumbsHtml(L.map(pImg).filter(Boolean));
+        case 'img': p = L.map(pImg).filter(Boolean); return thumbsHtml(p, groupShape(p), p[0] && p[0].pos);
         case 'link': p = pLink(t); return '<p><b>' + esc(p.title || 'Link') + '</b></p><p class="s-meta">' + esc(p.url) + '</p>';
       }
     } catch (e) {}
@@ -492,10 +537,6 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     return '<div class="fr"><span class="lab">' + label + '</span><div class="seg">' + choices.map(function (c) {
       return '<label><input type="radio" name="' + g + '" data-f="' + name + '" value="' + c[0] + '"' + (c[0] === val ? ' checked' : '') + '><span>' + c[1] + '</span></label>';
     }).join('') + '</div></div>';
-  }
-  function sel(label, name, val, opts) {
-    var id = 'f' + (++uid);
-    return '<div class="fr"><label for="' + id + '">' + label + '</label><select id="' + id + '" data-f="' + name + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === val ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>';
   }
   function rowHtml(cols, r, radio) {
     return '<div class="row">' + (radio ? '<label class="ok" title="Correct answer"><input type="radio" class="r-ok"' + (r.ok ? ' checked' : '') + '><span class="sr">Correct answer</span></label>' : '') +
@@ -633,14 +674,17 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       build: function (t) {
         var ps = t.lines.map(pImg); if (ps.some(function (p) { return !p; })) return null;
         ps.forEach(function (p) { if (p.src === 'https://') p.src = ''; });
-        return rows('Picture', 'pics', [{ f: 'src', ph: 'https://…/picture.jpg' }, { f: 'cap', ph: 'Caption (optional)' }, { f: 'clear', type: 'check', label: 'Transparent' }], ps,
-          { add: 'Add a picture beside it', hint: 'To copy a picture’s web address, right-click the picture on a website and choose <b>Copy image address</b>. It usually ends in .jpg, .png or .webp. Two or more pictures sit side by side. Tick <b>Transparent</b> for logos and drawings.' }) +
-          sel('Position', 'pos', ps[0].pos, [['full', 'Full width'], ['left', 'Left, with the text beside it'], ['right', 'Right, with the text beside it']]) +
+        return rows('Picture', 'pics', [{ f: 'src', ph: 'https://…/picture.jpg' }, { f: 'cap', ph: 'Caption (optional)' }, { f: 'clear', type: 'check', label: 'Transparent' }, { f: 'zoom', type: 'check', label: 'Zoom' }], ps,
+          { add: 'Add a picture beside it', hint: 'To copy a picture’s web address, right-click the picture on a website and choose <b>Copy image address</b>. It usually ends in .jpg, .png or .webp. Two or more pictures sit side by side. Tick <b>Transparent</b> for logos and drawings. Tick <b>Zoom</b> to let students open the picture whole, as big as their screen allows: useful for graphs and diagrams.' }) +
+          seg('Position', 'pos', [['full', 'Full width'], ['left', 'Left'], ['right', 'Right']], ps[0].pos) +
+          '<p class="hint" style="margin:-6px 0 12px">Left and right put the text beside the picture. Pictures side by side are always full width.</p>' +
+          seg('Shape', 'shape', [['', 'Auto'], ['square', 'Square'], ['tall', 'Tall'], ['wide', 'Wide'], ['original', 'Original']], groupShape(ps)) +
+          '<p class="hint ahint" style="margin:-6px 0 12px"></p>' +
           '<div class="fr"><span class="lab">How it looks</span><div class="ithumbs"></div></div>';
       },
       compose: function (F) {
         var ps = F.pics.length ? F.pics : [{ src: '' }], one = ps.length === 1;
-        return ps.map(function (p) { var c = tagSafe(p.cap); return '[img ' + (cleanUrl(p.src) || 'https://') + (one && F.pos !== 'full' ? ' ' + F.pos : '') + (p.clear ? ' transparent' : '') + (c ? ' "' + c + '"' : '') + ']'; });
+        return ps.map(function (p) { var c = tagSafe(p.cap); return '[img ' + (cleanUrl(p.src) || 'https://') + (one && F.pos !== 'full' ? ' ' + F.pos : '') + (F.shape ? ' ' + F.shape : '') + (p.clear ? ' transparent' : '') + (p.zoom ? ' zoom' : '') + (c ? ' "' + c + '"' : '') + ']'; });
       }
     },
     link: {
@@ -649,6 +693,31 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     }
   };
   function trimEnd(s) { return s.replace(/\s+$/, ''); }
+
+  /* ================= the homework's look ================= */
+  // The same looks and fonts as in HomeworkRender (index.html). Keep the two lists the same.
+  var LOOKS = [
+    { id: 'editorial', name: 'Editorial', desc: 'Magazine, warm paper', font: "'Fraunces', Georgia, serif", fw: 600, c: ['#faf7f2', '#1a1714', '#b3401f'] },
+    { id: 'concrete', name: 'Concrete', desc: 'Modern, bold', font: "'Space Grotesk', system-ui, sans-serif", fw: 700, c: ['#e9e7e3', '#111111', '#ff4f00'] },
+    { id: 'academic', name: 'Academic', desc: 'Exam paper, serious serif', font: "'Crimson Pro', Georgia, serif", fw: 600, c: ['#fdfcf9', '#1b1b1f', '#2a3550'] },
+    { id: 'notebook', name: 'Notebook', desc: 'Playful, ruled paper', font: "'Fraunces', Georgia, serif", fw: 900, c: ['#fdfdfb', '#1b2a4a', '#d62f2f'] },
+    { id: 'future', name: 'Future', desc: 'Sci-fi, neon sans', font: "'Orbitron', system-ui, sans-serif", fw: 800, c: ['#060a16', '#22e3ff', '#ff3df2'] },
+    { id: 'cartoon', name: 'Cartoon', desc: 'Comic book, bold', font: "'Luckiest Guy', system-ui, sans-serif", fw: 400, c: ['#ffd23f', '#1a1a1a', '#ff3d7f'] }
+  ];
+  var FONTS = {
+    editorial: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;600;700&display=swap',
+    concrete: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap',
+    academic: 'https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap',
+    notebook: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap',
+    future: 'https://fonts.googleapis.com/css2?family=Orbitron:wght@500..900&family=Chakra+Petch:wght@500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap',
+    cartoon: 'https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&display=swap'
+  };
+  function looksHtml(cur) { return LOOKS.map(function (x) {
+    return '<label class="look" title="' + x.desc + '"><input type="radio" name="m-look" data-m="look" value="' + x.id + '"' + (x.id === cur ? ' checked' : '') + '><span class="sw" style="background:' + x.c[0] + '">' +
+      '<b style="font-family:' + esc(x.font) + ';font-weight:' + x.fw + ';color:' + x.c[1] + '">Aa</b><i style="background:' + x.c[2] + '"></i></span><span class="nm">' + x.name + '</span></label>';
+  }).join(''); }
+  (function () { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Crimson+Pro:wght@600&family=Orbitron:wght@800&family=Luckiest+Guy&display=swap'; document.head.appendChild(l); })();
+  function lookOf(src) { var m = src.match(/<html[^>]*\sdata-style="([\w-]+)"/); return m && FONTS[m[1]] ? m[1] : 'academic'; }
 
   /* ================= state ================= */
   var SRC = '', HW0 = null, TEACHER = false, fileName = 'homework.html', doc = null, text = '', meta = {}, toks = {}, openTok = null, issues = [];
@@ -691,7 +760,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     if (!hw || typeof hw.text !== 'string') { showErr('This page wasn’t made with HomeworkRender, so the editor can’t open it. Choose a homework file made with HomeworkRender.'); return; }
     if (state0() !== savedState && !confirm('Open another homework? Changes you haven’t saved will be lost.')) return;
     SRC = src; HW0 = hw; fileName = name; TEACHER = src.indexOf('HW.teacher') > -1;   // older homework pages have no teacher line
-    meta = { title: hw.title || '', level: hw.level || '', teacher: hw.teacher || '', name: !!hw.name, date: !!hw.date, show: !!hw.show, key: !!hw.key };
+    meta = { title: hw.title || '', level: hw.level || '', teacher: hw.teacher || '', name: !!hw.name, date: !!hw.date, show: !!hw.show, key: !!hw.key, look: lookOf(src) };
     text = hw.text; doc = parse(text); openTok = null;
     hist = [state()]; hpos = 0; lastKey = null; savedState = state();
     $('#empty').hidden = true; $('#err').hidden = true; list.hidden = false;
@@ -720,6 +789,10 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     hw.text = text;
     var json = JSON.stringify(hw).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     var out = SRC.slice(0, rg[0]) + json + SRC.slice(rg[1]);
+    if (meta.look !== lookOf(SRC)) {           // a new look: its name on <html> and its fonts
+      out = out.replace(/(<html[^>]*\sdata-style=")[\w-]+"/, '$1' + meta.look + '"')
+        .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*" rel="stylesheet">/, '<link href="' + FONTS[meta.look] + '" rel="stylesheet">');
+    }
     if (meta.title !== (HW0.title || '')) out = out.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc((meta.title || 'Homework').replace(/[*`]/g, '')) + '</title>');
     return out;
   }
@@ -759,7 +832,8 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       '<div class="fr" style="margin:0"><label for="m-level">Level</label><input type="text" id="m-level" data-m="level" value="' + esc(meta.level) + '" placeholder="B1"></div>' +
       (TEACHER ? '<div class="fr" style="margin:0;grid-column:1/-1"><label for="m-teacher">Teacher</label><input type="text" id="m-teacher" data-m="teacher" value="' + esc(meta.teacher) + '" placeholder="Your name">' +
         '<p class="hint">Shows as “By teacher …” under the title. Leave it blank to hide the line.</p></div>' : '') + '</div>' +
-      '<div class="checks">' + c('name', 'Name line') + c('date', 'Date line') + c('show', '“Show answers” button') + c('key', 'Answer key') + '</div></section>';
+      '<div class="checks">' + c('name', 'Name line') + c('date', 'Date line') + c('show', '“Show answers” button') + c('key', 'Answer key') + '</div>' +
+      '<div class="fr" style="margin:14px 0 0"><span class="lab">Look</span><div class="looks">' + looksHtml(meta.look) + '</div></div></section>';
   }
   function renderList() {
     toks = {}; issues = [];
@@ -772,6 +846,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     });
     h += '<button type="button" class="addex" data-act="addex">+ New exercise</button>';
     list.innerHTML = h;
+    list.querySelectorAll('.c-body .thumbs[data-auto]').forEach(function (b) { autoBox(b); });
     $('#badge').textContent = issues.length; $('#b-issues').hidden = !issues.length;
     $('#b-issues').title = issues.length === 1 ? '1 problem: go to it' : issues.length + ' problems: go to the next one';
   }
@@ -925,10 +1000,23 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
   }
   function imgThumbs(ed) {
     var box = ed.querySelector('.ithumbs'); if (!box) return;
-    var ps = readForm(ed).pics.map(function (p) { return { src: cleanUrl(p.src), cap: p.cap }; });
-    box.innerHTML = thumbsHtml(ps);
+    var F = readForm(ed), ps = F.pics.map(function (p) { return { src: cleanUrl(p.src), cap: p.cap, clear: p.clear }; });
+    var pos = ps.length > 1 ? 'full' : F.pos || 'full', hint = ed.querySelector('.ahint');
+    box.innerHTML = thumbsHtml(ps, F.shape, pos);
     box.querySelectorAll('img').forEach(function (im) {
       im.addEventListener('error', function () { var d = im.parentNode; d.classList.add('bad'); d.textContent = 'This address shows no picture. Copy the image address, not the page address.'; });
+    });
+    if (!hint) return;
+    hint.hidden = !!F.shape;
+    if (F.shape) return;
+    function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+    hint.textContent = 'Auto: ' + cap(defShape(ps.length, pos)) + (ps.length > 1 ? ', the default for pictures side by side.' : pos === 'full' ? ', the default for full width.' : ', the default beside the text.') +
+      ' Auto picks the shape that fits once the picture loads.';
+    autoBox(box.querySelector('.thumbs'), function (s, r, kept) {
+      var R = { square: 1, tall: 0.8, wide: 1.75 }[s], loss = r ? 1 - Math.min(r, R) / Math.max(r, R) : 0;
+      hint.textContent = 'Auto: ' + cap(s) + '. ' + (ps.length > 1 ? 'Most of these pictures fit this shape.' :
+        'This picture is ' + ratioText(r) + (kept ? '. Beside the text, a wide picture stays square; choose Wide to make it wide.' : '.') +
+        (loss > 0.3 ? ' This shape cuts off a lot of it; Original keeps it whole.' : ''));
     });
   }
   function autosize(ta) { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 4, 460) + 'px'; }

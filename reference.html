@@ -170,6 +170,10 @@ h4{font-family:var(--head);font-weight:700;font-size:21px;margin:30px 0 10px}
 .share{display:flex;gap:8px;justify-content:center;margin-top:8px}
 .share i{width:28px;height:28px;border-radius:8px;background:var(--slab-deep);display:block}
 .share i:first-child{background:#25d366}
+.shapes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;margin:4px 0 14px}
+.shapes figure{margin:0;text-align:center;font-size:13px;font-weight:800}
+.shapes i{display:block;height:96px;border-radius:4px;background:var(--slab-deep);margin-bottom:6px}
+.shapes small{display:block;font-weight:400;color:var(--muted)}
 
 /* tables and boxes */
 .tbl{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
@@ -516,7 +520,24 @@ footer a{color:var(--hd)}
         <p><b>Save</b> makes a new homework file. In some browsers you choose where it goes; in others it goes to your Downloads folder. A homework that came from <b>Open in the editor</b> isn’t saved anywhere until you click Save.</p>
       </div>
     </div>
-    <div class="tip"><p><b>Undo</b> and <b>Redo</b> (Ctrl + Z, Ctrl + Shift + Z) work for every change. At the top you can also change the title, the level, your name, and the name line, date line, “Show answers” button and answer key.</p></div>
+    <h4>Pictures</h4>
+    <div class="shapes">
+      <figure><i style="width:96px"></i>Square<small>1:1</small></figure>
+      <figure><i style="width:77px"></i>Tall<small>4:5</small></figure>
+      <figure><i style="width:168px"></i>Wide<small>7:4</small></figure>
+      <figure><i style="width:200px;height:67px;background:none;border:2px dashed var(--slab-deep)"></i>Original<small>its own shape</small></figure>
+    </div>
+    <p>A picture can be square, tall, wide or original. In the picture form, <b>Position</b> puts it at full width or to the left or right of the text, and <b>Shape</b> sets its shape. <b>Auto</b>, the default, measures the picture when it loads and picks the shape that crops it least. The form says what Auto picked, and <b>How it looks</b> shows the picture in that shape.</p>
+    <ul>
+      <li>Until a picture loads, or if it can’t load, a full-width picture is wide and a picture beside the text is square.</li>
+      <li>Beside the text, Auto never makes a picture wide, because a wide box there is too thin. Choose <b>Wide</b> to make it wide anyway.</li>
+      <li>Pictures side by side all take the same shape, so they line up.</li>
+      <li>The picture is cropped from the centre to fit its shape. Transparent pictures, such as logos and drawings, are shown whole.</li>
+      <li><b>Original</b> keeps the picture’s own shape, so nothing is cut off. Use it for graphs, diagrams and screenshots. A very tall picture is limited to about two thirds of the screen height. Auto never picks Original, but when a picture would lose a lot, the form suggests it.</li>
+      <li><b>Zoom</b>, a tick box next to each picture, adds a magnifier to its corner. Students tap the picture to see it whole, as big as their screen allows but never bigger than the picture itself, so it stays sharp. A tap anywhere closes it.</li>
+    </ul>
+    <p>In Markdown, the shape and zoom go in the picture line: <code>[img https://…/graph.png original zoom "Caption"]</code>.</p>
+    <div class="tip"><p><b>Undo</b> and <b>Redo</b> (Ctrl + Z, Ctrl + Shift + Z) work for every change. At the top you can also change the title, the level, your name, the look (Academic, Editorial, Concrete, Notebook, Future or Cartoon), and the name line, date line, “Show answers” button and answer key.</p></div>
   </section>
 
   <!-- ============ students ============ -->
@@ -649,6 +670,8 @@ footer a{color:var(--hd)}
         <tr><td>Send my answers only downloads a file</td><td>On computers that is normal: the student sends you the downloaded results file.</td></tr>
         <tr><td>Open in the editor opens nothing</td><td>The browser blocked the new tab. Allow pop-ups for HomeworkRender and click it again. The editor file must be in the same folder as HomeworkRender.</td></tr>
         <tr><td>The editor can’t open a file</td><td>The editor opens homework files made with HomeworkRender. For a LessonRender lesson, make homework from it first, then edit that homework.</td></tr>
+        <tr><td>A picture is cropped too much</td><td>In the editor, choose another <b>Shape</b> for it, or <b>Original</b> to keep it whole. Landscape phone photos become wide with Auto and lose about a quarter of their height.</td></tr>
+        <tr><td>Picture shapes don’t change</td><td>Homework made before picture shapes existed always shows square pictures, even in the editor. Make the homework again in HomeworkRender.</td></tr>
         <tr><td>The printed date is wrong</td><td>The date line shows the day the page was opened. Students can change it before printing.</td></tr>
       </tbody>
     </table>
