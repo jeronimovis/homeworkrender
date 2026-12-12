@@ -61,7 +61,7 @@ a.tb{text-decoration:none}
 .tb svg{width:18px;height:18px}
 .tb.primary{background:var(--accent);color:var(--on-accent);box-shadow:0 3px 0 var(--accent-edge)}
 .tb.on{outline:2px solid var(--hd);outline-offset:1px}
-.badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;line-height:19px;text-align:center;padding:0 5px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:11px;line-height:19px;text-align:center;padding:0 5px}
 :root[data-theme=dark] .ic-moon,:root:not([data-theme=dark]) .ic-sun{display:none}
 @media (max-width:440px){.brand b{display:none}}
 @media (max-width:760px){.tb .l{display:none}.file{display:none}.brand span{display:none}.sep{display:none}.top-in{padding:8px 10px;gap:6px}.tb{padding:0 8px}}
@@ -98,7 +98,7 @@ body.over .drop{background:var(--accent-soft)}
 .panel,.exbox,.pre{position:relative;background:var(--paper);border-radius:12px;border-left:8px solid var(--c,var(--slab-deep));box-shadow:0 18px 34px -18px rgba(0,0,0,.65);margin-bottom:18px}
 .panel{padding:18px 22px 16px}
 .panel h2{font-family:var(--head);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-.mgrid{display:grid;grid-template-columns:1fr 130px;gap:10px 16px}
+.mgrid{display:grid;grid-template-columns:1fr;gap:10px 16px}
 .checks{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:15px}
 .checks label{display:flex;align-items:center;gap:7px;cursor:pointer}
 .checks input{width:17px;height:17px;accent-color:var(--accent)}
@@ -275,7 +275,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
   var LIST_RE = /^\s*([-*+]|\d+[.)])\s+(.*)$/;
   var YT = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/;
   var MEDIA = /\.(mp3|m4a|wav|ogg|oga|aac|mp4|m4v|webm|mov|ogv)(?:[?#]|$)/i;
-  var EXTYPES = /^(tf|short|odd|m|fix|transform|match|order|sort|bank)$/;
+  var EXTYPES = /^(tf|short|odd|m|fix|transform|match|order|sort|bank|long|write|discuss)$/;
   var NAMES = { ex: 'Exercise', rubric: 'Instructions', h1: 'Heading', h3: 'Subheading', para: 'Text', list: 'Gap fill', table: 'Table',
     clip: 'Video or audio', img: 'Picture', link: 'Link card', timer: 'Timer', tf: 'True or false', short: 'Short answer', odd: 'Odd one out',
     discuss: 'Discussion question', write: 'Writing task', m: 'Multiple choice', long: 'Open answer', match: 'Matching', order: 'Ordering',
@@ -415,7 +415,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
   function thumbsHtml(list, shape, pos) {
     pos = list.length > 1 ? 'full' : pos || 'full';
     return '<div class="thumbs ' + (shape || defShape(list.length, pos)) + '"' + (shape ? '' : ' data-auto="' + pos + '"') + '>' + list.map(function (p) {
-      return '<figure><div class="im' + (p.clear ? ' clear' : '') + '">' + (isWeb(p.src) ? '<img src="' + esc(p.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : 'No web address yet') + '</div>' +
+      return '<figure><div class="im' + (p.clear ? ' clear' : '') + '">' + (isWeb(p.src) || /^data:image\//i.test(p.src) ? '<img src="' + esc(p.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : p.src && p.src !== 'https://' ? 'In the folder: ' + esc(p.src) : 'No web address yet') + '</div>' +
         (p.cap ? '<figcaption>' + esc(p.cap) + '</figcaption>' : '') + '</figure>';
     }).join('') + '</div>';
   }
@@ -452,7 +452,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
         case 'rubric': return '<p class="s-rubric">' + hl(L.map(function (x) { return x.trim().replace(/^>\s?/, ''); }).join(' ')) + '</p>';
         case 'h1': case 'h3': return '<p class="s-h">' + hl(f.replace(/^#+\s+/, '')) + '</p>';
         case 'para': return '<p>' + hl(L.join(' ')) + '</p>';
-        case 'list': return '<ol class="s-list">' + L.map(function (x) { var m = x.match(LIST_RE); return '<li>' + hl(m ? m[2] : x) + '</li>'; }).join('') + '</ol>';
+        case 'list': var lt = /^\s*\d/.test(L[0]) ? 'ol' : 'ul'; return '<' + lt + ' class="s-list">' + L.map(function (x) { var m = x.match(LIST_RE), d = (x.match(/^\s*/)[0].length >= 2); return '<li' + (d ? ' style="margin-left:1.4em"' : '') + '>' + hl(m ? m[2] : x) + '</li>'; }).join('') + '</' + lt + '>';
         case 'bank': b = block(t); p = b.args.replace(/^\s*\+/, '').split(',').map(trim).filter(Boolean);
           return (p.length ? '<p class="s-meta">Extra words: ' + p.map(esc).join(', ') + '</p>' : '') + content(b).map(function (x) { return '<p>' + hl(x) + '</p>'; }).join('');
         case 'm': p = pM(t); return '<p>' + hl(p.q) + '</p><ol class="s-opts" type="a">' + p.opts.map(function (o) { return '<li' + (o.ok ? ' class="ok"' : '') + '>' + hl(o.t) + '</li>'; }).join('') + '</ol>';
@@ -494,12 +494,14 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     try {
       switch (t.type) {
         case 'clip': p = pClip(t);
-          if (!isWeb(p.src)) add('Add a web address that starts with https://.');
-          else if (!YT.test(p.src) && !MEDIA.test(p.src)) add('This link may not play in the homework. Use a YouTube link, or an address that ends in .mp3 or .mp4.');
+          if (!p.src || p.src === 'https://') add('Add a YouTube link, a web address, or the name of a recording in the homework’s folder.');
+          else if (isWeb(p.src) ? !YT.test(p.src) && !MEDIA.test(p.src) : !MEDIA.test(p.src)) add('This may not play in the homework. Use a YouTube link, or a recording that ends in .mp3 or .mp4.');
           if ([p.st, p.en].some(function (x) { return x && !validTime(x); })) add('Write the times like 1:05.');
           else if (p.st && p.en && toSec(p.en) <= toSec(p.st)) add('The end time comes before the start time.');
           break;
-        case 'img': t.lines.forEach(function (x) { var q = pImg(x); if (!q || !isWeb(q.src)) add('Each picture needs a web address that starts with https://.'); }); break;
+        case 'img': t.lines.forEach(function (x) { var q = pImg(x); if (!q || !q.src || q.src === 'https://') add('Each picture needs a web address, or the name of a picture in the homework’s folder.'); }); break;
+        case 'link': if (!isWeb(pLink(t).url)) add('Add a web address that starts with https://.'); break;
+        case 'h1': add('Students don’t see this heading. Use a subheading or an exercise title instead.'); break;
         case 'm': p = pM(t); n = p.opts.filter(function (o) { return o.ok; }).length;
           if (p.opts.length < 2) add('Add at least two options.');
           if (!n) add('Choose the correct option.'); else if (n > 1) add('Only one option can be correct.');
@@ -513,7 +515,6 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
         case 'order': if (content(b).length < 2) add('Add at least two items.'); break;
         case 'odd': if (!pOdd(t).odd) add('Choose the odd one out.'); break;
         case 'bank': if (!/\{[^{}\n]+\}/.test(t.lines.join('\n'))) add('Put the answers in curly brackets: <code>{answer}</code>.'); break;
-        case 'list': if (!/\{[^{}\n]+\}/.test(t.lines.join('\n'))) add('Put the answers in curly brackets, or students have nothing to fill in: <code>{answer}</code>.'); break;
         case 'stray': add('The homework page doesn’t know this tag, so students see nothing here.'); break;
         case 'timer': case 'teacher': add('Students don’t see this in homework. You can delete it.'); break;
       }
@@ -569,7 +570,8 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       compose: function (F) { var L = lines2(F.s); return L.length ? L : ['Text.']; }
     },
     list: {
-      build: function (t) { return fld('Sentences, one per line', 's', t.lines.map(function (x) { var m = x.match(LIST_RE); return m ? m[2] : x.trim(); }).join('\n'), { area: 1, rows: Math.min(12, t.lines.length + 1), hint: GAPHINT + ' The page numbers the sentences.' }); },
+      build: function (t) { if (t.lines.some(function (x) { return /^\s+\S/.test(x); })) return null;   // a list with sub-items keeps its shape in Markdown
+        return fld('Sentences, one per line', 's', t.lines.map(function (x) { var m = x.match(LIST_RE); return m ? m[2] : x.trim(); }).join('\n'), { area: 1, rows: Math.min(12, t.lines.length + 1), hint: GAPHINT + ' The page numbers the sentences.' }); },
       compose: function (F, t) {
         var ord = /^\s*\d/.test(t.lines[0] || '1'), L = lines2(F.s).map(trim).filter(Boolean);
         return (L.length ? L : ['A sentence with a {gap}.']).map(function (x, k) { return (ord ? (k + 1) + '. ' : '- ') + x.replace(/^([-*+]|\d+[.)])\s+/, ''); });
@@ -587,7 +589,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       compose: function (F) { return ['[m] ' + oneLine(F.q)].concat(nonEmpty(F.opts, 't').map(function (o) { return (o.ok ? '* ' : '- ') + oneLine(o.t); }), ['[/m]']); }
     },
     tf: {
-      build: function (t) { var p = pTf(t); if (!p) return null; return fld('Statement', 's', p.s, { area: 1 }) + seg('Answer', 'v', [['t', 'True'], ['f', 'False']], p.v); },
+      build: function (t) { var p = pTf(t); if (!p) return null; return fld('Statement', 's', p.s, { area: 1, body: /\\[\[\]]/.test(p.s) }) + seg('Answer', 'v', [['t', 'True'], ['f', 'False']], p.v); },
       compose: function (F) { return ['[tf] ' + oneLine(F.s).replace(/\s*\[(t|f)\]\s*$/i, '') + ' [' + (F.v || 't') + ']']; }
     },
     short: {
@@ -727,7 +729,10 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
   function commit(key) {
     text = serial();
     var s = state();
-    if (key && key === lastKey && hpos === hist.length - 1) hist[hpos] = s;
+    if (key && key === lastKey && hpos === hist.length - 1) {
+      if (hpos > 0 && hist[hpos - 1] === s) { hist.pop(); hpos--; lastKey = null; changed(); return; }   // back where it was: nothing to undo
+      hist[hpos] = s;
+    }
     else { if (hist[hpos] === s) return; hist = hist.slice(0, hpos + 1); hist.push(s); hpos = hist.length - 1; }
     lastKey = key || null;
     changed();
@@ -745,7 +750,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
 
   /* ================= opening a homework file ================= */
   var HWKEY = 'window.HW = ';
-  function hwRange(src) { var a = src.indexOf(HWKEY); if (a < 0) return null; a += HWKEY.length; var b = src.indexOf(';<\/script>', a); return b < 0 ? null : [a, b]; }
+  function hwRange(src) { var a = src.indexOf('<script>' + HWKEY); a = a < 0 ? src.indexOf(HWKEY) : a + 8; if (a < 0) return null; a += HWKEY.length; var b = src.indexOf(';<\/script>', a); return b < 0 ? null : [a, b]; }
   function showErr(msg) { var e = $('#err'); e.textContent = msg; e.hidden = false; }
   function openFile(f) {
     if (!/\.html?$/i.test(f.name) && f.type !== 'text/html') {
@@ -775,6 +780,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
   window.addEventListener('message', function (e) {
     var d = e.data;
     if (!window.opener || e.source !== window.opener || !d || d.type !== 'hr-homework' || typeof d.html !== 'string') return;
+    if (location.protocol !== 'file:' && e.origin !== location.origin) return;
     var before = doc;
     loadSource(d.html, String(d.name || 'homework.html'));
     if (doc && doc !== before) { savedState = null; updateBar(); }
@@ -793,7 +799,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       out = out.replace(/(<html[^>]*\sdata-style=")[\w-]+"/, '$1' + meta.look + '"')
         .replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*" rel="stylesheet">/, '<link href="' + FONTS[meta.look] + '" rel="stylesheet">');
     }
-    if (meta.title !== (HW0.title || '')) out = out.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc((meta.title || 'Homework').replace(/[*`]/g, '')) + '</title>');
+    if (meta.title !== (HW0.title || '')) out = out.replace(/<title>[\s\S]*?<\/title>/, function () { return '<title>' + esc((meta.title || 'Homework').replace(/[*`]/g, '')) + '</title>'; });
     return out;
   }
   function save() {
@@ -820,16 +826,16 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       b('edit', IC.edit, 'Edit') + b('md', IC.md, 'Edit as Markdown') + b('add', IC.add, ex ? 'Add at the start of this exercise' : 'Add after this') +
       b('del', IC.del, ex ? 'Delete the whole exercise' : 'Delete', 'danger');
   }
+  function typeName(t) { return t.type === 'list' && !/\{[^{}\n]+\}/.test(t.lines.join('\n')) ? 'List' : NAMES[t.type] || t.type; }
   function card(t, kind) {
     toks[t.id] = t;
     var iss = check(t); if (iss.length) issues.push(t.id);
-    return '<div class="card t-' + t.type + '" data-id="' + t.id + '"><div class="c-bar"><span class="c-type">' + (NAMES[t.type] || t.type) + '</span><span class="c-tools">' + tools(kind) + '</span></div>' +
+    return '<div class="card t-' + t.type + '" data-id="' + t.id + '"><div class="c-bar"><span class="c-type">' + typeName(t) + '</span><span class="c-tools">' + tools(kind) + '</span></div>' +
       '<div class="c-body">' + sum(t) + '</div>' + (iss.length ? '<ul class="c-issue">' + iss.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>' : '') + '</div>';
   }
   function metaHtml() {
     var c = function (k, label) { return '<label><input type="checkbox" data-m="' + k + '"' + (meta[k] ? ' checked' : '') + '> ' + label + '</label>'; };
     return '<section class="panel"><h2>Homework</h2><div class="mgrid"><div class="fr" style="margin:0"><label for="m-title">Title</label><input type="text" id="m-title" data-m="title" value="' + esc(meta.title) + '"></div>' +
-      '<div class="fr" style="margin:0"><label for="m-level">Level</label><input type="text" id="m-level" data-m="level" value="' + esc(meta.level) + '" placeholder="B1"></div>' +
       (TEACHER ? '<div class="fr" style="margin:0;grid-column:1/-1"><label for="m-teacher">Teacher</label><input type="text" id="m-teacher" data-m="teacher" value="' + esc(meta.teacher) + '" placeholder="Your name">' +
         '<p class="hint">Shows as “By teacher …” under the title. Leave it blank to hide the line.</p></div>' : '') + '</div>' +
       '<div class="checks">' + c('name', 'Name line') + c('date', 'Date line') + c('show', '“Show answers” button') + c('key', 'Answer key') + '</div>' +
@@ -847,6 +853,9 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     h += '<button type="button" class="addex" data-act="addex">+ New exercise</button>';
     list.innerHTML = h;
     list.querySelectorAll('.c-body .thumbs[data-auto]').forEach(function (b) { autoBox(b); });
+    issueBadge();
+  }
+  function issueBadge() {
     $('#badge').textContent = issues.length; $('#b-issues').hidden = !issues.length;
     $('#b-issues').title = issues.length === 1 ? '1 problem: go to it' : issues.length + ' problems: go to the next one';
   }
@@ -950,7 +959,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
 
   /* ================= editing a card ================= */
   function openEditor(t, mode) {
-    if (openTok) { var k = flat().indexOf(t); if (closeEditor()) t = flat()[k]; }
+    if (openTok) { t = closeKeep(t); if (!t) return; }
     var el = cardEl(t); if (!el) return;
     var F = FORMS[t.type], html = null;
     if (mode !== 'raw' && F) { try { html = F.build(t); } catch (e) { html = null; } }
@@ -968,6 +977,13 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     if (t.type === 'img') imgThumbs(ed);
     var first = ed.querySelector('input[type=text],textarea'); if (first) first.focus({ preventScroll: true });
     previewTo(t);
+  }
+  // Closes the open card and gives back the card t again: when the text is read again, cards after the open one are counted from the end.
+  function closeKeep(t) {
+    var f = flat(), k = f.indexOf(t), o = f.indexOf(openTok), n = f.length;
+    if (!closeEditor() || k < 0) return t;
+    f = flat();
+    return k <= o ? f[k] : f[f.length - (n - k)] || null;
   }
   function closeEditor() {                    // true when the cards were read again from the text
     var t = openTok; if (!t) return false; openTok = null;
@@ -996,12 +1012,25 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     var el = cardEl(t), old = el.querySelector('.c-issue'), iss = check(t);
     if (old) old.remove();
     if (iss.length) el.insertAdjacentHTML('beforeend', '<ul class="c-issue">' + iss.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>');
+    var ii = issues.indexOf(t.id);
+    if (iss.length && ii < 0) issues.push(t.id); else if (!iss.length && ii > -1) issues.splice(ii, 1);
+    issueBadge();
     if (t.type === 'img') imgThumbs(ed);
   }
   function imgThumbs(ed) {
     var box = ed.querySelector('.ithumbs'); if (!box) return;
     var F = readForm(ed), ps = F.pics.map(function (p) { return { src: cleanUrl(p.src), cap: p.cap, clear: p.clear }; });
     var pos = ps.length > 1 ? 'full' : F.pos || 'full', hint = ed.querySelector('.ahint');
+    var key = JSON.stringify([ps.map(function (p) { return [p.src, p.clear]; }), F.shape, pos]), figs = box.querySelectorAll('figure');
+    if (box.dataset.key === key && figs.length === ps.length) {      // only a caption changed: keep the pictures
+      ps.forEach(function (p, k) {
+        var fc = figs[k].querySelector('figcaption');
+        if (p.cap && !fc) { fc = document.createElement('figcaption'); figs[k].appendChild(fc); }
+        if (fc) { if (p.cap) fc.textContent = p.cap; else fc.remove(); }
+      });
+      return;
+    }
+    box.dataset.key = key;
     box.innerHTML = thumbsHtml(ps, F.shape, pos);
     box.querySelectorAll('img').forEach(function (im) {
       im.addEventListener('error', function () { var d = im.parentNode; d.classList.add('bad'); d.textContent = 'This address shows no picture. Copy the image address, not the page address.'; });
@@ -1053,7 +1082,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       var te = toks[ed.dataset.tok], act0 = b.dataset.act;
       if (act0 === 'done') { closeEditor(); flash(te); }
       else if (act0 === 'toraw') { applyEdit(ed); openTok = null; renderList(); openEditor(te, 'raw'); }
-      else if (act0 === 'toform') { var k = flat().indexOf(te); if (closeEditor()) te = flat()[k]; if (te) openEditor(te, 'form'); }
+      else if (act0 === 'toform') { te = closeKeep(te); if (te) openEditor(te, 'form'); }
       else if (act0 === 'row-add') addRow(b.previousElementSibling, null);
       else if (act0 === 'row-del') { var box = b.closest('.rows'); if (box.children.length > 1) b.closest('.row').remove(); else box.querySelectorAll('input[type=text]').forEach(function (x) { x.value = ''; }); applyEdit(ed); }
       return;
@@ -1063,7 +1092,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     if (act === 'addex') { if (openTok) closeEditor(); return newExercise(); }
     if (act === 'addto') { if (openTok) closeEditor(); var x0 = +b.dataset.x; return showAddMenu(b, x0, arrOf(x0).length); }
     var cd = b.closest('.card'), t = cd && toks[cd.dataset.id]; if (!t) return;
-    if (openTok) { var k2 = flat().indexOf(t); if (closeEditor()) t = flat()[k2]; if (!t) return; }
+    if (openTok) { t = closeKeep(t); if (!t) return; }
     var w = where(t);
     if (act === 'edit') openEditor(t, 'form');
     else if (act === 'md') openEditor(t, 'raw');
@@ -1115,7 +1144,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
   function previewTo(t) {                     // the exercise of a card, in the preview
     if (!pvShown()) return;
     var w = where(t); if (!w) return;
-    var pre = doc.pre.some(function (p) { return EXTYPES.test(p.type) || /\{[^{}\n]+\}/.test(p.lines.join('\n')); }) ? 1 : 0;
+    var pre = doc.pre.some(function (p) { return EXTYPES.test(p.type) || /^(para|list|rubric|table|read)$/.test(p.type) && /\{[^{}\n]+\}/.test(p.lines.join('\n')); }) ? 1 : 0;
     var id = w.x < 0 ? 'hero' : 'ex' + (w.x + 1 + pre);
     pvTarget = id;
     try { var el = frame.contentWindow.document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
