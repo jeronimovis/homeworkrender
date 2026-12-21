@@ -269,7 +269,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
       <h3><span>2</span>Exercises</h3>
       <div class="mixrow">
         <button type="button" class="btn big" id="reshuffle">↻ Reshuffle all</button>
-        <label class="chk"><input type="checkbox" id="o-mix" checked><span>Mix the class exercises<small>Items in a new order, and the right answer of each multiple-choice question in a new position. Untick to keep them exactly as in the lesson.</small></span></label>
+        <label class="chk"><input type="checkbox" id="o-mix" checked><span>Mix the class exercises<small>Items in a new order, and the right answer of each multiple-choice question in a new position. Dialogues, lists of steps, and questions about a video or a text keep their order. Untick to keep everything exactly as in the lesson.</small></span></label>
       </div>
       <div class="list" id="list"></div>
       <div id="auto-wrap" hidden>
@@ -309,6 +309,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
         <button type="button" class="btn ghost" id="edit" title="Change, add, move or delete exercises before you save the homework">Open in the editor</button>
         <span class="small" id="go-note"></span>
       </div>
+      <p class="hint" style="margin-top:14px"><b>Students with an iPhone or iPad:</b> send them a link to the homework online (for example on GitHub Pages), not the file. Their file preview can’t run it.</p>
       <div class="box" id="needs" hidden></div>
     </section>
   </section>
@@ -329,6 +330,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
           <textarea id="a-must" placeholder="Anything the exercises have to contain, e.g. the words since and for, or questions about travel"></textarea></div>
         <div class="field full"><p class="lbl"><label for="a-src">Source material (optional)</label></p>
           <textarea id="a-src" class="tall" placeholder="Paste any text: an article, grammar rules or an exercise from your own lessons"></textarea>
+          <p class="err" id="a-src-err" hidden></p>
           <p class="note">The AI builds the exercises from this text, for example by taking verbs or examples from it. A pasted exercise goes into the homework. If it is incomplete or has mistakes, the AI completes or corrects it first.</p>
           <p class="note">For <b>Reading comprehension</b>, the homework shows this text exactly as you pasted it, and the AI writes only the questions. With no text here, the AI writes a short text on the topic.</p>
           <label class="chk" style="margin-top:10px"><input type="checkbox" id="a-adapt"><span>Let the AI adapt the text for reading comprehension<small>Use it when the text is above the level of the homework, or when you pasted only part of it. The AI simplifies or completes it, and the homework shows the AI’s version.</small></span></label>
@@ -345,6 +347,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
           <label class="chk"><input type="checkbox" id="a-rem"><span>The AI writes a short grammar reminder<small>A box at the top with the rule, the form and two examples.</small></span></label>
           <textarea id="a-rem-own" placeholder="Or paste your own reminder here. It goes in the box instead."></textarea></div>
       </div>
+      <p style="margin:18px 0 0"><button type="button" class="btn ghost" id="a-clear">Clear the form</button></p>
     </section>
 
     <section class="part">
@@ -398,6 +401,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
         <button type="button" class="btn ghost" id="a-edit" disabled title="Change, add, move or delete exercises before you save the homework">Open in the editor</button>
         <span class="small" id="a-go-note">Paste and read the AI’s answer first.</span>
       </div>
+      <p class="hint" style="margin-top:14px"><b>Students with an iPhone or iPad:</b> send them a link to the homework online (for example on GitHub Pages), not the file. Their file preview can’t run it.</p>
     </section>
   </div>
   <p class="made">HomeworkRender · a sibling of LessonRender</p>
@@ -784,7 +788,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
 }
 :root[data-style=notebook] body{font-size:18px;line-height:1.62;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--lines) 31px,var(--lines) 32px);background-position:0 12px}
 :root[data-style=notebook] body:before{content:"";position:fixed;top:0;bottom:0;left:40px;border-left:2px solid var(--margin);pointer-events:none;z-index:0}
-:root[data-style=notebook] .topbar,:root[data-style=notebook] main,:root[data-style=notebook] footer,:root[data-style=notebook] .hero{position:relative;z-index:1}
+:root[data-style=notebook] main,:root[data-style=notebook] footer,:root[data-style=notebook] .hero{position:relative;z-index:1}
 :root[data-style=notebook] .topbar{z-index:20}
 :root[data-style=notebook] .hero{background:transparent;border-bottom:0}
 :root[data-style=notebook] .hero h1{font-weight:900;letter-spacing:-.045em;line-height:.9;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
@@ -809,6 +813,10 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
 /* ===== brand ===== */
 .brand{color:var(--ink);text-decoration:none}
 .hr-mark{display:block;width:30px;height:30px}
+/* ===== scripts don't run here (iPhone file preview) ===== */
+.nojs{max-width:640px;margin:0 auto;padding:48px 0;font-family:var(--ui);font-size:18px}
+.nojs h1{font-family:var(--head);font-size:34px;line-height:1.15;margin:0 0 18px}
+.js .nojs{display:none}
 /* ===== student name and date ===== */
 .who{display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0;font-family:var(--ui)}
 .who label{display:flex;align-items:baseline;gap:10px;flex:1 1 260px;max-width:460px}
@@ -1284,6 +1292,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     return s.replace(/[‘’ʼ`]/g, "'").replace(/[“”]/g, '"').replace(/[‐-—-]/g, ' ')   // hyphens count as spaces
             .replace(/[.!?,;:"]+/g, ' ').replace(/\s+/g, ' ').trim();   // punctuation doesn't count
   }
+  function exact(s) { return String(s).replace(/[‘’ʼ`]/g, "'").replace(/[“”]/g, '"').replace(/[‐-—]/g, '-').replace(/\s+/g, ' ').trim(); }
   function shuffle(a) {
     var b = a.slice(), tries = 0, same;
     do {
@@ -1456,9 +1465,12 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       need(); EX.graded = true;
       var order = shuffle(pairs.map(function (_, i) { return i; })), letterOf = {};
       order.forEach(function (orig, pos) { letterOf[orig] = LETTERS[pos].toUpperCase(); });
+      function letters(i) {                      // the pair's own letter first, then any other line with the same words
+        return [letterOf[i]].concat(pairs.map(function (p, j) { return j !== i && norm(p[1]) === norm(pairs[i][1]) ? letterOf[j] : ''; }).filter(Boolean)).join('|');
+      }
       var sel = '<option value=""></option>' + order.map(function (_, p) { return '<option>' + LETTERS[p].toUpperCase() + '</option>'; }).join('');
       buf.push('<div class="match"><ol class="ml">' + pairs.map(function (p, i) {
-        return '<li><span>' + inline(p[0], true) + '</span><select class="gap" data-ans="' + letterOf[i] + '" aria-label="Match for ' + esc(p[0]) + '">' + sel + '</select></li>';
+        return '<li><span>' + inline(p[0], true) + '</span><select class="gap" data-ans="' + letters(i) + '" aria-label="Match for ' + esc(p[0]) + '">' + sel + '</select></li>';
       }).join('') + '</ol><ol class="mr">' + order.map(function (orig, p) {
         return '<li><b>' + LETTERS[p].toUpperCase() + '</b>' + inline(pairs[orig][1], true) + '</li>';
       }).join('') + '</ol></div>');
@@ -1888,7 +1900,12 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       var good;
       if (el.classList.contains('choice')) { var c = el.querySelector('input:checked'); good = !!c && c.value === el.getAttribute('data-ans'); }
       else if (el.classList.contains('order')) { good = Array.prototype.every.call(el.children, function (li, i) { return +li.getAttribute('data-i') === i; }); }
-      else { var v = norm(el.value); good = v !== '' && alts(el.getAttribute('data-ans')).some(function (a) { return norm(a) === v; }); }
+      else {
+        var v = norm(el.value), was = el.classList.contains('full') ? norm(el.defaultValue) : null;
+        good = v !== '' && alts(el.getAttribute('data-ans')).some(function (a) {
+          return norm(a) === v && (was !== v || exact(a) === exact(el.value));   // the mistake is a capital or a comma: those count too
+        });
+      }
       tot++; if (good) ok++; bits += good ? '1' : '0';
       rmMarks(el); el.classList.add(good ? 'ok' : 'bad');
     });
@@ -1900,7 +1917,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       var ans = el.getAttribute('data-ans');
       if (el.classList.contains('choice')) each(el.querySelectorAll('input'), function (r) { r.checked = r.value === ans; });
       else if (el.classList.contains('order')) Array.prototype.slice.call(el.children).sort(function (x, y) { return x.getAttribute('data-i') - y.getAttribute('data-i'); }).forEach(function (li) { el.appendChild(li); });
-      else el.value = el.tagName === 'SELECT' ? ans : alts(ans)[0];
+      else el.value = el.tagName === 'SELECT' && !el.closest('.match') ? ans : alts(ans)[0];
       rmMarks(el); el.classList.add('shown');
     });
     sec.querySelector('.score').textContent = '';
@@ -1914,7 +1931,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     });
     each(sec.querySelectorAll('.ok,.bad,.shown'), rmMarks);
     each(sec.querySelectorAll('textarea.wr'), countWords);
-    sec.querySelector('.score').textContent = '';
+    sec.querySelector('.score').textContent = ''; app.querySelector('.allcheck .total').textContent = '';
     save();
   }
   function countWords(ta) {
@@ -2048,7 +2065,15 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   document.addEventListener('change', save);
 
   /* ---------- first check of each exercise ---------- */
+  function started(sec) {                       // at least one answer: "Check all" must not count exercises the student hasn't begun
+    return Array.prototype.some.call(sec.querySelectorAll('[data-ans]'), function (el) {
+      if (el.classList.contains('choice')) return !!el.querySelector('input:checked');
+      if (el.classList.contains('order')) return Array.prototype.some.call(el.children, function (li, i) { return +li.getAttribute('data-p') !== i; });
+      return el.tagName === 'SELECT' ? el.value !== '' : el.value.trim() !== el.defaultValue.trim();
+    });
+  }
   function noteCheck(sec, r) {
+    if (!started(sec)) return;
     var i = sections().indexOf(sec);
     CHECKS[i] = (CHECKS[i] || 0) + 1;
     if (!FIRST[i]) FIRST[i] = r[2];
@@ -2098,7 +2123,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
           var mr = el.closest('.match').querySelector('.mr');
           function rightSide(letter) { var out = ''; each(mr.children, function (li) { if (txt(li.querySelector('b')) === letter) { var c2 = li.cloneNode(true); c2.querySelector('b').remove(); out = txt(c2); } }); return out; }
           rows.push(row(ok, esc(txt(el.parentNode.querySelector('span'))) + ' → <span class="a ' + (ok ? 'ok' : 'bad') + '">' + esc(el.value ? rightSide(el.value) : '—') + '</span>' +
-            (!ok && REVEAL ? ' <span class="right">' + esc(rightSide(el.getAttribute('data-ans'))) + '</span>' : ''), first));
+            (!ok && REVEAL ? ' <span class="right">' + esc(rightSide(alts(el.getAttribute('data-ans'))[0])) + '</span>' : ''), first));
         } else {
           var box = el.closest('.chip') || el.closest('li, td, p') || el.closest('.ib');
           if (el.classList.contains('full') || (el.closest('.ib') && el.closest('.ib').querySelector('.kw'))) box = el.closest('.ib');
@@ -2567,7 +2592,14 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
 
   // Class exercises: runs of items of the same kind change order; multiple-choice answers change position.
   var ITEM = /^\s*(\d+)([.)])\s+|^\s*[-*+]\s+/;
-  function mixLines(L, r, bags) {
+  // Items keep their order in exercises about a clip or a text (they follow it), in dialogues, and in lists with no gaps (steps, rules).
+  var SPEAKER = /^\s*(?:[-*+]|\d+[.)])\s+(?:\*\*)?[A-Z][^:{}*\n]{0,24}(?:\*\*)?:/;
+  function followsSource(e) { return e.hasClip || e.hasText || e.deps.some(function (d) { return d.kind !== 'vocab'; }); }
+  function fixedRun(run) {
+    return run[0].kind === 'li' && (run.some(function (u) { return !/\{[^{}\n]+\}/.test(u.lines.join('\n')); }) ||
+      run.filter(function (u) { return SPEAKER.test(u.lines[0]); }).length > 1);
+  }
+  function mixLines(L, r, bags, keep) {
     var units = [], blank = false, endBlank;
     bags = bags || {};
     walk(L, function (o) {
@@ -2576,7 +2608,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
         if (o.tag === 'm') lines = mixChoice(lines, r, bags);
         else if (o.tag === 'bank' && o.e > o.s) {
           var closed = /^\[\/bank\]$/i.test(L[o.e].trim()), inner = L.slice(o.s + 1, closed ? o.e : o.e + 1);
-          lines = [L[o.s]].concat(mixLines(inner, r, bags), closed ? [L[o.e]] : []);
+          lines = [L[o.s]].concat(mixLines(inner, r, bags, keep), closed ? [L[o.e]] : []);
         }
         units.push({ kind: /^(m|fix|transform|long)$/.test(o.tag) ? o.tag : 'x', lines: lines, gap: blank }); blank = false;
         return;
@@ -2592,7 +2624,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     for (var i = 0; i < units.length;) {
       var j = i;
       while (units[i].kind !== 'x' && j + 1 < units.length && units[j + 1].kind === units[i].kind && !(units[i].kind === 'li' && units[j + 1].gap)) j++;
-      if (j > i) {
+      if (j > i && !keep && !fixedRun(units.slice(i, j + 1))) {
         var first = units[i].lines[0].match(/^\s*(\d+)[.)]\s/), start = first ? +first[1] : 1;
         var p = mix(units.slice(i, j + 1).map(function (u) { return u.lines; }), r);
         for (var k = i; k <= j; k++) {
@@ -2774,7 +2806,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       var carry = [];
       (cp.plan[i] || []).forEach(function (d) { carry = carry.concat(pull(LES.ex[d.from], d.kind)); });
       var e = LES.ex[i];
-      if ($('o-mix').checked) e = { title: e.title, lines: mixLines(e.lines, rngFor('c' + i)) };
+      if ($('o-mix').checked) e = { title: e.title, lines: mixLines(e.lines, rngFor('c' + i), null, followsSource(e)) };
       out.push(exMarkup(e, carry));
     });
     AUTO.forEach(function (a, i) { var m = ASEL[i] && autoMarkup(a, rngFor('a' + i)); if (m) out.push(m.text); });
@@ -2832,6 +2864,15 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     return { look: (document.querySelector('input[name=look]:checked') || {}).value, title: $('hw-title').value.trim() || LES.meta.title || 'Homework',
       key: $('o-key').checked, show: $('o-show').checked, name: $('o-name').checked, date: $('o-date').checked, text: buildText(), lang: 'en' };
   }
+  // Shown only where scripts don't run, as in the iPhone's file preview. Everywhere else the page replaces it.
+  function noScript(o) {
+    var es = o.lang === 'es';
+    return '<div class="nojs"><h1>' + esc(o.title.replace(/[*`]/g, '')) + '</h1><p>' + (es
+      ? '<b>Esta vista previa no puede mostrar la tarea.</b> Pasa en iPhone y iPad cuando se abre el archivo directamente.'
+      : '<b>This preview can’t show the homework.</b> It happens on iPhones and iPads when the file is opened directly.') + '</p><p>' + (es
+      ? 'Abrí el archivo en una computadora o en un teléfono Android, o pedile a tu profesor un enlace a la tarea.'
+      : 'Open the file on a computer or an Android phone, or ask your teacher for a link to the homework.') + '</p></div>';
+  }
   function homeworkHtml(o) {
     var look = FONTS[o.look] ? o.look : 'academic', title = o.title;
     var data = { title: title, teacher: teacherName(), key: o.key, show: o.show, name: o.name, date: o.date, text: o.text, lang: o.lang };
@@ -2841,7 +2882,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="generator" content="HomeworkRender 0.1">\n' +
       '<title>' + esc(title.replace(/[*`]/g, '')) + '</title>\n' +
       '<link rel="icon" type="image/svg+xml" href="' + document.querySelector('link[rel=icon]').getAttribute('href').replace(/"/g, '%22') + '">\n' +
-      '<' + S + '>(function(){var t;try{t=localStorage.getItem("hw-theme")}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</' + S + '>\n' +
+      '<' + S + '>(function(){var t;try{t=localStorage.getItem("hw-theme")}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark");document.documentElement.classList.add("js")})();</' + S + '>\n' +
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
       '<link href="' + FONTS[look] + '" rel="stylesheet">\n<style>\n' + $('hw-css').textContent.trim() + '\n</style>\n</head>\n<body>\n' +
       '<div class="topbar"><div class="topbar-in"><a class="brand" href="#" title="Back to the top" aria-label="Back to the top">' +
@@ -2851,7 +2892,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       '<button type="button" class="tool" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">' +
       '<svg class="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>' +
       '<svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>' +
-      '</div></div></div>\n<header class="hero" id="hero"></header>\n<main id="app"></main>\n<footer id="foot"></footer>\n' +
+      '</div></div></div>\n<header class="hero" id="hero"></header>\n<main id="app">' + noScript(o) + '</main>\n<footer id="foot"></footer>\n' +
       '<' + S + '>window.HW = ' + json + ';</' + S + '>\n<' + S + '>\n' + $('hw-js').textContent.trim() + '\n</' + S + '>\n</body>\n</html>\n';
   }
   /* ---------- teacher's name: one value for both modes, kept on this device ---------- */
@@ -3087,7 +3128,14 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   }
   function one(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); }
   function plain(t) { return one(t).replace(/[{}\[\]]/g, function (c) { return '\\' + c; }); }
-  function line(t) { return plain(t).replace(/^(\d+[.)]|[-*>#=|])\s*/, ''); }
+  // A list mark at the start is dropped ("1. ", "2) ", "- "), but not a number that belongs to the text (7.30, 1.5, -5).
+  var LISTNUM = /^\d{1,3}[.)](?:\s+|(?=[A-Za-z]))/;
+  function line(t) { return plain(t).replace(LISTNUM, '').replace(/^(?:[-•]\s+|\*(?![^\s*][^*]*\*)\s*|#{1,6}\s+|[>=|]+\s*)/, ''); }
+  // Options the AI already lettered ("A) ride", "B) rode"): the page adds its own letters.
+  function unletter(opts) {
+    var re = /^\(?([a-h])[.)]\s+(?=\S)/i;
+    return opts.every(function (o, i) { var m = o.match(re); return m && 'abcdefgh'.indexOf(m[1].toLowerCase()) === i; }) ? opts.map(function (o) { return o.replace(re, ''); }) : opts;
+  }
   function alts(x) {
     var a = Array.isArray(x) ? x : String(x == null ? '' : x).split('|');
     return a.map(function (s) { return one(s).replace(/[{}|=]/g, ''); }).filter(Boolean);
@@ -3101,9 +3149,22 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     s = String(s || '').toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // accents don't count
     return s.replace(/[‘’]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim();
   }
+  // Text copied from a PDF breaks in the middle of sentences. Join those lines; text with one paragraph per line stays as it is.
+  function unwrap(L) {
+    L = L.map(one).filter(Boolean);
+    var ends = /[.!?…:]["”’')\]]*$/, max = Math.max.apply(null, L.map(function (x) { return x.length; }));
+    var cut = L.filter(function (x, i) { return i < L.length - 1 && !ends.test(x) && /^[a-z]/.test(L[i + 1]); }).length;
+    if (max > 130 || cut < Math.max(1, (L.length - 1) / 4)) return L;
+    var out = [];
+    L.forEach(function (x, i) {
+      var p = i ? L[i - 1] : '', join = i && (ends.test(p) ? p.length >= max * .85 : /^[a-z]/.test(x) || p.length >= max * .7);
+      if (join) out[out.length - 1] += (/[a-z]-$/.test(p) && /^[a-z]/.test(x) ? '' : ' ') + x; else out.push(x);
+    });
+    return out;
+  }
   function readingBlock(text) {
     var ps = String(text).replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/);
-    if (ps.length === 1) ps = ps[0].split('\n');
+    if (ps.length === 1) ps = unwrap(ps[0].split('\n'));
     ps = ps.map(one).filter(Boolean);
     return ['[read]'].concat(ps.map(function (p, i) { return (i ? '\n' : '') + safeLead(bx(p)); }), ['[/read]', '']);
   }
@@ -3176,6 +3237,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
           } else {
             var ro = (it.options || []).map(one).filter(Boolean), ri = pickOption(ro, it.answer);
             if (ro.length < 2 || ri < 0) { warns.push(at + ': the answer is not one of the options, left out.'); return; }
+            ro = unletter(ro);
             var ml = ['[m]', line(it.question || '')];
             mixOptions(ro, ri).forEach(function (x) { ml.push((x === ri ? '* ' : '- ') + line(ro[x])); });
             ritems.push({ pos: pos, lines: ml.concat(['[/m]']) });
@@ -3183,7 +3245,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
           k++; return;
         }
         if (type === 'gap_fill') {
-          var t = one(typeof it === 'string' ? it : it && (it.text || it.sentence)).replace(/^\d+[.)]\s*/, '');
+          var t = one(typeof it === 'string' ? it : it && (it.text || it.sentence)).replace(LISTNUM, '');
           if (!/\{[^{}]+\}/.test(t)) { warns.push(at + ': no gap {…}, left out.'); return; }
           var g, gre = /\{[^{}]+\}(\([^()\n]+\))?/g, miss = false;
           while ((g = gre.exec(t))) { if (g[1]) based++; else miss = true; }
@@ -3192,6 +3254,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
         } else if (type === 'multiple_choice') {
           var opts = (it.options || []).map(one).filter(Boolean), idx = pickOption(opts, it.answer);
           if (opts.length < 2 || idx < 0 || idx >= opts.length) { warns.push(at + ': the answer is not one of the options, left out.'); return; }
+          opts = unletter(opts);
           body.push('[m]', line(it.question || ''));
           mixOptions(opts, idx).forEach(function (x) { body.push((x === idx ? '* ' : '- ') + line(opts[x])); });
           body.push('[/m]', ''); k++;
@@ -3241,12 +3304,26 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       st.innerHTML = 'No usable exercises in this answer.' + (r.warns.length ? '<ul>' + r.warns.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '');
       aiButtons(); return;
     }
-    AI = r;
+    AI = r; AI.from = settings();
     st.className = 'status ok';
     st.innerHTML = 'Ready: ' + (r.title ? '“' + esc(r.title) + '” · ' : '') + r.count + (r.count === 1 ? ' exercise' : ' exercises') + ' · ' + r.items + ' items' +
       (r.mins ? ' · about ' + minutes(r.mins) : '') +
       (r.warns.length ? '<ul>' + r.warns.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '');
     aiButtons();
+  }
+  // Settings that change the exercises. If one changed after "Read the answer", the answer is read again before it is used.
+  function settings() {
+    return JSON.stringify(['a-json', 'a-src', 'a-rem-own', 'a-level', 'a-lang'].map(function (id) { return $(id).value; }).concat($('a-adapt').checked, $('a-rem').checked));
+  }
+  function aiReady() {
+    if (!AI) return false;
+    if (AI.from === settings()) return true;
+    var n = AI.warns.length;
+    readAnswer();
+    if (AI && AI.warns.length <= n) return true;
+    $('a-go-note').textContent = 'Your changes affect the exercises. Look at step 3' + (AI ? ', then click again.' : '.');
+    $('a-status').scrollIntoView({ block: 'center' });
+    return false;
   }
   function aiButtons() {
     $('a-make').disabled = $('a-preview').disabled = $('a-edit').disabled = !AI;
@@ -3259,10 +3336,35 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   }
   $('a-read').addEventListener('click', readAnswer);
   $('a-json').addEventListener('paste', function () { setTimeout(readAnswer, 0); });
-  $('a-make').addEventListener('click', function () { if (AI) download(aiOpts()); });
-  $('a-preview').addEventListener('click', function () { if (AI) preview(aiOpts()); });
-  $('a-edit').addEventListener('click', function () { if (AI) toEditor(aiOpts(), 'a-go-note'); });
+  $('a-make').addEventListener('click', function () { if (aiReady()) download(aiOpts()); });
+  $('a-preview').addEventListener('click', function () { if (aiReady()) preview(aiOpts()); });
+  $('a-edit').addEventListener('click', function () { if (aiReady()) toEditor(aiOpts(), 'a-go-note'); });
 
+  /* ---------- the AI form survives a reload (phones close this tab while the teacher is in the AI app) ---------- */
+  // Kept for this tab only: a new tab starts with an empty form.
+  function formFields() { return Array.prototype.filter.call($('aimode').querySelectorAll('input, textarea, select'), function (x) { return x.id !== 'a-teacher'; }); }
+  function keepForm() {
+    try { sessionStorage.setItem('hr-ai-form', JSON.stringify(formFields().map(function (x) { return /^(checkbox|radio)$/.test(x.type) ? x.checked : x.value; }))); } catch (e) {}
+  }
+  (function () {
+    var v = null, f = formFields(); try { v = JSON.parse(sessionStorage.getItem('hr-ai-form') || 'null'); } catch (e) {}
+    if (v && v.length === f.length) {
+      f.forEach(function (x, i) { if (/^(checkbox|radio)$/.test(x.type)) x.checked = v[i]; else x.value = v[i]; });
+      showPrompt();
+      if ($('a-json').value.trim()) readAnswer();
+    }
+    ['input', 'change'].forEach(function (ev) { $('aimode').addEventListener(ev, keepForm); });
+  })();
+  $('a-clear').addEventListener('click', function () {
+    if (!confirm('Clear everything in this form?')) return;
+    try { sessionStorage.removeItem('hr-ai-form'); } catch (e) {}
+    formFields().forEach(function (x) {
+      if (/^(checkbox|radio)$/.test(x.type)) x.checked = x.defaultChecked;
+      else if (x.tagName === 'SELECT') { x.selectedIndex = 0; each(x.options, function (o, i) { if (o.defaultSelected) x.selectedIndex = i; }); }
+      else x.value = '';
+    });
+    AI = null; $('a-status').textContent = ''; aiButtons(); showPrompt(); window.scrollTo(0, 0);
+  });
 
   /* ---------- loading ---------- */
   function cleanPaste(t) {                   // keep only the lesson when a whole chat answer is pasted
@@ -3311,7 +3413,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   }
   function toAI(text) {
     setMode('ai');
-    if (text) { var box = $('a-src'); box.value = (box.value.trim() ? box.value.trim() + '\n\n' : '') + text.trim(); showPrompt(); box.focus(); }
+    if (text) { var box = $('a-src'); box.value = (box.value.trim() ? box.value.trim() + '\n\n' : '') + text.trim(); showPrompt(); keepForm(); box.focus(); }
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', function (e) {
@@ -3331,14 +3433,34 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   });
   var dragN = 0;
   document.addEventListener('dragenter', function () { dragN++; });
-  document.addEventListener('dragover', function (e) { e.preventDefault(); if ($('aimode').hidden) $('drop').classList.add('over'); });
+  function hasFiles(e) { return !!e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') > -1; }   // dragged text goes into the boxes as usual
+  document.addEventListener('dragover', function (e) { if (!hasFiles(e)) return; e.preventDefault(); if ($('aimode').hidden) $('drop').classList.add('over'); });
   document.addEventListener('dragleave', function () { if (--dragN <= 0) { dragN = 0; $('drop').classList.remove('over'); } });
   document.addEventListener('drop', function (e) {
-    e.preventDefault(); dragN = 0; $('drop').classList.remove('over');
-    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    dragN = 0; $('drop').classList.remove('over');
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    var f = e.dataTransfer.files[0];
     if (!f) return;
-    if ($('aimode').hidden) readFile(f);
+    if ($('aimode').hidden) readFile(f); else fileToAI(f);
   });
+  // A file dropped on "Write new exercises": a lesson opens as a lesson, other text goes into Source material.
+  function fileToAI(f) {
+    var kind = otherKind(f), box = $('a-src-err');
+    if (!kind && !/\.(md|txt|markdown)$/i.test(f.name) && !/^text\/(plain|markdown)$/.test(f.type)) kind = 'a file this page can’t read';
+    if (kind) {
+      box.textContent = 'This is ' + kind + '. Copy its text and paste it here, or attach the file to your AI chat with the prompt.';
+      box.hidden = false; box.scrollIntoView({ block: 'center' }); return;
+    }
+    box.hidden = true;
+    var r = new FileReader();
+    r.onload = function () {
+      var t = String(r.result).replace(/^\uFEFF/, '');
+      if (parseLesson(cleanPaste(t)).ex.some(function (x) { return x.graded || x.hasClip; })) { setMode('lesson'); loadText(t); }
+      else toAI(t);
+    };
+    r.readAsText(f, 'utf-8');
+  }
 })();
 </script>
 </body>

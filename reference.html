@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HomeworkRender – Reference</title>
+<title>HomeworkRender – Help</title>
+<meta name="description" content="Answers about making, sending and editing homework with HomeworkRender.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 68 68'%3E%3Crect y='4' width='64' height='64' rx='12' fill='%23c4b58c'/%3E%3Crect width='64' height='64' rx='12' fill='%23fdf6e3'/%3E%3Ctext x='32' y='46.5' text-anchor='middle' font-family='Fraunces,Georgia,serif' font-size='42' font-weight='700' fill='%231e2a3e'%3EH%3C/text%3E%3Crect x='43.6' y='48' width='8' height='4' fill='%23d64545'/%3E%3C/svg%3E">
 <script>(function () { var t; try { t = localStorage.getItem('hr-theme'); } catch (e) {} if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +63,7 @@ h1{font-family:var(--head);font-weight:700;font-size:clamp(34px,5.5vw,52px);line
 .label .w{font-size:.8em;letter-spacing:.04em;line-height:1}
 .label .n{display:flex;gap:.3em;align-items:baseline;width:100%;font-family:var(--font);font-size:.22em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b6457;margin-top:.35em}
 .label .n i{flex:1;border-bottom:1.5px solid var(--tile-edge);height:.8em}
-.label .n i:before{content:"Reference";font-family:"Caveat",cursive;font-style:normal;font-weight:700;font-size:1.7em;letter-spacing:0;text-transform:none;color:var(--pen);position:relative;top:-.45em;left:.4em}
+.label .n i:before{content:var(--signed,"Your student");font-family:"Caveat",cursive;font-style:normal;font-weight:700;font-size:1.7em;letter-spacing:0;text-transform:none;color:var(--pen);position:relative;top:-.45em;left:.4em}
 .dek{font-size:18px;margin:0 0 22px;max-width:40em;color:var(--hd-muted)}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .toc a{display:block;font-size:14px;font-weight:800;text-decoration:none;color:var(--tile-ink);background:var(--tile);border-radius:8px;padding:6px 12px;box-shadow:0 3px 0 var(--tile-edge)}
@@ -198,400 +199,224 @@ footer a{color:var(--hd)}
   .step,.box{break-inside:avoid}
   .hero,.kicker,h1,.dek,footer,footer a{color:#000}
 }
+
+/* help */
+.hero.h{padding:38px 0 30px}
+.hero.h h1{margin-bottom:20px}
+.find{position:relative;max-width:640px}
+.find input{width:100%;font:inherit;font-size:19px;padding:14px 18px;border:0;border-radius:12px;background:var(--tile);color:var(--tile-ink);box-shadow:0 4px 0 var(--tile-edge)}
+.find input::placeholder{color:#6b6457;opacity:1}
+.found{color:var(--hd-muted);font-size:15px;margin:14px 0 0;min-height:1.5em}
+.common{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 0;padding:0;list-style:none}
+@media (max-width:760px){.common{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.common{grid-template-columns:minmax(0,1fr)}}
+.common a{display:block;height:100%;font-family:var(--head);font-size:18px;font-weight:700;line-height:1.25;text-decoration:none;color:var(--hd);border:2px dashed var(--frame);border-radius:12px;padding:14px 16px}
+.common a:hover{background:var(--tile);border:2px solid var(--tile);color:var(--tile-ink)}
+.help{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:76px;padding-top:24px}
+.side ul{list-style:none;margin:0;padding:0}
+.side a{display:block;color:var(--hd-muted);text-decoration:none;font-weight:700;font-size:15px;line-height:1.3;padding:7px 0}
+.side a:hover{color:var(--hd);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.help{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;padding:18px 0 0}.side ul{display:flex;flex-wrap:wrap;gap:2px 20px}}
+.help .sec{padding:24px 26px 12px}
+.help .sec:nth-of-type(n){--c:var(--c1)} .help .sec:nth-of-type(4n+2){--c:var(--c2)} .help .sec:nth-of-type(4n+3){--c:var(--c3)} .help .sec:nth-of-type(4n){--c:var(--c4)}
+@media (max-width:560px){.help .sec{padding:18px 16px 8px}}
+.help h2{font-size:27px}
+.help .lead{margin:0 0 12px}
+.qa{border-top:1px solid var(--rule);scroll-margin-top:76px}
+.qa summary{list-style:none;cursor:pointer;font-weight:800;font-size:17px;line-height:1.35;padding:13px 34px 13px 0;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"";position:absolute;right:8px;top:19px;width:9px;height:9px;border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(45deg);transition:transform .15s}
+.qa[open] summary:after{transform:rotate(-135deg);top:23px}
+.qa summary:hover{color:var(--accent)}
+.ans{padding:0 0 14px;max-width:760px}
+.ans code{overflow-wrap:anywhere}
+@media (max-width:480px){.ans .tbl{font-size:14px}.ans .tbl th{letter-spacing:.03em;font-size:12px}.ans .tbl td,.ans .tbl th{padding-right:9px}}
+.ans ol{margin:0 0 10px;padding-left:22px}
+.ans .steps{margin-top:4px}
+.ans .steps .step{border:0;padding:0}
+.ans .steps .art{min-height:212px;padding:14px 10px;gap:9px}
+.ans .steps .art > .win{zoom:.9}
+.ans .steps .art > .win:has(+ .arrow){zoom:.76}
+.ans .steps .art .arrow{font-size:18px}
+.ans .steps .cap{max-width:92px;font-size:9px;overflow-wrap:anywhere}
+.ans .ex .pill{display:none}
+.ans .step:only-child{max-width:340px}
+.none{background:var(--paper);border-radius:14px;padding:26px 28px;margin-top:22px}
+.none p{margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.qa summary:after{transition:none}}
+@media print{.find,.found,.common,.side{display:none}.help{display:block}}
 </style>
 </head>
 <body>
 <div class="top"><div class="top-in">
-  <a class="brand" href="index.html" aria-label="Back to HomeworkRender"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="var(--tile)"/><text x="32" y="46" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="42" font-weight="700" fill="var(--tile-ink)">H</text><rect x="44" y="48" width="8" height="4" fill="var(--accent)"/></svg><span>Homework<i>Render</i></span><small>reference</small></a>
+  <a class="brand" href="index.html" aria-label="Back to HomeworkRender"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="var(--tile)"/><text x="32" y="46" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="42" font-weight="700" fill="var(--tile-ink)">H</text><rect x="44" y="48" width="8" height="4" fill="var(--accent)"/></svg><span>Homework<i>Render</i></span><small>help</small></a>
   <span class="sp"></span>
+  <a class="tbtn" href="tour.html">Tour</a>
+  <a class="tbtn hide-s" href="editor.html">Editor</a>
   <a class="tbtn" href="index.html" style="white-space:nowrap">Open<span class="hide-s"> HomeworkRender</span></a>
-  <a class="tbtn" href="editor.html">Editor</a>
   <button type="button" class="tbtn" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">
     <svg class="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
     <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></div>
 
 <main>
-  <header class="hero">
-    <p class="kicker">How to use it</p>
-    <h1><span>All about</span> <span class="label"><span class="w">Homework</span><span class="n">Page<i></i></span></span></h1>
-    <p class="dek">HomeworkRender makes one homework page that checks itself. You send it to your students, they do it on a phone or a computer, and they can send you their results. The editor lets you change a homework before or after you send it.</p>
-    <ul class="toc">
-      <li><a href="#tabs">The two tabs</a></li>
-      <li><a href="#write">Write new exercises</a></li>
-      <li><a href="#reuse">Reuse a lesson</a></li>
-      <li><a href="#make">Make homework</a></li>
-      <li><a href="#edit">Edit a homework</a></li>
-      <li><a href="#students">For students</a></li>
-      <li><a href="#share">Sharing</a></li>
-      <li><a href="#problems">If something goes wrong</a></li>
-    </ul>
+  <header class="hero h">
+    <h1><span>Ask about</span> <span class="label" style="--signed:'You'"><span class="w">Homework</span><span class="n">Name<i></i></span></span></h1>
+    <div class="find"><input type="search" id="find" aria-label="Search the help" placeholder="Search: iPhone, PDF, undo…" autocomplete="off" spellcheck="false"></div>
+    <p class="found" id="found" aria-live="polite"></p>
+    <ul class="common" id="common"><li><a href="#w-steps">Make homework with an AI</a></li><li><a href="#r-steps">Make homework from a lesson</a></li><li><a href="#s-how">Send it to students</a></li><li><a href="#t-results">Get the results</a></li><li><a href="#e-steps">Change an exercise</a></li><li><a href="#p-iphone">iPhones and iPads</a></li></ul>
   </header>
-
-  <!-- ============ tabs ============ -->
-  <section class="sec" id="tabs">
-    <h2>The two tabs <small>two ways to make homework</small></h2>
-    <p class="lead">At the top of the page you choose how to make the homework. The tab you pick tilts up and gets a red tick.</p>
-    <div class="steps two">
-      <div class="step">
-        <div class="art navy"><div class="chooser"><div class="on">Write new exercises<small>A free AI writes them.</small></div><div>Reuse LessonRender exercises<small>No AI.</small></div></div></div>
-        <h3><span class="n">A</span>Write new exercises</h3>
-        <p>A free AI chat writes new exercises from your instructions. You can start from scratch, from your own text or from a photo of a book. It takes a few minutes.</p>
-      </div>
-      <div class="step">
-        <div class="art navy"><div class="chooser"><div>Write new exercises<small>A free AI writes them.</small></div><div class="on" style="transform:rotate(2deg) translateY(-3px)">Reuse LessonRender exercises<small>No AI.</small></div></div></div>
-        <h3><span class="n">B</span>Reuse LessonRender exercises</h3>
-        <p>You open a LessonRender lesson, tick the class exercises you want and add new exercises built from the lesson. No AI is involved, so it’s ready in seconds, and every answer comes from your lesson.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ write ============ -->
-  <section class="sec" id="write">
-    <h2>Write new exercises <small>from the form to a homework file</small></h2>
-    <p class="lead">These are all the steps. Any free AI chat works: Gemini, ChatGPT, Claude, DeepSeek, Copilot or Grok.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="art"><div class="win">
+  <div class="help">
+    <nav class="side" aria-label="Topics"><ul><li><a href="#problems">If something goes wrong</a></li><li><a href="#write">Write new exercises with an AI</a></li><li><a href="#reuse">Reuse a LessonRender lesson</a></li><li><a href="#make">Title, answers and look</a></li><li><a href="#share">Send it to students</a></li><li><a href="#students">What students do, and your results</a></li><li><a href="#edit">The editor</a></li></ul></nav>
+    <div id="all">
+<section class="sec" id="problems"><h2>If something goes wrong</h2><p class="lead">Find what you see on the screen.</p>
+<details class="qa" id="p-json" data-k="ai answer read error code curly brackets"><summary>“This answer has no JSON the page can read”</summary><div class="ans"><p>In the same AI chat, write: <i>Send only the JSON, in one code block.</i> Then paste its new answer.</p><p>If the AI stopped halfway, write <i>continue</i> and copy the whole answer.</p></div></details>
+<details class="qa" id="p-left" data-k="missing exercises evidence not in the text options gap warning ready"><summary>Some items were left out</summary><div class="ans"><p>The page leaves out items it can’t check and lists them. The rest of the homework works.</p><ul><li><b>A gap fill with no gap, or an answer that isn’t one of the options:</b> ask the AI to fix those items, then paste its new answer.</li><li><b>“Its evidence is not in the text”:</b> in reading comprehension, the AI quoted words that aren’t in the text, so that question can’t be trusted. Ask the AI to copy the evidence exactly, or keep the homework without it.</li></ul></div></details>
+<details class="qa" id="p-iphone" data-k="apple ios blank preview file whatsapp buttons link does not work open"><summary>A student with an iPhone or iPad can’t do the homework</summary><div class="ans"><p>iPhones and iPads open the file in a preview that can’t run it. Students see a message instead of the exercises. Put the homework online and send them the link: see <a href="#s-online">How do I put homework online?</a></p><p>Homework you made with an older version of HomeworkRender shows an almost blank page there, with no message.</p></div></details>
+<details class="qa" id="p-viewer" data-k="whatsapp viewer android file open browser chrome"><summary>The buttons don’t work on a student’s Android phone</summary><div class="ans"><p>Some phones open files from WhatsApp in a simple viewer. The student should open the file in a browser such as Chrome, or you can send a link instead of the file.</p></div></details>
+<details class="qa" id="p-gone" data-k="lost saved empty disappeared browser private window edited"><summary>A student’s answers are gone</summary><div class="ans"><p>Answers stay in one browser on one device. Another browser, a private window or another phone starts empty.</p><p>It also happens if you change a homework that students have already started: the new version starts empty. Try to edit it before you send it.</p></div></details>
+<details class="qa" id="p-check" data-k="warning clip text box exercise number quote transcript"><summary>“Check before you send it”</summary><div class="ans"><p>The homework mentions something it doesn’t have: a clip, a reading text, a word box or an exercise number. Or it has a quote marked “(Clip B)” that isn’t in Clip B’s transcript. Open the homework in the editor and change those sentences.</p></div></details>
+<details class="qa" id="p-changes" data-k="settings changed after read answer step 3 go note"><summary>“Your changes affect the exercises”</summary><div class="ans"><p>You changed the form after the page read the AI’s answer, and now some items no longer fit. Look at the list in step 3. If it’s fine, click the button again. If not, undo your change or ask the AI for a new answer.</p></div></details>
+<details class="qa" id="p-word" data-k="docx pdf open lesson spreadsheet drop"><summary>“This is a Word file” (or a PDF, a photo, a presentation)</summary><div class="ans"><p>The page can’t open those files. In <b>Write new exercises</b>, copy the file’s text and paste it in <b>Source material</b>, or attach the file or photo to your AI chat together with the prompt.</p></div></details>
+<details class="qa" id="p-nolesson" data-k="plain text file md txt"><summary>“This has no LessonRender exercises”</summary><div class="ans"><p>The file is plain text, not a lesson. Click <b>Use this text in Write new exercises</b> to use it as source material.</p></div></details>
+<details class="qa" id="p-copy" data-k="clipboard"><summary>“Copy prompt” doesn’t copy</summary><div class="ans"><p>Open <b>See the prompt</b>, select all of it and copy it by hand.</p></div></details>
+<details class="qa" id="p-media" data-k="mp3 mp4 sound image missing folder"><summary>Audio, video or a picture doesn’t show</summary><div class="ans"><p>Those files aren’t inside the homework file. Put them in the same folder as the homework, online, and send the link. The page lists the files it needs under <b>Make homework</b>.</p></div></details>
+<details class="qa" id="p-editor" data-k="pop-up popup blocked tab"><summary>“Open in the editor” opens nothing</summary><div class="ans"><p>The browser blocked the new tab. Allow pop-ups for HomeworkRender and click it again. The file <code>editor.html</code> must be in the same folder as HomeworkRender.</p></div></details>
+<details class="qa" id="p-editorfile" data-k="wrong file lesson"><summary>The editor can’t open a file</summary><div class="ans"><p>The editor opens homework files made with HomeworkRender. For a LessonRender lesson, make homework from it first, then edit that homework.</p></div></details>
+<details class="qa" id="p-old" data-k="fix update old version new"><summary>Homework I made before still has an old problem</summary><div class="ans"><p>Each homework keeps the version of HomeworkRender it was made with, even if you save it again in the editor. Make it again to get the fixes.</p></div></details>
+<details class="qa" id="p-gaps" data-k="missing words shuffle vocabulary"><summary>A new exercise has few gaps</summary><div class="ans"><p>The page makes one gap per sentence, from one-word vocabulary items. A short transcript or a list of phrases gives few gaps, and <b>↻ Shuffle</b> may pick the same words.</p></div></details>
+<details class="qa" id="p-crop" data-k="shape original image square"><summary>A picture is cropped too much</summary><div class="ans"><p>In the editor, choose another <b>Shape</b>, or <b>Original</b> to keep it whole. See <a href="#e-pics">How do picture shapes work?</a></p></div></details>
+<details class="qa" id="p-date" data-k="today"><summary>The printed date is wrong</summary><div class="ans"><p>The date line shows the day the page was opened. Students can change it before they print.</p></div></details>
+</section>
+<section class="sec" id="write"><h2>Write new exercises with an AI</h2><p class="lead">For a topic, a text or a photo. It takes a few minutes.</p>
+<details class="qa" id="w-steps" data-k="start begin steps gemini chatgpt claude deepseek copilot grok free prompt json"><summary>How do I make homework with an AI?</summary><div class="ans"><div class="steps"><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <div class="row2"><div><p class="fl">Level</p><div class="fd">B1</div></div><div><p class="fl">Focus</p><div class="fd">A mix</div></div></div>
           <p class="fl">Topic</p><div class="fd t">Present perfect |</div>
           <p class="fl">Exercise types</p><span class="pill">Gap fill</span> <span class="pill">Matching</span>
-        </div></div>
-        <h3><span class="n">1</span>Describe the homework</h3>
-        <p>Choose the level, the focus and the number of exercises, and write the topic. Everything else is optional. Leave <b>Exercise types</b> blank to let the AI decide.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
+        </div></div><h3><span class="n">1</span>Describe the homework</h3><p>Choose the level and the number of exercises, and write the topic. Everything else is optional.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <span class="mb ring cur">Copy prompt</span>
           <p class="fl" style="margin-top:16px">Or open an AI:</p>
           <span class="pill">Gemini ↗</span> <span class="pill">ChatGPT ↗</span> <span class="pill">Claude ↗</span> <span class="pill">DeepSeek ↗</span>
-        </div></div>
-        <h3><span class="n">2</span>Copy the prompt</h3>
-        <p>Click <b>Copy prompt</b>, or click the name of an AI: it copies the prompt and opens that AI in a new tab. The page writes the whole prompt for you. You don’t need to read it.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
+        </div></div><h3><span class="n">2</span>Copy the prompt</h3><p>Click <b>Copy prompt</b>, or the name of an AI: that copies the prompt and opens the AI in a new tab.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <div class="bar"><i></i><i></i><i></i><span>Any AI chat</span></div>
           <p class="fl">Paste with Ctrl + V, then send</p>
           <div style="display:flex;gap:8px;align-items:center"><div class="fd t" style="flex:1;display:block"><div class="ln m"></div><div class="ln s"></div></div><span class="mb ring cur" style="border-radius:50%;padding:6px 9px">→</span></div>
-        </div></div>
-        <h3><span class="n">3</span>Paste it into the AI</h3>
-        <p>Paste the prompt into the AI chat and send it. You can also attach a photo of an exercise from a book: the AI uses it as source material.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
+        </div></div><h3><span class="n">3</span>Paste it into the AI</h3><p>Paste it and send it. You can also attach a photo of an exercise from a book.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <div class="bar"><i></i><i></i><i></i><span>The AI’s answer</span></div>
           <div style="position:relative"><div class="code">{ "title": "Life experiences",
   "exercises": [ … ] }</div><span class="mb t ring cur" style="position:absolute;right:6px;top:6px;padding:3px 8px">Copy</span></div>
           <p class="fl">One block of code. Copy all of it.</p>
-        </div></div>
-        <h3><span class="n">4</span>Copy the AI’s answer</h3>
-        <p>The AI answers with a block of text in curly brackets, called JSON. Use its <b>Copy</b> button, or select the whole answer and copy it. Extra text around the code does no harm.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
+        </div></div><h3><span class="n">4</span>Copy the AI’s answer</h3><p>It’s a block of text in curly brackets, called JSON. Copy all of it. Extra text around it does no harm.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <p class="fl" style="margin-top:0">3 · Paste the AI’s answer</p>
           <div class="code">{ "title": "Life experiences", … }</div>
           <p class="ok-line" style="margin:8px 0 0">Ready: “Life experiences” · 3 exercises · 24 items · about 15 minutes</p>
-        </div></div>
-        <h3><span class="n">5</span>Paste the answer</h3>
-        <p>Paste it in <b>Paste the AI’s answer</b>. The page reads it at once and says what it found. You can also click <b>Read the answer</b>.</p>
-      </div>
-      <div class="step">
-        <div class="art">
+        </div></div><h3><span class="n">5</span>Paste the answer</h3><p>Paste it in <b>Paste the AI’s answer</b>. The page reads it at once and says what it found.</p></div><div class="step"><div aria-hidden="true" class="art">
           <div class="win" style="max-width:170px"><span class="mb ring cur">Make homework</span><p class="fl" style="margin-top:14px">or</p><span class="mb g">Preview</span></div>
           <span class="arrow">→</span>
           <div><div class="file"><b>.html</b></div><span class="cap">life-experiences-homework.html</span></div>
-        </div>
-        <h3><span class="n">6</span>Make homework</h3>
-        <p>Choose the title, the options and a look, then click <b>Make homework</b>. The homework file goes to your Downloads folder. <b>Preview</b> opens it in a new tab first.</p>
-      </div>
-    </div>
-
-    <h4>The form, field by field</h4>
-    <table class="tbl">
-      <thead><tr><th>Field</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td>Level</td><td>A1 to C2. The AI uses words and grammar that suit the level.</td></tr>
-        <tr><td>Focus</td><td>Grammar, vocabulary, or a mix of both.</td></tr>
-        <tr><td>Topic</td><td>What the homework is about, for example <i>Present perfect for life experiences</i> or <i>Food and cooking</i>.</td></tr>
-        <tr><td>Must include</td><td>Anything the exercises have to contain, such as certain words or a kind of question.</td></tr>
-        <tr><td>Source material</td><td>Paste any text: an article, grammar rules, or an exercise from your own lessons. The AI builds the exercises from it. A pasted exercise goes into the homework; if it is incomplete or has mistakes, the AI completes or corrects it first. For reading comprehension, this is the text students read.</td></tr>
-        <tr><td>Let the AI adapt the text</td><td>For reading comprehension. Unticked, the homework shows your text exactly as you pasted it. Ticked, the AI simplifies it for the level of the homework, or completes it if you pasted only part of it, and the homework shows the AI’s version.</td></tr>
-        <tr><td>Exercise types</td><td>Gap fill, multiple choice, matching, error correction, reading comprehension and a short writing task. Leave them all blank to let the AI choose.</td></tr>
-        <tr><td>Number of exercises</td><td>From 1 to 8. Each exercise has 6 to 10 items; a writing task has one.</td></tr>
-        <tr><td>Instruction language</td><td>English, or Spanish for A1 and A2. With Spanish, the instructions, buttons and results page are in Spanish, and the sentences stay in English.</td></tr>
-        <tr><td>Grammar reminder</td><td>Tick it and the AI writes a short box with the rule, the form and two examples. Or paste your own reminder in the box below: yours is used.</td></tr>
-      </tbody>
-    </table>
-
-    <div class="tip"><p><b>See the prompt</b>, under the AI buttons, shows the whole prompt. It changes as you fill in the form.</p><p><b>A LessonRender lesson?</b> Use the other tab, <b>Reuse LessonRender exercises</b>. It builds homework from the lesson with no AI.</p></div>
-  </section>
-
-  <!-- ============ reuse ============ -->
-  <section class="sec" id="reuse">
-    <h2>Reuse a LessonRender lesson <small>ready in seconds, no AI</small></h2>
-    <p class="lead">Use the exercises of a LessonRender lesson as homework, and add new exercises built from its transcripts, texts and vocabulary. Every answer comes from your lesson.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="art"><div class="drop">
+        </div><h3><span class="n">6</span>Make homework</h3><p>Choose the title, options and look, then click <b>Make homework</b>. The file goes to your Downloads folder. <b>Preview</b> opens it in a new tab first.</p></div></div><p style="margin-top:14px">Any free AI chat works. <b>See the prompt</b>, under the AI buttons, shows the whole prompt; you don’t need to read it.</p></div></details>
+<details class="qa" id="w-form" data-k="level focus topic must include source material number of exercises instruction language grammar reminder"><summary>What does each field in the form do?</summary><div class="ans"><table class="tbl"><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Level</td><td>A1 to C2. The AI uses words and grammar that suit the level.</td></tr>
+<tr><td>Focus</td><td>Grammar, vocabulary, or a mix of both.</td></tr>
+<tr><td>Topic</td><td>What the homework is about, for example <i>Present perfect for life experiences</i> or <i>Food and cooking</i>.</td></tr>
+<tr><td>Must include</td><td>Anything the exercises have to contain, such as certain words or a kind of question.</td></tr>
+<tr><td>Source material</td><td>Any text: an article, grammar rules or an exercise from your own lessons. The AI builds the exercises from it.</td></tr>
+<tr><td>Exercise types</td><td>Tick the ones you want, or leave them all blank to let the AI choose.</td></tr>
+<tr><td>Number of exercises</td><td>From 1 to 8. Each has 6 to 10 items; a writing task has one.</td></tr>
+<tr><td>Instruction language</td><td>English, or Spanish for A1 and A2.</td></tr>
+<tr><td>Grammar reminder</td><td>Tick it and the AI writes a short box with the rule, the form and two examples. Or paste your own: yours is used.</td></tr>
+</tbody></table></div></details>
+<details class="qa" id="w-own" data-k="source material article paste photo book reading adapt pdf file drop"><summary>Can I use my own text or exercise?</summary><div class="ans"><p>Yes. Paste it in <b>Source material</b>, or drop a text file on the page.</p><ul><li><b>An exercise</b> goes into the homework. If it’s incomplete or has mistakes, the AI completes or corrects it first.</li><li><b>A text for reading comprehension</b> appears in the homework with your words unchanged, and the AI writes only the questions. If you paste from a PDF, lines cut in the middle of a sentence are joined again.</li><li><b>A text that’s too hard or incomplete:</b> tick <b>Let the AI adapt the text</b>. The AI simplifies or completes it, and the homework shows the AI’s version.</li><li><b>No text:</b> the AI writes a short one on the topic.</li><li><b>A photo:</b> attach it to your AI chat with the prompt.</li></ul></div></details>
+<details class="qa" id="w-types" data-k="types gap fill word bank multiple choice matching error correction reading writing"><summary>Which exercises can the AI write?</summary><div class="ans"><table class="tbl"><thead><tr><th>Type</th><th>What students do</th></tr></thead><tbody>
+<tr><td>Gap fill</td><td>Type the missing words. A word in brackets after the gap means: change this word. With a word bank, the answers appear mixed up in a box.</td></tr>
+<tr><td>Multiple choice</td><td>Choose one of three or four options. The page moves the right answers, so they land on a, b, c and d about equally.</td></tr>
+<tr><td>Matching</td><td>Match 5 to 8 pairs, for example words and meanings.</td></tr>
+<tr><td>Error correction</td><td>Each sentence has one mistake. Students write the whole sentence correctly.</td></tr>
+<tr><td>Reading comprehension</td><td>Read a text, then answer true or false and multiple-choice questions, in the order of the text.</td></tr>
+<tr><td>Short writing task</td><td>Write a set number of words. A counter shows how many they’ve written. It isn’t checked; you read it in the results.</td></tr>
+</tbody></table></div></details>
+<details class="qa" id="w-trust" data-k="evidence reading comprehension proof"><summary>How do I know the questions about a text are right?</summary><div class="ans"><p>For each question, the AI must copy the words of the text that prove the answer. The page looks for those words and leaves out any question whose words aren’t there. Capital letters, punctuation and accents don’t count in that search.</p><p>It’s still worth reading the homework in <b>Preview</b> before you send it.</p></div></details>
+<details class="qa" id="w-spanish" data-k="español language A1 A2 beginners"><summary>Can the instructions be in Spanish?</summary><div class="ans"><p>Yes, for A1 and A2. The instructions, the buttons and the results page are in Spanish. The sentences students read and answer stay in English.</p></div></details>
+<details class="qa" id="w-keep" data-k="saved reload refresh clear start again phone tab"><summary>Do I lose the form if the page reloads?</summary><div class="ans"><p>No. The form stays as you left it while the tab is open, even if your phone reloads the page. A new tab starts with an empty form.</p><p><b>Clear the form</b>, under the grammar reminder, empties it for a new homework.</p></div></details>
+</section>
+<section class="sec" id="reuse"><h2>Reuse a LessonRender lesson</h2><p class="lead">Ready in seconds, with no AI. Every answer comes from your lesson.</p>
+<details class="qa" id="r-steps" data-k="start steps data.md open pick shuffle lessonrender"><summary>How do I make homework from a lesson?</summary><div class="ans"><div class="steps"><div class="step"><div aria-hidden="true" class="art"><div class="drop">
           <p style="margin:0 0 8px;font-weight:700">Open a LessonRender lesson</p>
           <span class="mb ring cur">Choose a LessonRender file</span>
           <p class="fl" style="margin-top:12px">or drag it here, or paste the text</p>
-        </div></div>
-        <h3><span class="n">1</span>Open the lesson</h3>
-        <p>Drag the lesson’s <code>data.md</code> file onto the page, click <b>Choose a LessonRender file</b>, or paste the lesson text.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
+        </div></div><h3><span class="n">1</span>Open the lesson</h3><p>Drag its <code>data.md</code> file onto the page, choose it, or paste its text.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-weight:800">How many?</span><span class="fd" style="gap:14px">4</span><span class="mb ring cur">Pick for me</span></div>
           <p style="font-family:var(--head);font-weight:700;font-size:15px;margin:14px 0 0">4 exercises · about 24 minutes</p>
-        </div></div>
-        <h3><span class="n">2</span>Quick choice</h3>
-        <p>Choose how many exercises and click <b>Pick for me</b>. The page ticks the best class exercises and shows the total time. <b>Untick all</b> starts again.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
+        </div></div><h3><span class="n">2</span>Pick exercises</h3><p>Choose how many and click <b>Pick for me</b>, or tick them by hand. You see the total time.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <div style="margin:0 0 6px"><span class="mb ring cur">↻ Reshuffle all</span></div>
           <div class="ex on"><span class="bx"></span><span class="nm">1</span><span class="t">Watch the clip<small>Multiple choice · Version 2</small></span><span class="pill">↻ Shuffle</span></div>
           <div class="ex on"><span class="bx"></span><span class="nm">2</span><span class="t">Key words<small>Gap fill · Version 1</small><em>Brings the video from exercise 1.</em></span><span class="pill">↻ Shuffle</span></div>
           <div class="ex cls"><span class="bx"></span><span class="nm">3</span><span class="t">Discuss<small>class activity</small></span><span class="mn">10 min</span></div>
-        </div></div>
-        <h3><span class="n">3</span>Class exercises</h3>
-        <p>Tick or untick exercises by hand. With <b>Mix the class exercises</b> ticked, the items come in a new order and each multiple-choice answer moves to a new position. <b>↻ Shuffle</b> makes a new version of one exercise; <b>↻ Reshuffle all</b> does it for every exercise.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
+        </div></div><h3><span class="n">3</span>Mix them</h3><p><b>↻ Shuffle</b> makes a new version of one exercise, and <b>↻ Reshuffle all</b> of every exercise.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <p class="fl" style="margin-top:0">NEW EXERCISES BUILT FROM THE LESSON</p>
           <div class="ex on"><span class="bx"></span><span class="nm">+</span><span class="t">Missing words: Clip A<small>Video · one-word gaps · word bank</small><em>Gaps: exploit, payload, firewalls</em></span><span class="pill">↻ Shuffle</span></div>
           <div class="ex"><span class="bx"></span><span class="nm">+</span><span class="t">Vocabulary from the lesson<small>Matching</small></span><span class="pill">↻ Shuffle</span></div>
-        </div></div>
-        <h3><span class="n">4</span>New exercises</h3>
-        <p>Below the class exercises, the page offers new ones made from the lesson. Each card shows what it picked, for example the words that became gaps. Tick the ones you want; <b>↻ Shuffle</b> picks other words.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="msg">
+        </div></div><h3><span class="n">4</span>Add new ones</h3><p>Below the class exercises are new ones made from the lesson. Tick the ones you want.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="msg">
           <p class="bad-line" style="margin:0 0 6px">Check before you send it:</p>
           <p style="margin:0 0 4px">• Removed the labels Clip C, Clip D after examples, because the homework doesn’t have those clips.</p>
           <p style="margin:0">• “Grammar” mentions an exercise by its number.</p>
-        </div></div>
-        <h3><span class="n">5</span>Check before you send it</h3>
-        <p>Under <b>Make homework</b>, a box lists what the homework refers to but doesn’t have: a clip, a reading text, a word box, or an exercise number. It also checks that a quote marked “(Clip B)” is in Clip B’s transcript. Fix those sentences in the editor.</p>
-      </div>
-      <div class="step">
-        <div class="art">
+        </div></div><h3><span class="n">5</span>Check the warnings</h3><p>A box says if the homework mentions something it doesn’t have.</p></div><div class="step"><div aria-hidden="true" class="art">
           <div class="win" style="max-width:170px"><span class="mb ring cur">Make homework</span><p class="fl" style="margin-top:14px">or</p><span class="mb g">Preview</span></div>
           <span class="arrow">→</span>
           <div><div class="file"><b>.html</b></div><span class="cap">homework.html</span></div>
-        </div>
-        <h3><span class="n">6</span>Make homework</h3>
-        <p>Choose the title, options and look, and click <b>Make homework</b>. A box lists any audio or image files the homework needs.</p>
-      </div>
-    </div>
-
-    <div class="cols" style="margin-top:20px">
-      <div class="box">
-        <h3>New exercises from the lesson</h3>
-        <ul>
-          <li><b>Missing words: a clip</b> – the clip’s player and its transcript, with one-word gaps.</li>
-          <li><b>Missing words: a text</b> – a reading text from the lesson, with one-word gaps.</li>
-          <li><b>Language from the lesson</b> – class sentences with the gaps you marked, when each gap is one or two words.</li>
-          <li><b>Vocabulary from the lesson</b> – words from the vocabulary box to match with their meanings.</li>
-        </ul>
-        <p>The gap exercises have a word bank with two extra words. A card only appears when the lesson has enough material for it.</p>
-      </div>
-      <div class="box">
-        <h3>How the gaps are chosen</h3>
-        <ul>
-          <li>A new gap is always one word, taken from a sentence of the lesson, so its answer is always right.</li>
-          <li>The words come from the vocabulary box (one-word items) and from one-word gaps you marked. Forms such as <i>exploits</i>, <i>exploited</i> and <i>exploiting</i> count too; irregular forms such as <i>broke</i> don’t.</li>
-          <li>One gap per sentence, each word once, up to 8 gaps.</li>
-          <li>The page doesn’t make new ordering exercises. Ordering exercises from the lesson are reused.</li>
-          <li>Each card shows its version number. A new homework from the same version gets the same gaps and the same order.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h4>How Pick for me chooses</h4>
-    <ol class="rules">
-      <li>It picks class exercises only; new exercises are ticked by hand.</li>
-      <li>It leaves out class work: exercises for pairs or groups, and discussion, role cards and timers with nothing to check.</li>
-      <li>It prefers exercises that check themselves.</li>
-      <li>It brings what an exercise needs. If an exercise uses a clip, a reading text or a vocabulary box from an earlier exercise, that part comes along and doesn’t count toward the number.</li>
-      <li>It covers the range: one listening, one vocabulary and one grammar exercise before a second of any kind.</li>
-      <li>It mixes exercise types.</li>
-      <li>It prefers listening for detail. When a gist exercise and a detail exercise use the same part of a video, it takes the detail one.</li>
-      <li>Teacher’s notes and timers never go into the homework.</li>
-    </ol>
-    <div class="tip"><p><b>Writing task:</b> if the lesson has a discussion question, you can tick <b>Turn the discussion into a short writing task</b>. Students write 80–100 words, and it adds 15 minutes to the total.</p></div>
-  </section>
-
-  <!-- ============ make ============ -->
-  <section class="sec" id="make">
-    <h2>Make homework <small>the options at the end, in both tabs</small></h2>
-    <p class="lead">Every option here changes the homework file you download. The homework never shows the level or the time of each exercise; the times only help you plan. Nothing is saved between visits: each new homework starts from the defaults. Next to <b>Preview</b>, <b>Open in the editor</b> takes the homework to the editor, where you can change it before you save it.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="art"><div class="win">
+        </div><h3><span class="n">6</span>Make homework</h3><p>Choose the title, options and look, and click <b>Make homework</b>.</p></div></div></div></details>
+<details class="qa" id="r-shuffle" data-k="mix order reshuffle version dialogue steps listening"><summary>What does Shuffle change?</summary><div class="ans"><p>With <b>Mix the class exercises</b> ticked, items come in a new order and the right answer of each multiple-choice question moves.</p><p>These keep their order, because changing it would break them:</p><ul><li>dialogues</li><li>lists of steps</li><li>questions about a video, a recording or a text</li></ul><p>Untick it to keep everything exactly as in the lesson. Each card shows its version number: the same version always gives the same homework.</p></div></details>
+<details class="qa" id="r-pick" data-k="rules automatic listening vocabulary grammar"><summary>How does “Pick for me” choose?</summary><div class="ans"><ul><li>It ticks class exercises only. You tick the new ones by hand.</li><li>It leaves out pair and group work, and discussions, role cards and timers with nothing to check.</li><li>It prefers exercises that check themselves.</li><li>It takes one listening, one vocabulary and one grammar exercise before a second of any kind, and mixes exercise types.</li><li>If two exercises use the same part of a video, it takes the one that listens for detail.</li><li>If an exercise needs a clip, a text or a vocabulary box from an earlier one, that part comes along. It doesn’t count toward the number.</li></ul><p>Teacher’s notes and timers never go into the homework.</p></div></details>
+<details class="qa" id="r-new" data-k="missing words language vocabulary matching gaps transcript"><summary>What new exercises does it build?</summary><div class="ans"><ul><li><b>Missing words, from a clip:</b> its player and transcript, with one-word gaps.</li><li><b>Missing words, from a text:</b> a reading text with one-word gaps.</li><li><b>Language from the lesson:</b> class sentences with the gaps you marked, when each gap is one or two words.</li><li><b>Vocabulary from the lesson:</b> words to match with their meanings.</li></ul><p>The gap exercises have a word bank with two extra words. A card appears only when the lesson has enough material for it.</p></div></details>
+<details class="qa" id="r-gaps" data-k="words forms irregular"><summary>How does it choose the gaps?</summary><div class="ans"><ul><li>A gap is always one word from a sentence of the lesson, so its answer is always right.</li><li>The words come from one-word items in the vocabulary box and from one-word gaps you marked. Forms such as <i>exploits</i> or <i>exploited</i> count too. Irregular forms such as <i>broke</i> don’t.</li><li>There’s one gap per sentence, each word once, up to 8 gaps.</li></ul><p>The page doesn’t make new ordering exercises, but it reuses the ones in the lesson.</p></div></details>
+<details class="qa" id="r-write" data-k="discussion write words"><summary>Can I add a writing task?</summary><div class="ans"><p>If the lesson has a discussion question, tick <b>Turn the discussion into a short writing task</b>. Students write 80–100 words. It adds 15 minutes to the total.</p></div></details>
+</section>
+<section class="sec" id="make"><h2>Title, answers and look</h2><p class="lead">The options at the end, for both ways of making homework.</p>
+<details class="qa" id="m-options" data-k="title name date line teacher your name show answers key preview"><summary>What are the options?</summary><div class="ans"><div class="steps"><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <p style="font-family:var(--head);font-weight:700;font-size:15px;margin:0 0 6px">Life experiences</p>
           <p class="fl">NAME</p><div class="ln" style="height:2px;background:var(--ink)"></div>
           <p class="fl">DATE &nbsp;<span style="color:var(--ink)">6 December 2026</span></p><div class="ln" style="height:2px;background:var(--ink);width:60%"></div>
-        </div></div>
-        <h3><span class="n">1</span>Title, name and date</h3>
-        <p>The title goes at the top. Leave it blank in Write new exercises to use the AI’s title. The name and date lines are on by default; the date is filled in with the day the student opens the page.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
+        </div></div><h3><span class="n">1</span>Title, names and date</h3><p>Leave the title blank to use the AI’s. The date fills in by itself. <b>Your name</b> appears as “By teacher …”, and the page remembers it.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
           <p style="margin:0 0 8px">I <span class="gapx">have visited</span> Rome twice.</p>
           <span class="mb">Check answers</span> <span class="mb g ring">Show answers</span>
-        </div></div>
-        <h3><span class="n">2</span>“Show answers” and the key</h3>
-        <p><b>“Show answers” button</b> lets students see the right answers of each exercise after trying. <b>Add the answer key</b> puts all the answers at the end, on their own page, for printed copies. Both are off by default.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="sw">
+        </div></div><h3><span class="n">2</span>Answers</h3><p><b>“Show answers” button</b> lets students see the right answers after trying. <b>Add the answer key</b> prints them on their own page. Both start off.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="sw">
           <div class="on"><i style="font-family:Georgia,serif;border-bottom:4px solid #2a3550">Aa</i><span>Academic</span></div>
           <div><i style="font-family:Georgia,serif;border-bottom:4px solid #b3401f">Aa</i><span>Editorial</span></div>
           <div><i style="font-weight:800;border-bottom:4px solid #ff4f00">Aa</i><span>Concrete</span></div>
           <div><i style="font-family:Georgia,serif;font-weight:900;border-bottom:4px solid #d62f2f">Aa</i><span>Notebook</span></div>
           <div><i style="font-weight:800;letter-spacing:.06em;background:#060a16;color:#22e3ff;border-bottom:4px solid #ff3df2">AA</i><span>Future</span></div>
           <div><i style="font-weight:900;background:#ffd23f;color:#ff3d7f;-webkit-text-stroke:1px #1a1a1a;border-bottom:4px solid #1a1a1a">Aa</i><span>Cartoon</span></div>
-        </div></div>
-        <h3><span class="n">3</span>Look</h3>
-        <p>Six looks: Academic (the default), Editorial, Concrete, Notebook, Future and Cartoon. Each has a light and a dark theme; students can switch, and it starts in light. Printed copies leave out the colours.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ edit ============ -->
-  <section class="sec" id="edit">
-    <h2>Edit a homework <small>the editor, in its own tab</small></h2>
-    <p class="lead">Change a word, fix an answer, add an exercise or take one out. The editor works on any homework made with HomeworkRender, new or old.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="art">
-          <div class="win" style="max-width:170px"><span class="mb">Make homework</span><p style="margin:10px 0 0"><span class="mb g ring cur">Open in the editor</span></p></div>
-          <span class="arrow">or</span>
-          <div><div class="file"><b>.html</b></div><span class="cap">Open</span></div>
-        </div>
-        <h3><span class="n">1</span>Open a homework</h3>
-        <p>In HomeworkRender, click <b>Open in the editor</b>, next to <b>Preview</b>. The editor opens in a new tab with the homework in it. Or open the <a href="editor.html">editor</a> and choose a homework file, or drag it onto the page.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
-          <p class="fl" style="margin-top:0">EXERCISE</p><p style="font-family:var(--head);font-weight:700;font-size:15px;margin:0 0 6px">1 · Have you ever…?</p>
-          <p class="fl">INSTRUCTIONS</p><div class="ln m"></div>
-          <p class="fl">GAP FILL</p><p style="margin:0">I <span class="gapx">have visited</span> Rome twice.</p>
-        </div></div>
-        <h3><span class="n">2</span>Cards</h3>
-        <p>The homework appears as cards: the title and options at the top, then each exercise with its parts. Each card shows what students will see.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
-          <p class="fl" style="margin-top:0">Sentences</p><div class="fd t">I {have visited}(visit) Rome twice.</div>
-          <p style="margin:12px 0 0;display:flex;align-items:center;gap:10px"><span class="mb ring cur">Done</span><span style="font-weight:800;color:var(--accent)">Edit as Markdown</span></p>
-        </div></div>
-        <h3><span class="n">3</span>Change a card</h3>
-        <p>Click <b>Edit</b> on a card to change it with a small form. <b>Edit as Markdown</b> shows the card’s text, the same text the AI writes. Click <b>Done</b> when you finish.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="win">
-          <div style="display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px"><span class="pill">▲</span><span class="pill">▼</span><span class="pill">✎</span><span class="pill ring">+</span><span class="pill" style="color:var(--no)">✕</span></div>
-          <div class="drop" style="padding:8px;font-weight:800;color:var(--muted)">+ New exercise</div>
-        </div></div>
-        <h3><span class="n">4</span>Add, move and delete</h3>
-        <p>The buttons on each card move it up or down, add something after it, or delete it. <b>+</b> offers exercises, videos, pictures, reading texts, boxes and a grammar reminder. <b>+ New exercise</b> is at the end.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="msg">
-          <p class="bad-line" style="margin:0 0 6px">Multiple choice</p>
-          <p style="margin:0">• Choose the correct option.</p>
-        </div></div>
-        <h3><span class="n">5</span>Preview and problems</h3>
-        <p><b>Preview</b> shows the homework next to the cards, and it changes as you type. A card with a problem, such as a question with no correct option, says what to fix. The warning button in the bar takes you to the next one.</p>
-      </div>
-      <div class="step">
-        <div class="art">
-          <div class="win" style="max-width:150px;text-align:center"><span class="mb ring cur">Save</span><p class="fl" style="margin:12px 0 0">Ctrl + S</p></div>
-          <span class="arrow">→</span>
-          <div><div class="file"><b>.html</b></div><span class="cap">life-experiences-homework.html</span></div>
-        </div>
-        <h3><span class="n">6</span>Save</h3>
-        <p><b>Save</b> makes a new homework file. In some browsers you choose where it goes; in others it goes to your Downloads folder. A homework that came from <b>Open in the editor</b> isn’t saved anywhere until you click Save.</p>
-      </div>
-    </div>
-    <h4>Pictures</h4>
-    <div class="shapes">
-      <figure><i style="width:96px"></i>Square<small>1:1</small></figure>
-      <figure><i style="width:77px"></i>Tall<small>4:5</small></figure>
-      <figure><i style="width:168px"></i>Wide<small>7:4</small></figure>
-      <figure><i style="width:200px;height:67px;background:none;border:2px dashed var(--slab-deep)"></i>Original<small>its own shape</small></figure>
-    </div>
-    <p>A picture can be square, tall, wide or original. In the picture form, <b>Position</b> puts it at full width or to the left or right of the text, and <b>Shape</b> sets its shape. <b>Auto</b>, the default, measures the picture when it loads and picks the shape that crops it least. The form says what Auto picked, and <b>How it looks</b> shows the picture in that shape.</p>
-    <ul>
-      <li>Until a picture loads, or if it can’t load, a full-width picture is wide and a picture beside the text is square.</li>
-      <li>Beside the text, Auto never makes a picture wide, because a wide box there is too thin. Choose <b>Wide</b> to make it wide anyway.</li>
-      <li>Pictures side by side all take the same shape, so they line up.</li>
-      <li>The picture is cropped from the centre to fit its shape. Transparent pictures, such as logos and drawings, are shown whole.</li>
-      <li><b>Original</b> keeps the picture’s own shape, so nothing is cut off. Use it for graphs, diagrams and screenshots. A very tall picture is limited to about two thirds of the screen height. Auto never picks Original, but when a picture would lose a lot, the form suggests it.</li>
-      <li><b>Zoom</b>, a tick box next to each picture, adds a magnifier to its corner. Students tap the picture to see it whole, as big as their screen allows but never bigger than the picture itself, so it stays sharp. A tap anywhere closes it.</li>
-    </ul>
-    <p>In Markdown, the shape and zoom go in the picture line: <code>[img https://…/graph.png original zoom "Caption"]</code>.</p>
-    <div class="tip"><p><b>Undo</b> and <b>Redo</b> (Ctrl + Z, Ctrl + Shift + Z) work for every change. At the top you can also change the title, the level, your name, the look (Academic, Editorial, Concrete, Notebook, Future or Cartoon), and the name line, date line, “Show answers” button and answer key.</p></div>
-  </section>
-
-  <!-- ============ students ============ -->
-  <section class="sec" id="students">
-    <h2>What students see <small>the homework file</small></h2>
-    <p class="lead">The homework is one .html file. It opens in any browser, on a phone or a computer, and works without the internet, except for videos.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="art"><div class="phone">
-          <p class="ph-h">1. Have you ever…?</p>
-          <p style="margin:0 0 4px">I <span class="gapx">'ve visited</span> Rome.</p>
-          <p style="margin:0 0 8px">She <span class="gapx no">has went</span> home.</p>
-          <span class="mb" style="font-size:10px;padding:4px 8px">Check answers</span><span class="score">1 / 2 correct</span>
-        </div></div>
-        <h3><span class="n">1</span>Answers are checked</h3>
-        <p>Each exercise has <b>Check answers</b> and <b>Clear</b>. Right answers turn green, wrong ones red. <b>Check all exercises</b>, at the end, checks everything and shows the total.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="phone" style="text-align:center">
-          <p class="ph-h">Saved</p>
-          <div class="ln"></div><div class="ln m"></div><div class="ln s" style="margin:7px auto"></div>
-          <p class="fl" style="margin-top:10px">This page keeps your answers on this device, so you can close it and come back later.</p>
-        </div></div>
-        <h3><span class="n">2</span>Answers are saved</h3>
-        <p>Answers, writing included, stay on the student’s device. They can close the page and come back, in the same browser. The exercises always appear in the same order, so saved answers fit.</p>
-      </div>
-      <div class="step">
-        <div class="art">
-          <div class="phone" style="width:130px"><span class="mb ring cur" style="font-size:9.5px;padding:5px 7px;white-space:normal;text-align:center">Send my answers to my teacher</span><div class="share"><i></i><i></i><i></i></div></div>
-          <div class="win" style="max-width:150px"><p style="font-family:var(--head);font-weight:700;margin:0 0 4px">Score: 18 / 22</p><ul class="res"><li><span class="y">✓</span>have visited</li><li><span class="x">✗</span>has went</li><li><span class="y">✓</span>ridden</li></ul></div>
-        </div>
-        <h3><span class="n">3</span>Results for you</h3>
-        <p><b>Send my answers to my teacher</b> makes a results page. On a phone it opens the share menu, so students can send it on WhatsApp. On a computer the file is downloaded and the student sends it to you.</p>
-      </div>
-      <div class="step">
-        <div class="art" style="flex-direction:column;gap:8px">
+        </div></div><h3><span class="n">3</span>Look</h3><p>Six looks, each with a light and a dark theme. Students can switch, and it starts in light.</p></div></div><p style="margin-top:14px">The homework never shows the level or the time of each exercise.</p></div></details>
+<details class="qa" id="m-where" data-k="download file downloads folder rename"><summary>Where does the homework go?</summary><div class="ans"><p>To your Downloads folder, as one <code>.html</code> file. You can rename it; keep the <code>.html</code> ending.</p></div></details>
+</section>
+<section class="sec" id="share"><h2>Send it to students</h2><p class="lead">A link works for everyone. The file works for most.</p>
+<details class="qa" id="s-how" data-k="share whatsapp email iphone android computer"><summary>Should I send a link or the file?</summary><div class="ans"><table class="tbl"><thead><tr><th></th><th>A link</th><th>The file</th></tr></thead><tbody>
+<tr><td>Computers and Android phones</td><td>Works</td><td>Works</td></tr>
+<tr><td>iPhones and iPads</td><td>Works</td><td><b>Doesn’t work</b></td></tr>
+<tr><td>YouTube clips</td><td>Play inside the page</td><td>Open YouTube</td></tr>
+<tr><td>Your audio, video and picture files</td><td>Work, if they’re online in the same folder</td><td>Don’t show</td></tr>
+</tbody></table><p>Send a link when you can. To send the file, attach it on WhatsApp or by email.</p></div></details>
+<details class="qa" id="s-online" data-k="github pages upload link website host publish free"><summary>How do I put homework online?</summary><div class="ans"><p>If you have a website, upload the homework file there and send its address. If you don’t, GitHub Pages is free:</p><ol><li>Make an account at github.com and create a new <b>public</b> repository, for example <i>homework</i>.</li><li>Choose <b>Add file</b>, then <b>Upload files</b>. Drag in the homework, with any audio or pictures it uses, and click <b>Commit changes</b>.</li><li>Open <b>Settings</b>, then <b>Pages</b>. Under <b>Branch</b>, choose <b>main</b> and click <b>Save</b>. You do this only once.</li><li>After a minute or two, your link is <code>https://yourname.github.io/homework/file-name.html</code>.</li></ol><p>Anyone with the link can open the homework.</p></div></details>
+</section>
+<section class="sec" id="students"><h2>What students do, and your results</h2>
+<details class="qa" id="t-check" data-k="correct wrong capital letters punctuation hyphens accents contractions check all"><summary>How are the answers checked?</summary><div class="ans"><p>Each exercise has <b>Check answers</b> and <b>Clear</b>. Right answers turn green and wrong ones red. <b>Check all exercises</b>, at the end, shows the total.</p><ul><li>If more than one answer is right, such as <i>have visited</i> and <i>’ve visited</i>, the page accepts any answer on its list.</li><li>Capital letters, punctuation and hyphens don’t matter: <i>operating system</i> and <i>operating-system</i> are both right.</li><li>The exception is error correction. When the mistake is a capital letter or a comma, students have to correct it.</li></ul></div></details>
+<details class="qa" id="t-results" data-k="send my answers teacher whatsapp file download score"><summary>How do I get the results?</summary><div class="ans"><p>Students press <b>Send my answers to my teacher</b>. On a phone, the share menu opens, so they can choose WhatsApp. On a computer, a file is downloaded and they send it to you.</p><p>Open it in your browser. It shows the student’s name, every answer with ✓ or ✗, the total score and the score at the first check. The writing appears in full, with a word count.</p></div></details>
+<details class="qa" id="t-first" data-k="score wrong at the first check never checked looked at the answers"><summary>What is the “first check”?</summary><div class="ans"><p>It’s how many answers were right the first time the student checked an exercise, before correcting anything. It shows you what to teach again.</p><p>Items corrected later say <i>wrong at the first check</i>. The results also say if the student never checked an exercise or looked at the answers. <b>Check all exercises</b> doesn’t count exercises the student hasn’t started.</p></div></details>
+<details class="qa" id="t-right" data-k="key show"><summary>Do the results show the correct answers?</summary><div class="ans"><p>Only if you turned on the answer key or the “Show answers” button.</p></div></details>
+<details class="qa" id="t-bank" data-k="gap answers list hint"><summary>Why do students see a “Need help? Word bank”?</summary><div class="ans"><p>It’s a list of the answers in alphabetical order, for students who are stuck. It doesn’t appear in exercises that already have a word bank or that give a word to change, such as <i>(visit)</i>.</p></div></details>
+<details class="qa" id="t-saved" data-k="save come back close same browser"><summary>Can students stop and continue later?</summary><div class="ans"><p>Yes. Their answers, writing included, stay on their device. They come back in the same browser and carry on.</p></div></details>
+<details class="qa" id="t-video" data-k="video start time watch part second"><summary>How do YouTube clips work?</summary><div class="ans"><div class="steps"><div class="step"><div aria-hidden="true" class="art" style="flex-direction:column;gap:8px">
           <div class="yt"></div>
           <p style="margin:0;font-weight:700">Watch from <b>1:53</b> to <b>2:20</b>.</p>
-        </div>
-        <h3><span class="n">4</span>YouTube clips</h3>
-        <p>When the homework is online, the video plays inside the page, from the right second. When the file is opened from a phone or a computer, students see a picture of the video with the part to watch.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="pop">
+        </div><h3><span class="n">1</span>Two ways</h3><p>Online, the video plays inside the page from the right second. In a file, students see a picture and the part to watch.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="pop">
           <p class="k" style="margin:0">Watch this part</p>
           <p class="r">1:53 → 2:20</p>
           <p style="margin:0 0 8px">YouTube opens the video at 1:53. Stop it at 2:20 and come back to this page.</p>
           <span class="mb">Open the video</span>
-        </div></div>
-        <h3><span class="n">5</span>Before YouTube opens</h3>
-        <p>Tapping the picture shows which part to watch, then opens YouTube at the start time. For a whole video, YouTube opens straight away.</p>
-      </div>
-      <div class="step">
-        <div class="art">
+        </div></div><h3><span class="n">2</span>Before YouTube opens</h3><p>Tapping the picture says where to start and stop, then opens YouTube. A whole video opens straight away.</p></div></div></div></details>
+<details class="qa" id="t-print" data-k="paper worksheet pdf answer key"><summary>Can I print it?</summary><div class="ans"><div class="steps"><div class="step"><div aria-hidden="true" class="art">
           <div class="paper"><div class="ph">Life experiences</div>
             <p style="margin:0 0 3px">NAME <span class="ul" style="width:60px"></span></p>
             <p style="margin:6px 0 2px"><b>1. Have you ever…?</b></p>
@@ -599,112 +424,97 @@ footer a{color:var(--hd)}
             <p style="margin:2px 0 6px">○ A ride ○ B rode ○ C ridden</p>
             <div class="pl"></div><div class="pl" style="width:70%"></div>
           </div>
-        </div>
-        <h3><span class="n">6</span>Printing</h3>
-        <p>The <b>Print</b> button prints a clean worksheet: buttons and colours are left out, gaps become lines and writing boxes become ruled lines. The file address and page numbers don’t appear.</p>
-      </div>
+        </div><h3><span class="n">1</span>A clean worksheet</h3><p>Use the <b>Print</b> button in the homework. Buttons and colours are left out, gaps become lines, and writing boxes become ruled lines.</p></div></div></div></details>
+</section>
+<section class="sec" id="edit"><h2>The editor</h2><p class="lead">Change a word, fix an answer, add an exercise or take one out.</p>
+<details class="qa" id="e-steps" data-k="edit steps cards save open"><summary>How do I change a homework?</summary><div class="ans"><div class="steps"><div class="step"><div aria-hidden="true" class="art">
+          <div class="win" style="max-width:170px"><span class="mb">Make homework</span><p style="margin:10px 0 0"><span class="mb g ring cur">Open in the editor</span></p></div>
+          <span class="arrow">or</span>
+          <div><div class="file"><b>.html</b></div><span class="cap">Open</span></div>
+        </div><h3><span class="n">1</span>Open it</h3><p>Click <b>Open in the editor</b>, next to <b>Preview</b>. Or open the <a href="editor.html">editor</a> and drag a homework file onto it.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
+          <p class="fl" style="margin-top:0">EXERCISE</p><p style="font-family:var(--head);font-weight:700;font-size:15px;margin:0 0 6px">1 · Have you ever…?</p>
+          <p class="fl">INSTRUCTIONS</p><div class="ln m"></div>
+          <p class="fl">GAP FILL</p><p style="margin:0">I <span class="gapx">have visited</span> Rome twice.</p>
+        </div></div><h3><span class="n">2</span>Find the card</h3><p>The homework appears as cards: the title and options first, then each exercise and its parts.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
+          <p class="fl" style="margin-top:0">Sentences</p><div class="fd t">I {have visited}(visit) Rome twice.</div>
+          <p style="margin:12px 0 0;display:flex;align-items:center;gap:10px"><span class="mb ring cur">Done</span><span style="font-weight:800;color:var(--accent)">Edit as Markdown</span></p>
+        </div></div><h3><span class="n">3</span>Change it</h3><p>Click <b>Edit</b> and use the form, then <b>Done</b>. <b>Edit as Markdown</b> shows the text behind it.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="win">
+          <div style="display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px"><span class="pill">▲</span><span class="pill">▼</span><span class="pill">✎</span><span class="pill ring">+</span><span class="pill" style="color:var(--no)">✕</span></div>
+          <div class="drop" style="padding:8px;font-weight:800;color:var(--muted)">+ New exercise</div>
+        </div></div><h3><span class="n">4</span>Add, move, delete</h3><p>The buttons on each card do this. <b>+</b> offers exercises, videos, pictures, texts and boxes.</p></div><div class="step"><div aria-hidden="true" class="art"><div class="msg">
+          <p class="bad-line" style="margin:0 0 6px">Multiple choice</p>
+          <p style="margin:0">• Choose the correct option.</p>
+        </div></div><h3><span class="n">5</span>Fix problems</h3><p>A card with a problem says what to fix. The warning button in the bar takes you to the next one.</p></div><div class="step"><div aria-hidden="true" class="art">
+          <div class="win" style="max-width:150px;text-align:center"><span class="mb ring cur">Save</span><p class="fl" style="margin:12px 0 0">Ctrl + S</p></div>
+          <span class="arrow">→</span>
+          <div><div class="file"><b>.html</b></div><span class="cap">life-experiences-homework.html</span></div>
+        </div><h3><span class="n">6</span>Save</h3><p><b>Save</b> makes a new file. A homework that came from <b>Open in the editor</b> isn’t saved until you do.</p></div></div></div></details>
+<details class="qa" id="e-can" data-k="title teacher name look options"><summary>What can I change at the top?</summary><div class="ans"><p>The title, your name, the name and date lines, the “Show answers” button, the answer key and the look.</p></div></details>
+<details class="qa" id="e-undo" data-k="redo ctrl z mistake"><summary>Can I undo a change?</summary><div class="ans"><p>Yes, any change. Use the arrows in the bar, or Ctrl + Z to undo and Ctrl + Shift + Z to redo. While you type in a box, Ctrl + Z undoes your typing in that box.</p></div></details>
+<details class="qa" id="e-pics" data-k="image square tall wide original auto zoom transparent crop position"><summary>How do picture shapes work?</summary><div class="ans"><div class="shapes">
+      <figure><i style="width:96px"></i>Square<small>1:1</small></figure>
+      <figure><i style="width:77px"></i>Tall<small>4:5</small></figure>
+      <figure><i style="width:168px"></i>Wide<small>7:4</small></figure>
+      <figure><i style="width:200px;height:67px;background:none;border:2px dashed var(--slab-deep)"></i>Original<small>its own shape</small></figure>
     </div>
-
-    <h4>The results page</h4>
-    <p>The results page shows the student’s name and date, the total score and the score at the first check. For each exercise it lists every answer with ✓ or ✗, marks items that were <i>wrong at the first check</i>, and says if the student never checked an exercise or looked at the answers. The writing appears in full, with a word count. The correct answers appear only if you turned on the answer key or the “Show answers” button.</p>
-  </section>
-
-  <!-- ============ share ============ -->
-  <section class="sec" id="share">
-    <h2>Sharing homework <small>two ways to get it to students</small></h2>
-    <div class="cols">
-      <div class="box">
-        <h3>Send the file</h3>
-        <p>Send the .html file by WhatsApp or email. Students open it on their phone or computer.</p>
-        <ul>
-          <li>YouTube clips show as a picture that opens YouTube.</li>
-          <li>Audio and video files from a LessonRender lesson (mp3, mp4) won’t play, because they aren’t inside the homework file. Put the homework online for those.</li>
-          <li>Some phones open files from WhatsApp in a simple viewer. If buttons don’t work, students should open the file in their browser.</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>Put it online</h3>
-        <p>Upload the homework file, for example to GitHub Pages, and send students the link.</p>
-        <ul>
-          <li>YouTube clips play inside the page.</li>
-          <li>Audio, video and image files must be in the same folder as the homework file. The page lists them under <b>Make homework</b>.</li>
-          <li>You can rename the file; keep the <code>.html</code> ending.</li>
-        </ul>
-      </div>
+<p>In the picture form, <b>Shape</b> sets the shape and <b>Position</b> puts the picture at full width or beside the text. <b>Auto</b>, the default, picks the shape that crops it least, and <b>How it looks</b> shows the result.</p><ul><li><b>Original</b> cuts nothing off. Use it for graphs, diagrams and screenshots. Auto never picks it, but the form suggests it when a picture would lose a lot.</li><li><b>Zoom</b> adds a magnifier, so students can tap the picture to see it whole.</li><li><b>Transparent</b> shows logos and drawings whole.</li><li>Pictures side by side share one shape, so they line up.</li><li>Beside the text, Auto never makes a picture wide, because the box is too thin. You can still choose <b>Wide</b>.</li><li>Landscape phone photos become wide with Auto and lose about a quarter of their height.</li></ul><p>In Markdown, it goes in the picture line: <code>[img https://…/graph.png original zoom "Caption"]</code>.</p><p>Homework made before picture shapes existed always shows square pictures. Make it again in HomeworkRender.</p></div></details>
+</section>
+      <div class="none" id="none" hidden><p><b>Nothing found.</b> Try one word, such as <i>send</i>, <i>gap</i> or <i>picture</i>.</p></div>
     </div>
-  </section>
-
-  <!-- ============ problems ============ -->
-  <section class="sec" id="problems">
-    <h2>If something goes wrong</h2>
-    <div class="steps two">
-      <div class="step">
-        <div class="art"><div class="msg">
-          <p class="bad-line" style="margin:0 0 6px">This answer has no JSON the page can read.</p>
-          <p style="margin:0">Ask the AI: “Send only the JSON, in one code block.” Then paste its new answer.</p>
-        </div></div>
-        <h3><span class="n">!</span>The page can’t read the answer</h3>
-        <p>Ask the AI exactly what the message says, in the same chat, and paste the new answer. If the AI stopped halfway, write <i>continue</i> in the same chat and copy the whole answer.</p>
-      </div>
-      <div class="step">
-        <div class="art"><div class="msg good">
-          <p class="ok-line" style="margin:0 0 6px">Ready: 3 exercises · 22 items</p>
-          <p style="margin:0;color:var(--muted)">• Exercise 2, item 4: the answer is not one of the options, left out.</p>
-        </div></div>
-        <h3><span class="n">!</span>Some items are left out</h3>
-        <p>The page leaves out items it can’t check, such as a gap fill with no gap or a multiple-choice answer that isn’t one of the options, and lists them. The rest of the homework works. To get them back, ask the AI to fix those items.</p>
-      </div>
-    </div>
-    <h4>Other problems</h4>
-    <table class="tbl">
-      <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
-      <tbody>
-        <tr><td>Copy prompt doesn’t copy</td><td>Open <b>See the prompt</b>, select all of it and copy it by hand.</td></tr>
-        <tr><td>“This is a Word file” (or PDF, photo, presentation, spreadsheet)</td><td>Reuse opens LessonRender lessons only. Click <b>Go to Write new exercises</b>, then paste your file’s text in <b>Source material</b>, or attach the photo to your AI chat.</td></tr>
-        <tr><td>“No LessonRender exercises”</td><td>The file is plain text. Click <b>Use this text in Write new exercises</b> to use it as source material.</td></tr>
-        <tr><td>“Check before you send it”</td><td>The homework mentions a clip, text, box or exercise number it doesn’t have, or a quote that isn’t in its clip. Open the homework in the editor and change those sentences.</td></tr>
-        <tr><td>“Its evidence is not in the text, left out”</td><td>In reading comprehension, the AI quoted words that aren’t in the text, so that question can’t be trusted. Ask the AI to copy the evidence exactly from the text, or keep the homework without that question.</td></tr>
-        <tr><td>Few gaps in a new exercise</td><td>The page makes one gap per sentence, from one-word vocabulary items. A short transcript or a vocabulary list of phrases gives few gaps; <b>↻ Shuffle</b> may pick the same words.</td></tr>
-        <tr><td>Audio or video doesn’t play</td><td>Lesson clips that are files (mp3, mp4) must be next to the homework file, or online with it.</td></tr>
-        <tr><td>A student’s answers are gone</td><td>Answers are kept in one browser on one device. A different browser, a private window or another phone starts empty.</td></tr>
-        <tr><td>Send my answers only downloads a file</td><td>On computers that is normal: the student sends you the downloaded results file.</td></tr>
-        <tr><td>Open in the editor opens nothing</td><td>The browser blocked the new tab. Allow pop-ups for HomeworkRender and click it again. The editor file must be in the same folder as HomeworkRender.</td></tr>
-        <tr><td>The editor can’t open a file</td><td>The editor opens homework files made with HomeworkRender. For a LessonRender lesson, make homework from it first, then edit that homework.</td></tr>
-        <tr><td>A picture is cropped too much</td><td>In the editor, choose another <b>Shape</b> for it, or <b>Original</b> to keep it whole. Landscape phone photos become wide with Auto and lose about a quarter of their height.</td></tr>
-        <tr><td>Picture shapes don’t change</td><td>Homework made before picture shapes existed always shows square pictures, even in the editor. Make the homework again in HomeworkRender.</td></tr>
-        <tr><td>The printed date is wrong</td><td>The date line shows the day the page was opened. Students can change it before printing.</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- ============ AI exercise types ============ -->
-  <section class="sec" id="types">
-    <h2>Exercise types the AI writes</h2>
-    <table class="tbl">
-      <thead><tr><th>Type</th><th>What students do</th></tr></thead>
-      <tbody>
-        <tr><td>Gap fill</td><td>Type the missing word or words. A word in brackets after the gap means: change this word. With a word bank, the answers appear mixed up in a box.</td></tr>
-        <tr><td>Multiple choice</td><td>Choose one of three or four options.</td></tr>
-        <tr><td>Matching</td><td>Match 5 to 8 pairs, for example words and meanings.</td></tr>
-        <tr><td>Error correction</td><td>Each sentence has one mistake. Students write the whole sentence correctly.</td></tr>
-        <tr><td>Reading comprehension</td><td>Read a text, then answer true or false and multiple-choice questions, in the order of the text. The text is yours from <b>Source material</b>, the AI’s adapted version, or, with no source, a short text the AI writes on the topic.</td></tr>
-        <tr><td>Short writing task</td><td>Write a text of a set number of words. A counter shows how many words they’ve written. It isn’t checked; you read it in the results.</td></tr>
-      </tbody>
-    </table>
-    <p>When more than one answer is correct, for example <i>have visited</i> and <i>’ve visited</i>, the AI lists them all and the page accepts any of them. Capital letters, punctuation and hyphens don’t matter: <i>operating system</i> and <i>operating-system</i> are both right. The page moves the right answer of each multiple-choice question, so it lands on a, b, c and d about equally.</p>
-    <p>In reading comprehension, the AI must copy, for each question, the words of the text that prove the answer. The page looks for those words in the text and leaves out any question whose words aren’t there. Capital letters, punctuation and accents don’t count in that check.</p>
-    <p>For gaps with a word in brackets, such as <i>{adjustment}(adjust)</i>, the homework doesn’t offer the “Need help? Word bank” list, so the task keeps its challenge.</p>
-  </section>
+  </div>
 </main>
 
-<footer>HomeworkRender · a sibling of LessonRender and Word Dealer · by Jerónimo Visñovezky · <a href="index.html">Open HomeworkRender</a> · <a href="editor.html">Editor</a></footer>
+<footer>HomeworkRender · a sibling of LessonRender and Word Dealer · by Jerónimo Visñovezky · <a href="tour.html">Tour</a> · <a href="index.html">Open HomeworkRender</a> · <a href="editor.html">Editor</a></footer>
 
 <script>
-document.getElementById('theme').addEventListener('click', function () {
-  var r = document.documentElement, d = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  r.setAttribute('data-theme', d);
-  try { localStorage.setItem('hr-theme', d); } catch (e) {}
-});
+(function () {
+  'use strict';
+  document.getElementById('theme').addEventListener('click', function () {
+    var r = document.documentElement, d = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+    try { localStorage.setItem('hr-theme', d); } catch (e) {}
+  });
+  var qas = Array.prototype.slice.call(document.querySelectorAll('.qa')), secs = Array.prototype.slice.call(document.querySelectorAll('#all .sec'));
+  var box = document.getElementById('find'), found = document.getElementById('found');
+  function flat(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' '); }
+  qas.forEach(function (d) {                  // drawings don't count: only the question, the answer and its key words
+    var c = d.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.art'), function (x) { x.remove(); });
+    d._title = ' ' + flat(d.querySelector('summary').textContent + ' ' + d.getAttribute('data-k')); d._text = d._title + ' ' + flat(c.textContent);
+  });
+
+  /* ---------- search ---------- */
+  var SKIP = /^(a|an|the|i|do|does|to|my|is|it|in|of|on|for|how|what|can|and|or)$/;
+  function search() {
+    var w = flat(box.value).trim().split(' ').filter(function (x) { return x && !SKIP.test(x); }), on = w.length > 0;
+    var hit = qas.filter(function (d) { return w.every(function (x) { return d._title.indexOf(' ' + x) > -1; }); });   // the question first
+    if (on && !hit.length) hit = qas.filter(function (d) { return w.every(function (x) { return d._text.indexOf(' ' + x) > -1; }); });
+    qas.forEach(function (d) { d.hidden = on && hit.indexOf(d) < 0; d.open = on && hit.length < 3 && hit.indexOf(d) > -1; });
+    secs.forEach(function (s) { s.hidden = on && !s.querySelector('.qa:not([hidden])'); });
+    document.getElementById('none').hidden = !on || hit.length > 0;
+    document.getElementById('common').hidden = on;
+    found.textContent = on ? (hit.length === 1 ? '1 answer' : hit.length + ' answers') : '';
+  }
+  box.addEventListener('input', search);
+  box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { box.value = ''; search(); } });
+
+  /* ---------- a link to a question opens it ---------- */
+  function go() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (!el) return;
+    if (el.hidden || (el.closest('.sec') || el).hidden) { box.value = ''; search(); }
+    if (el.classList.contains('qa')) el.open = true;
+    if (id === 'edit') document.getElementById('e-steps').open = true;   // the editor's Help button comes here
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', go);
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); go(); } });
+  go();
+
+  /* ---------- printing opens every answer ---------- */
+  var opened = [];
+  window.addEventListener('beforeprint', function () { opened = qas.filter(function (d) { return !d.open; }); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); });
+})();
 </script>
 </body>
 </html>

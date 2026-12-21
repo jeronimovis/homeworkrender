@@ -64,7 +64,9 @@ a.tb{text-decoration:none}
 .badge{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:11px;line-height:19px;text-align:center;padding:0 5px}
 :root[data-theme=dark] .ic-moon,:root:not([data-theme=dark]) .ic-sun{display:none}
 @media (max-width:440px){.brand b{display:none}}
-@media (max-width:760px){.tb .l{display:none}.file{display:none}.brand span{display:none}.sep{display:none}.top-in{padding:8px 10px;gap:6px}.tb{padding:0 8px}}
+@media (max-width:900px){.tb .l{display:none}.file{display:none}.sep{display:none}}
+@media (max-width:760px){.brand span{display:none}.top-in{padding:8px 10px;gap:6px}.tb{padding:0 8px}}
+@media (max-width:380px){.top-in{gap:5px}.tb{padding:0 6px}}
 
 /* layout */
 .wrap{display:flex;gap:22px;align-items:flex-start;padding:22px 20px 40px;max-width:1600px;margin:0 auto}
@@ -112,6 +114,7 @@ body.over .drop{background:var(--accent-soft)}
 .look .nm{display:block;padding:5px 8px 6px;font-size:13px;font-weight:800}
 .look:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
 .look input:focus-visible + .sw{outline:3px solid var(--accent);outline-offset:-3px}
+.exbox,.pre{display:flow-root}   /* keeps the space under the dashed button */
 .gl{margin:0;padding:14px 20px 0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .pre.empty{background:none;box-shadow:none;border:0}
 .pre.empty .addend{color:var(--hd-muted);border-color:var(--frame)}
@@ -122,7 +125,7 @@ body.over .drop{background:var(--accent-soft)}
 .exbox > .card:first-child,.pre > .card:first-of-type{border-top:0}
 .card:hover{background:var(--slab)}
 .card.editing,.card.editing:hover{background:var(--paper);box-shadow:inset 4px 0 0 var(--accent)}
-.c-bar{display:flex;align-items:center;gap:8px;min-height:28px}
+.c-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:28px}
 .c-type{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .c-tools{margin-left:auto;display:flex;gap:2px;opacity:0;transition:opacity .15s}
 .card:hover .c-tools,.card:focus-within .c-tools,.card.editing .c-tools{opacity:1}
@@ -448,7 +451,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     var L = t.lines, f = (L[0] || '').trim(), b, p;
     try {
       switch (t.type) {
-        case 'ex': p = pHead(t); return '<h3 class="s-ex"><span class="xn">' + (doc.exs.map(function (x) { return x.head; }).indexOf(t) + 1) + '</span>' + hl(p.title || 'Exercise') + '</h3>' + (p.how ? '<p class="s-how">' + esc(p.how) + '</p>' : '');
+        case 'ex': p = pHead(t); return '<h3 class="s-ex"><span class="xn">' + (doc.exs.map(function (x) { return x.head; }).indexOf(t) + 1 + preEx()) + '</span>' + hl(p.title || 'Exercise') + '</h3>' + (p.how ? '<p class="s-how">' + esc(p.how) + '</p>' : '');
         case 'rubric': return '<p class="s-rubric">' + hl(L.map(function (x) { return x.trim().replace(/^>\s?/, ''); }).join(' ')) + '</p>';
         case 'h1': case 'h3': return '<p class="s-h">' + hl(f.replace(/^#+\s+/, '')) + '</p>';
         case 'para': return '<p>' + hl(L.join(' ')) + '</p>';
@@ -544,7 +547,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       cols.map(function (c) {
         return c.type === 'check'
           ? '<label class="rchk"><input type="checkbox" data-c="' + c.f + '"' + (r[c.f] ? ' checked' : '') + '>' + c.label + '</label>'
-          : '<input type="text" data-c="' + c.f + '" placeholder="' + esc(c.ph || '') + '" value="' + esc(r[c.f] || '') + '" aria-label="' + esc(c.ph || '') + '" autocomplete="off">';
+          : '<input type="text" data-c="' + c.f + '" placeholder="' + esc(c.ph || '') + '" value="' + esc(String(r[c.f] || '').replace(/\\([\[\]])/g, '$1')) + '" aria-label="' + esc(c.ph || '') + '" autocomplete="off">';
       }).join('') + '<button type="button" class="ib danger" data-act="row-del" title="Remove" aria-label="Remove">' + IC.x + '</button></div>';
   }
   function rows(label, name, cols, data, o) {
@@ -589,7 +592,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       compose: function (F) { return ['[m] ' + oneLine(F.q)].concat(nonEmpty(F.opts, 't').map(function (o) { return (o.ok ? '* ' : '- ') + oneLine(o.t); }), ['[/m]']); }
     },
     tf: {
-      build: function (t) { var p = pTf(t); if (!p) return null; return fld('Statement', 's', p.s, { area: 1, body: /\\[\[\]]/.test(p.s) }) + seg('Answer', 'v', [['t', 'True'], ['f', 'False']], p.v); },
+      build: function (t) { var p = pTf(t); if (!p) return null; return fld('Statement', 's', p.s, { area: 1, body: /\\\[[tf]\\\]\s*$/i.test(p.s) }) + seg('Answer', 'v', [['t', 'True'], ['f', 'False']], p.v); },
       compose: function (F) { return ['[tf] ' + oneLine(F.s).replace(/\s*\[(t|f)\]\s*$/i, '') + ' [' + (F.v || 't') + ']']; }
     },
     short: {
@@ -751,7 +754,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
   /* ================= opening a homework file ================= */
   var HWKEY = 'window.HW = ';
   function hwRange(src) { var a = src.indexOf('<script>' + HWKEY); a = a < 0 ? src.indexOf(HWKEY) : a + 8; if (a < 0) return null; a += HWKEY.length; var b = src.indexOf(';<\/script>', a); return b < 0 ? null : [a, b]; }
-  function showErr(msg) { var e = $('#err'); e.textContent = msg; e.hidden = false; }
+  function showErr(msg) { if (doc) { toast(msg, false, 7000); return; } var e = $('#err'); e.textContent = msg; e.hidden = false; }
   function openFile(f) {
     if (!/\.html?$/i.test(f.name) && f.type !== 'text/html') {
       showErr(/\.(md|txt|markdown)$/i.test(f.name) ? 'This is a text file. If it’s a LessonRender lesson, open it in HomeworkRender to make homework from it, then edit that homework here.' : 'The editor opens homework files made with HomeworkRender. They end in .html.');
@@ -813,7 +816,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     }
     if (window.showSaveFilePicker) {
       window.showSaveFilePicker({ suggestedName: fileName, types: [{ description: 'Homework page', accept: { 'text/html': ['.html'] } }] })
-        .then(function (h) { return h.createWritable().then(function (w) { return w.write(html).then(function () { return w.close(); }); }).then(function () { done(h.name); }); })
+        .then(function (h) { return h.createWritable().then(function (w) { return w.write(html).then(function () { return w.close(); }); }).then(function () { fileName = h.name; done(h.name); }); })
         .catch(function (e) { if (!e || e.name !== 'AbortError') download(); });
     } else download();
   }
@@ -848,7 +851,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
       '<button type="button" class="addend" data-act="addto" data-x="-1">+ ' + (doc.pre.length ? 'Add at the top' : 'Add a grammar reminder or a text at the top') + '</button></section>';
     doc.exs.forEach(function (x, k) {
       h += '<section class="exbox" style="--c:var(--c' + (k % 4 + 1) + ')">' + card(x.head, 'ex') + x.els.map(function (t) { return card(t, 'el'); }).join('') +
-        '<button type="button" class="addend" data-act="addto" data-x="' + k + '">+ Add to exercise ' + (k + 1) + '</button></section>';
+        '<button type="button" class="addend" data-act="addto" data-x="' + k + '">+ Add to exercise ' + (k + 1 + preEx()) + '</button></section>';
     });
     h += '<button type="button" class="addex" data-act="addex">+ New exercise</button>';
     list.innerHTML = h;
@@ -905,7 +908,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     commit(); renderList(); openEditor(t, 'form'); flash(t);
   }
   function newExercise() {
-    var last = flat().pop(), ex = { head: { id: ++uid, type: 'ex', lines: ['## New exercise | 5 min'], tail: [] }, els: [{ id: ++uid, type: 'rubric', lines: ['> Instructions for students.'], tail: [''] }] };
+    var last = flat().pop(), ex = { head: { id: ++uid, type: 'ex', lines: ['## New exercise'], tail: [] }, els: [{ id: ++uid, type: 'rubric', lines: ['> Instructions for students.'], tail: [''] }] };
     gap(last); doc.exs.push(ex); commit(); renderList(); openEditor(ex.head, 'form'); flash(ex.head);
   }
 
@@ -986,7 +989,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     return k <= o ? f[k] : f[f.length - (n - k)] || null;
   }
   function closeEditor() {                    // true when the cards were read again from the text
-    var t = openTok; if (!t) return false; openTok = null;
+    var t = openTok; if (!t) return false; openTok = null; lastKey = null;   // editing the card again later is a new step for Undo
     var again = !oneToken(t);
     if (again) doc = parse(text);
     renderList();
@@ -1138,14 +1141,23 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
         if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); else w.scrollTo({ top: y, behavior: 'instant' });
       } catch (e) {}
       pvTarget = null;
+      try { frame.contentDocument.addEventListener('click', pvLinks); } catch (e) {}
     };
     pvLoaded = html; frame.srcdoc = html;
+  }
+  function pvLinks(e) {                       // "#ex3" inside the preview: scroll there. Without this the frame would load the editor's own address
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    e.preventDefault();
+    var id = a.getAttribute('href').slice(1), el = id && frame.contentDocument.getElementById(id);
+    if (el) el.scrollIntoView({ block: 'start' }); else frame.contentWindow.scrollTo(0, 0);
+  }
+  function preEx() {                          // 1 when something at the top makes the page add an exercise of its own there
+    return doc.pre.some(function (p) { return EXTYPES.test(p.type) || /^(para|list|rubric|table|read)$/.test(p.type) && /\{[^{}\n]+\}/.test(p.lines.join('\n')); }) ? 1 : 0;
   }
   function previewTo(t) {                     // the exercise of a card, in the preview
     if (!pvShown()) return;
     var w = where(t); if (!w) return;
-    var pre = doc.pre.some(function (p) { return EXTYPES.test(p.type) || /^(para|list|rubric|table|read)$/.test(p.type) && /\{[^{}\n]+\}/.test(p.lines.join('\n')); }) ? 1 : 0;
-    var id = w.x < 0 ? 'hero' : 'ex' + (w.x + 1 + pre);
+    var id = w.x < 0 ? 'hero' : 'ex' + (w.x + 1 + preEx());
     pvTarget = id;
     try { var el = frame.contentWindow.document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }
@@ -1164,7 +1176,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     root.setAttribute('data-theme', d); try { localStorage.setItem('hr-theme', d); } catch (e) {}
   });
   document.addEventListener('keydown', function (e) {
-    var mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(), typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+    var mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(), typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !/^(checkbox|radio)$/.test(e.target.type);
     if (e.key === 'Escape' && !addMenu.hidden) { addMenu.hidden = true; return; }
     if (!mod) return;
     if (k === 's') { e.preventDefault(); save(); }
@@ -1172,19 +1184,22 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     else if (!typing && doc && (k === 'z' || k === 'y')) { e.preventDefault(); if (k === 'y' || e.shiftKey) redo(); else undo(); }
   });
   var dragN = 0;
-  document.addEventListener('dragenter', function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') > -1) { dragN++; document.body.classList.add('over'); } });
+  function hasFiles(e) { return !!e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') > -1; }   // dragged text goes into the boxes as usual
+  document.addEventListener('dragenter', function (e) { if (hasFiles(e)) { dragN++; document.body.classList.add('over'); } });
   document.addEventListener('dragleave', function () { if (--dragN <= 0) { dragN = 0; document.body.classList.remove('over'); } });
-  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+  document.addEventListener('dragover', function (e) { if (hasFiles(e)) e.preventDefault(); });
   document.addEventListener('drop', function (e) {
-    e.preventDefault(); dragN = 0; document.body.classList.remove('over');
+    dragN = 0; document.body.classList.remove('over');
+    if (!hasFiles(e)) return;
+    e.preventDefault();
     var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) openFile(f);
   });
   window.addEventListener('beforeunload', function (e) { if (doc && state() !== savedState) { e.preventDefault(); e.returnValue = ''; } });
   var toastT = 0;
-  function toast(msg, undoable) {
+  function toast(msg, undoable, ms) {
     var el = $('#toast');
     el.innerHTML = '<span>' + esc(msg) + '</span>' + (undoable ? '<button type="button" id="t-undo">Undo</button>' : '');
-    el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, undoable ? 6000 : 3500);
+    el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, ms || (undoable ? 6000 : 3500));
     if (undoable) $('#t-undo').addEventListener('click', function () { el.hidden = true; undo(); });
   }
 })();
