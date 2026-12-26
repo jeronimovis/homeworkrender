@@ -23,6 +23,10 @@ html{background:#fff;color-scheme:light}html[data-theme=dark]{background:#141619
 .wait .topbar{display:none}
 .say{max-width:560px;margin:0 auto;padding:18vh 24px;font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c1e21}
 .say h1{font-size:32px;line-height:1.15;margin:0 0 12px}html[data-theme=dark] .say{color:#e9e7e2}
+.say textarea{display:block;box-sizing:border-box;width:100%;height:120px;margin:22px 0 0;padding:12px 14px;border:1px solid #8a8f98;border-radius:10px;background:transparent;color:inherit;font-family:inherit;font-size:16px;line-height:1.45;resize:vertical;overflow-wrap:anywhere}
+.say button{margin-top:14px;padding:12px 28px;border:0;border-radius:10px;background:#1e2a3e;color:#fff;font:600 17px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer}
+.say textarea:focus-visible,.say button:focus-visible{outline:3px solid #d64545;outline-offset:2px}
+.say .bad{margin:14px 0 0;color:#b42c2c}html[data-theme=dark] .say .bad{color:#ff9d94}html[data-theme=dark] .say button{background:#fdf6e3;color:#1e2a3e}
 </style>
 </head>
 <body class="wait">
@@ -42,15 +46,46 @@ html{background:#fff;color-scheme:light}html[data-theme=dark]{background:#141619
     var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
     if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
   });
-  function read() {
+  function decode(code) {
     return Promise.resolve().then(function () {
-      var b = Uint8Array.from(atob(location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
+      var b = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
       return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
     }).then(function (t) { var hw = JSON.parse(t); if (!hw || typeof hw.text !== 'string') throw new Error('not a homework'); return hw; });
   }
-  if (location.hash.length < 2) { say('No homework here', 'Ask your teacher for the whole link.'); return; }
+  // Finds the homework code in a pasted link, code or whole message. A code cut by spaces or line breaks is joined piece by piece until it opens.
+  function find(text) {
+    var tries = [];
+    text.replace(/%23/g, '#').split('#').reverse().forEach(function (part) {
+      var code = '';
+      part.trim().split(/\s+/).slice(0, 300).every(function (bit) {
+        var ok = /^[\w+\/=-]*/.exec(bit)[0];
+        code += ok; if (ok) tries.push(code);
+        return ok === bit;                                                         // anything else (a full stop, an accent) ends the code
+      });
+    });
+    return tries.reduce(function (p, code) { return p.catch(function () { return decode(code).then(function () { return code; }); }); }, Promise.reject(new Error('no code')));
+  }
+  function ask(title, text) {
+    say(title, text);
+    var form = document.createElement('form');
+    form.innerHTML = '<textarea aria-label="Homework link" placeholder="Paste the link here" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p class="bad" role="alert" hidden></p><button type="submit">Open</button>';
+    app.firstChild.appendChild(form);
+    var box = form.querySelector('textarea'), bad = form.querySelector('.bad');
+    box.addEventListener('input', function () { bad.hidden = true; });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      find(box.value).then(function (code) {
+        if (location.hash === '#' + code) location.reload(); else location.hash = code;   // the new address opens the homework
+      }, function () {
+        bad.textContent = box.value.trim() ? 'That isn’t a complete homework link. Copy the whole message from your teacher and paste it again.' : 'Paste the link first.';
+        bad.hidden = false; box.focus();
+      });
+    });
+  }
   if (typeof DecompressionStream === 'undefined') { say('Your browser is too old', 'Update it, or open the link on another phone or computer.'); return; }
-  read().then(function (hw) {
+  if (location.hash.length < 2) { ask('Open your homework', 'Paste the link your teacher sent you.'); return; }
+  decode(location.hash.slice(1)).then(function (hw) {
     return fetch('../index.html').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function (src) {
       var d = new DOMParser().parseFromString(src, 'text/html'), fonts = JSON.parse(d.getElementById('hw-fonts').textContent);
       var css = d.getElementById('hw-css').textContent, js = d.getElementById('hw-js').textContent;
@@ -63,7 +98,7 @@ html{background:#fff;color-scheme:light}html[data-theme=dark]{background:#141619
       window.HW = hw; document.body.classList.remove('wait'); app.innerHTML = '';
       run.textContent = js; document.body.appendChild(run);
     }).catch(function (e) { console.error(e); say('The homework didn’t load', 'Check your connection and open the link again.'); });
-  }, function (e) { console.error(e); say('This link is incomplete', 'Part of it got lost on the way. Ask your teacher to send it again.'); });
+  }, function (e) { console.error(e); ask('This link is incomplete', 'Part of it got lost on the way. Copy the whole message from your teacher and paste it here. If it still doesn’t open, ask your teacher to send it again.'); });
 })();
 </script>
 </body>
