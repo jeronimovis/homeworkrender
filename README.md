@@ -64,8 +64,18 @@ The editor changes a homework before or after you send it: fix a word or an answ
 
 - In HomeworkRender, click **Open in the editor**, next to **Preview**. The homework opens in the editor in a new tab.
 - Or open the [editor](https://jeronimovis.github.io/homeworkrender/editor.html) and choose any homework file made with HomeworkRender.
+- Or paste a homework link, or the whole WhatsApp message, to change it. Then copy a new link or save the file.
 
 Each part of the homework is a card you can change with a small form or as Markdown. A preview beside the cards changes as you type, and cards with a problem say what to fix. **Save** makes a new homework file.
+
+## Send a link
+
+**Share a link**, in the tool and in the editor, copies a link or a message ready for WhatsApp. There are two ways:
+
+- **The homework inside the link:** nothing to upload. It's best for short homework, because long links may not work on WhatsApp. The page tells you when a link is long.
+- **The homework on your site:** a short link to the folder where you upload homework.
+
+Homework pages have a preview card for WhatsApp and ask search engines not to list them.
 
 ## What students get
 
@@ -123,11 +133,13 @@ Each look has a light and a dark theme. Printed copies leave out the colours and
 index.html        the tool
 editor.html       the editor, for changing a homework file
 reference.html    step-by-step help, with drawings of each step
+online/index.html opens homework that travels inside a link
+assets/           logos, and the preview pictures for WhatsApp
 ```
 
 Everything runs in the browser. The only text that leaves the page is the prompt you paste into an AI chat yourself.
 
-Keep the three files in the same folder: **Open in the editor** opens `editor.html` from there.
+Keep the files in these folders. **Open in the editor** opens `editor.html`, and the editor and `online/index.html` take the styles and exercises from `index.html`.
 
 If a homework uses audio, video or image files from a LessonRender lesson, keep them in the same folder as the homework file, or put them online together.
 

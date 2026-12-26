@@ -308,11 +308,12 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
       </div>
       <div class="go">
         <button type="button" class="btn big" id="make">Make homework</button>
+        <button type="button" class="btn ghost" id="share" title="Copy a link, or a message for WhatsApp">Share a link</button>
         <button type="button" class="btn ghost" id="preview">Preview</button>
         <button type="button" class="btn ghost" id="edit" title="Change, add, move or delete exercises before you save the homework">Open in the editor</button>
         <span class="small" id="go-note"></span>
       </div>
-      <p class="hint" style="margin-top:14px"><b>Students with an iPhone or iPad:</b> send them a link to the homework online (for example on GitHub Pages), not the file. Their file preview can’t run it.</p>
+      <p class="hint" style="margin-top:14px"><b>Students with an iPhone or iPad:</b> use <b>Share a link</b>. Their preview can’t run the file.</p>
       <div class="box" id="needs" hidden></div>
     </section>
   </section>
@@ -400,17 +401,32 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
       </div>
       <div class="go">
         <button type="button" class="btn big" id="a-make" disabled>Make homework</button>
+        <button type="button" class="btn ghost" id="a-share" disabled title="Copy a link, or a message for WhatsApp">Share a link</button>
         <button type="button" class="btn ghost" id="a-preview" disabled>Preview</button>
         <button type="button" class="btn ghost" id="a-edit" disabled title="Change, add, move or delete exercises before you save the homework">Open in the editor</button>
         <span class="small" id="a-go-note">Paste and read the AI’s answer first.</span>
       </div>
-      <p class="hint" style="margin-top:14px"><b>Students with an iPhone or iPad:</b> send them a link to the homework online (for example on GitHub Pages), not the file. Their file preview can’t run it.</p>
+      <p class="hint" style="margin-top:14px"><b>Students with an iPhone or iPad:</b> use <b>Share a link</b>. Their preview can’t run the file.</p>
     </section>
   </div>
   <p class="made">HomeworkRender · a sibling of LessonRender</p>
   <p class="credit">By Jerónimo Visñovezky</p>
 </main>
 
+<script type="application/json" id="hw-fonts">
+{
+  "editorial": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;600;700&display=swap",
+  "concrete": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap",
+  "academic": "https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap",
+  "notebook": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap",
+  "future": "https://fonts.googleapis.com/css2?family=Orbitron:wght@500..900&family=Chakra+Petch:wght@500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap",
+  "cartoon": "https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&display=swap",
+  "modern-soft": "https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap",
+  "modern-grid": "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap",
+  "modern-pastel": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap",
+  "neon": "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..700&display=swap"
+}
+</script>
 <script type="text/plain" id="hw-css">:root{
   --paper:#ffffff; --slab:#ecebe7; --slab-deep:#cfcdc6; --ink:#1c1e21; --muted:#5c6168; --rule:#d9d7d1;
   --accent:#1f3fb8; --accent-soft:#e6ebfa; --ok:#17683c; --ok-soft:#e5f3ea; --no:#a8261d; --no-soft:#fbe9e7;
@@ -2506,6 +2522,153 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   })();
 })();
 </script>
+<script id="hr-share">
+/* Links: the same block is in index.html and editor.html. Change both together. */
+window.HRShare = (function () {
+  'use strict';
+  var HOME = 'https://jeronimovis.github.io/homeworkrender/';
+  var BASE = location.protocol === 'https:' ? new URL('.', location.href).href : HOME;     // from a file on the computer, links use the public page
+  var ONLINE = BASE + 'online/', LONG = 1500;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function plain(s) { return String(s || '').replace(/[*`]/g, '').replace(/\s+/g, ' ').trim(); }
+  function heading(o) {                       // "Homework: Life experiences"
+    var es = o.lang === 'es', w = es ? 'Tarea' : 'Homework', t = plain(o.title);
+    return !t || t.toLowerCase() === w.toLowerCase() || t === 'Homework' ? w : w + ': ' + t;
+  }
+
+  /* ---------- the homework page's preview card on WhatsApp, and a note that keeps it out of search engines ---------- */
+  function head(o) {
+    var es = o.lang === 'es', who = plain(o.teacher);
+    var d = es ? (who ? 'De ' + who + '. ' : '') + 'Abrila, respondé y comprobá tus respuestas.' : (who ? 'From ' + who + '. ' : '') + 'Open it, answer and check your answers.';
+    return '<meta name="robots" content="noindex">\n<meta name="description" content="' + esc(d) + '">\n<meta property="og:type" content="website">\n' +
+      '<meta property="og:title" content="' + esc(heading(o)) + '">\n<meta property="og:description" content="' + esc(d) + '">\n' +
+      '<meta property="og:image" content="' + HOME + 'assets/' + (es ? 'tarea' : 'homework') + '-card.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n';
+  }
+
+  /* ---------- a homework as the last part of a link, and back ---------- */
+  function through(bytes, stream) { return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
+  function pack(o) {
+    var hw = { title: o.title, teacher: o.teacher || undefined, key: o.key || undefined, show: o.show || undefined, name: o.name || undefined, date: o.date || undefined, lang: o.lang === 'es' ? 'es' : 'en', style: o.look, text: o.text };
+    var json = JSON.stringify(hw);
+    function go(n) {
+      return through(new TextEncoder().encode(json), new CompressionStream('deflate-raw')).then(function (b) {
+        var s = '', i; for (i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+        s = btoa(s).replace(/=+$/, '').replace(/\+/g, '-');                  // "/" stays: WhatsApp reads "_" as italics
+        if (/[A-Za-z0-9]$/.test(s) || n > 20) return s;
+        json += ' '; return go(n + 1);                                      // chat apps can leave a symbol at the end out of the link
+      });
+    }
+    return go(0);
+  }
+  function unpack(s) {
+    return Promise.resolve().then(function () {
+      var b = atob(String(s).replace(/-/g, '+').replace(/_/g, '/'));
+      return through(Uint8Array.from(b, function (c) { return c.charCodeAt(0); }), new DecompressionStream('deflate-raw'));
+    }).then(function (b) {
+      var hw = JSON.parse(new TextDecoder().decode(b));
+      if (!hw || typeof hw.text !== 'string') throw new Error('not a homework');
+      return hw;
+    });
+  }
+  function can() { return typeof CompressionStream !== 'undefined'; }
+
+  /* ---------- the box ---------- */
+  var css = '.shr{width:560px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;border:0;border-left:8px solid var(--c2);border-radius:12px;background:var(--paper);color:var(--ink);padding:24px 26px 22px;box-shadow:0 24px 60px -12px rgba(0,0,0,.6);font-family:var(--font);font-size:16px;line-height:1.5}' +
+    '.shr::backdrop{background:rgba(10,18,32,.6)}.shr h2{font-family:var(--head);font-weight:600;font-size:26px;letter-spacing:-.02em;line-height:1.2;margin:0 40px 14px 0;color:var(--ink);text-transform:none}' +
+    '.shr .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border:0;border-radius:8px;background:var(--slab);cursor:pointer;font-size:15px}' +
+    '.shr .way{display:flex;gap:11px;align-items:flex-start;border:2px solid var(--rule);border-radius:9px;padding:11px 14px;margin:0 0 8px;cursor:pointer}.shr .way:has(input:checked){border-color:var(--accent)}' +
+    '.shr .way input{width:17px;height:17px;margin:4px 0 0;accent-color:var(--accent);flex:none}.shr .way b{display:block}.shr .way small{font-size:14px;color:var(--muted)}' +
+    '.shr .site{margin:4px 0 12px}.shr .site label{display:block;font-size:14px;font-weight:800;margin:0 0 4px}.shr .site input{display:block;width:100%;border:2px solid var(--rule);border-radius:8px;background:var(--field);color:var(--ink);padding:8px 11px;outline:none}.shr .site input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--focus)}' +
+    '.shr .site p{font-size:14px;color:var(--muted);margin:8px 0 0}.shr .dl{border:0;background:none;padding:0;color:var(--accent);font-weight:800;cursor:pointer;text-decoration:underline}' +
+    '.shr .wa{background:#e2f7cb;color:#111b21;border-radius:10px 10px 2px 10px;padding:10px 14px;margin:14px 0 10px;font-size:15px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}.shr .wa u{color:#027eb5}' +
+    ':root[data-theme=dark] .shr .wa{background:#144d37;color:#e9edef}:root[data-theme=dark] .shr .wa u{color:#6cc7f0}' +
+    '.shr .st{font-size:14px;color:var(--muted);margin:0 0 16px}.shr .st.warn{color:var(--no);background:var(--no-soft);border-radius:8px;padding:9px 12px}.shr .st b{font-weight:800}' +
+    '.shr .gos{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.shr .gos .btn:disabled{opacity:.45;cursor:not-allowed}.shr .gos .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--rule);box-shadow:none}.shr .gos .btn.ghost:hover:not(:disabled){border-color:var(--accent)}.shr .ok{color:var(--ok);font-weight:800;font-size:14.5px}';
+  var dlg = null, cur = null, inside = '', seq = 0, busy = false;
+  function q(s) { return dlg.querySelector(s); }
+  function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function site() {                           // the folder where the teacher uploads homework, always ending in "/"
+    var s = q('#shr-site').value.trim(); if (!s) return '';
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    s = s.replace(/[?#].*$/, '').replace(/\/[^\/]*\.html?$/i, '/');
+    if (!/^https?:\/\/[^\/\s]+\.[^\/\s]+/i.test(s) || /\s/.test(s)) return '';
+    return s.replace(/\/*$/, '/');
+  }
+  function way() { return q('[name=shr-way]:checked').value; }
+  function link() { return way() === 'site' ? (site() ? site() + encodeURIComponent(cur.file) : '') : inside; }
+  function message(l) {
+    var o = cur.o, es = o.lang === 'es', who = plain(o.teacher);
+    return '📝 *' + heading(o) + '*\n' + (who ? (es ? 'De ' : 'From ') + who + '\n' : '') + '\n' + (es ? 'Abrila acá:' : 'Open it here:') + '\n' + l;
+  }
+  function localFiles(text) {
+    var out = [], re = /^\s*\[(?:play|img)\s+([^\s\]]+)/gim, m;
+    while ((m = re.exec(text))) if (!/^(https?:|data:)/i.test(m[1]) && out.indexOf(m[1]) < 0) out.push(m[1]);
+    return out;
+  }
+  function draw() {
+    var s = way() === 'site', l = link(), st = q('.st'), warn = '', files = localFiles(cur.o.text), n = l.length.toLocaleString('en');
+    q('.site').hidden = !s; q('.ok').textContent = '';
+    if (s) {
+      q('.fn').textContent = cur.file;
+      if (!l) st.textContent = q('#shr-site').value.trim() ? 'This doesn’t look like a web address.' : 'Type the address of your folder. The page remembers it.';
+      else if (files.length) st.textContent = 'Upload these files to the same folder too: ' + files.join(', ') + '.';
+      else st.textContent = 'The link works once the file is in that folder.';
+    } else if (!can()) warn = 'This browser is too old to make these links. Update it, or put the homework on your site.';
+    else if (busy) st.textContent = 'Making the link…';
+    else if (!l) warn = 'The link couldn’t be made. Close this box and try again.';
+    else if (files.length) warn = 'This homework uses files that won’t load from this link: ' + files.join(', ') + '. Put the homework and the files on your site instead.';
+    else if (l.length > LONG) warn = 'This link has ' + n + ' characters. It fills the chat, and WhatsApp may not let students tap it. Try it on yourself first, or put the homework on your site for a short link.';
+    else st.textContent = 'This link has ' + n + ' characters. The whole homework is inside it.';
+    if (warn) st.textContent = warn;
+    st.classList.toggle('warn', !!warn);
+    var shown = l.length > 90 ? l.slice(0, 84) + '…' : l;
+    q('.wa').innerHTML = esc(message('@@')).replace(/\*([^*]+)\*/, '<b>$1</b>').replace('@@', function () { return l ? '<u>' + esc(shown) + '</u>' : '…'; });
+    q('.c-wa').disabled = q('.c-l').disabled = !l;
+  }
+  function copy(t, what) {
+    function done() {
+      q('.ok').textContent = what;
+      if (way() === 'in' && cur.copied) cur.copied();
+    }
+    function byHand() {
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; dlg.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove();
+      if (ok) done(); else q('.ok').textContent = 'The browser didn’t allow copying.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, byHand); else byHand();
+  }
+  function build() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    dlg = document.createElement('dialog'); dlg.className = 'shr'; dlg.setAttribute('aria-labelledby', 'shr-t');
+    dlg.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h2 id="shr-t">Share a link</h2>' +
+      '<label class="way"><input type="radio" name="shr-way" value="in" checked><span><b>The homework inside the link</b><small>Nothing to upload. Best for short homework.</small></span></label>' +
+      '<label class="way"><input type="radio" name="shr-way" value="site"><span><b>The homework on your site</b><small>A short link. Best for long homework, and for your own audio and pictures.</small></span></label>' +
+      '<div class="site" hidden><label for="shr-site">The folder where you upload homework</label><input type="text" id="shr-site" inputmode="url" placeholder="https://yourname.neocities.org/homework/" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<p>Upload <b class="fn"></b> there. <button type="button" class="dl">Download the file</button></p></div>' +
+      '<div class="wa" aria-label="WhatsApp message"></div><p class="st" aria-live="polite"></p>' +
+      '<div class="gos"><button type="button" class="btn c-wa">Copy for WhatsApp</button><button type="button" class="btn ghost c-l">Copy link</button><span class="ok" aria-live="polite"></span></div>';
+    document.body.appendChild(dlg);
+    q('#shr-site').value = get('hr-site');
+    if (get('hr-way') === 'site') q('[value=site]').checked = true;
+    dlg.addEventListener('change', function (e) { if (e.target.name === 'shr-way') { set('hr-way', way()); draw(); if (way() === 'site' && !site()) q('#shr-site').focus(); } });
+    q('#shr-site').addEventListener('input', function () { set('hr-site', this.value.trim()); draw(); });
+    q('.x').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('mousedown', function (e) { if (e.target === dlg) { var r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
+    q('.c-l').addEventListener('click', function () { copy(link(), 'Link copied.'); });
+    q('.c-wa').addEventListener('click', function () { copy(message(link()), 'Copied. Paste it into the chat.'); });
+    q('.dl').addEventListener('click', function () { cur.download(); });
+  }
+  // x: { o: the homework, file: its file name, download: makes the file, copied: called when a link with the homework inside is copied }
+  function open(x) {
+    if (!dlg) build();
+    cur = x; inside = ''; busy = can(); var me = ++seq;
+    draw(); dlg.showModal();
+    if (busy) pack(x.o).then(function (s) { if (me === seq) { inside = ONLINE + '#' + s; busy = false; draw(); } }, function () { if (me === seq) { busy = false; draw(); } });
+  }
+  return { head: head, pack: pack, unpack: unpack, open: open };
+})();
+</script>
 <script>
 (function () {
   'use strict';
@@ -2749,18 +2912,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     { id: 'neon-cyan', name: 'Cyan', desc: 'Fresh', font: "'Inter', system-ui, sans-serif", fw: 900, c: ['#3dd9f0', '#0b0b0b', '#0b0b0b'], group: 'Neon' },
     { id: 'neon-pink', name: 'Pink', desc: 'Loud', font: "'Inter', system-ui, sans-serif", fw: 900, c: ['#ff4f9a', '#0b0b0b', '#0b0b0b'], group: 'Neon' }
   ];
-  var FONTS = {
-    editorial: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;600;700&display=swap',
-    concrete: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap',
-    academic: 'https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap',
-    notebook: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap',
-    future: 'https://fonts.googleapis.com/css2?family=Orbitron:wght@500..900&family=Chakra+Petch:wght@500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap',
-    cartoon: 'https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&display=swap',
-    'modern-soft': 'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap',
-    'modern-grid': 'https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap',
-    'modern-pastel': 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap',
-    neon: 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..700&display=swap'
-  };
+  var FONTS = JSON.parse($('hw-fonts').textContent);
   FONTS['neon-amber'] = FONTS['neon-cyan'] = FONTS['neon-pink'] = FONTS.neon;
   function looksHtml(name) {
     function card(x) { return '<label class="look"><input type="radio" name="' + name + '" value="' + x.id + '"' + (x.id === 'academic' ? ' checked' : '') + '><span class="sw" style="background:' + x.c[0] + '">' +
@@ -2855,7 +3007,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
       if (count && timed < count) line += ' (' + (count - timed) + ' without a time)';
     }
     $('total').textContent = line; $('total').classList.toggle('none', !count && !writing);
-    $('make').disabled = $('preview').disabled = $('edit').disabled = !count && !writing;
+    $('make').disabled = $('share').disabled = $('preview').disabled = $('edit').disabled = !count && !writing;
     $('go-note').textContent = count || writing ? line : '';
     var fl = Object.keys(files), box = [];
     if (fl.length) box.push('<p><b>Files this homework uses:</b> ' + fl.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') +
@@ -3190,12 +3342,12 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   }
   function homeworkHtml(o) {
     var look = FONTS[o.look] ? o.look : 'academic', title = o.title;
-    var data = { title: title, teacher: teacherName(), key: o.key, show: o.show, name: o.name, date: o.date, text: o.text, lang: o.lang };
+    var data = { title: title, teacher: o.teacher != null ? o.teacher : teacherName(), key: o.key, show: o.show, name: o.name, date: o.date, text: o.text, lang: o.lang };
     var json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     var S = 'script';
     return '<!doctype html>\n<html lang="' + (o.lang === 'es' ? 'es' : 'en') + '" data-theme="light" data-style="' + look + '">\n<head>\n<meta charset="utf-8">\n' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="generator" content="HomeworkRender 0.1">\n' +
-      '<title>' + esc(title.replace(/[*`]/g, '')) + '</title>\n' +
+      '<title>' + esc(title.replace(/[*`]/g, '')) + '</title>\n' + HRShare.head(data) +
       '<link rel="icon" type="image/svg+xml" href="' + document.querySelector('link[rel=icon]').getAttribute('href').replace(/"/g, '%22') + '">\n' +
       '<' + S + '>(function(){var t;try{t=localStorage.getItem("hw-theme")}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark");document.documentElement.classList.add("js")})();</' + S + '>\n' +
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
@@ -3252,7 +3404,24 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     w = window.open('editor.html', '_blank');
     if (!w) { window.removeEventListener('message', onMsg); $(note).textContent = 'The browser blocked the new tab. Allow pop-ups for this page and try again.'; }
   }
+  function share(o) {
+    o.teacher = teacherName();
+    HRShare.open({ o: o, file: fileName(o), download: function () { download(o); } });
+  }
+  // The editor opens a homework link by asking this page, in a hidden frame, for the homework file.
+  if (window.parent !== window) {
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (e.source !== window.parent || !d || d.type !== 'hr-build' || !d.hw || typeof d.hw.text !== 'string') return;
+      if (location.protocol !== 'file:' && e.origin !== location.origin) return;
+      var h = d.hw, o = { look: Object.prototype.hasOwnProperty.call(FONTS, h.style) ? h.style : 'academic', title: String(h.title || 'Homework'), teacher: String(h.teacher || ''),
+        key: !!h.key, show: !!h.show, name: !!h.name, date: !!h.date, text: h.text, lang: h.lang === 'es' ? 'es' : 'en' };
+      e.source.postMessage({ type: 'hr-built', html: homeworkHtml(o), name: fileName(o) }, location.protocol === 'file:' ? '*' : location.origin);
+    });
+    window.parent.postMessage({ type: 'hr-maker-ready' }, '*');
+  }
   $('make').addEventListener('click', function () { download(lessonOpts()); });
+  $('share').addEventListener('click', function () { share(lessonOpts()); });
   $('preview').addEventListener('click', function () { preview(lessonOpts()); });
   $('edit').addEventListener('click', function () { toEditor(lessonOpts(), 'go-note'); });
 
@@ -3641,7 +3810,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
     return false;
   }
   function aiButtons() {
-    $('a-make').disabled = $('a-preview').disabled = $('a-edit').disabled = !AI;
+    $('a-make').disabled = $('a-share').disabled = $('a-preview').disabled = $('a-edit').disabled = !AI;
     $('a-go-note').textContent = AI ? '' : 'Paste and read the AI’s answer first.';
   }
   function aiOpts() {
@@ -3652,6 +3821,7 @@ details.fold > summary{cursor:pointer;font-family:var(--font);font-size:22px;fon
   $('a-read').addEventListener('click', readAnswer);
   $('a-json').addEventListener('paste', function () { setTimeout(readAnswer, 0); });
   $('a-make').addEventListener('click', function () { if (aiReady()) download(aiOpts()); });
+  $('a-share').addEventListener('click', function () { if (aiReady()) share(aiOpts()); });
   $('a-preview').addEventListener('click', function () { if (aiReady()) preview(aiOpts()); });
   $('a-edit').addEventListener('click', function () { if (aiReady()) toEditor(aiOpts(), 'a-go-note'); });
 
