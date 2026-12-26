@@ -105,7 +105,15 @@ body.over .drop{background:var(--accent-soft)}
 .checks label{display:flex;align-items:center;gap:7px;cursor:pointer}
 .checks input{width:17px;height:17px;accent-color:var(--accent)}
 .looks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-@media (max-width:760px){.looks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lgs{grid-column:1/-1;display:grid;grid-template-columns:3fr 4fr;gap:8px 18px}
+.lgs .sw{justify-content:center}
+.lgs .sw i{display:none}
+.lgs p{margin:4px 0 6px;font-size:13px;font-weight:800}
+.looks.modern{grid-template-columns:repeat(3,minmax(0,1fr))}
+.looks.neon{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lgn{grid-column:1/-1;margin:2px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.looks{grid-template-columns:repeat(3,minmax(0,1fr))}.lgs{grid-template-columns:1fr}}
+@media (max-width:420px){.looks.neon{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .look{position:relative;display:block;border:2px solid var(--rule);border-radius:8px;background:var(--field);cursor:pointer;overflow:hidden}
 .look input{position:absolute;opacity:0;pointer-events:none}
 .look .sw{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 10px;border-bottom:1px solid var(--rule)}
@@ -707,7 +715,14 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     { id: 'academic', name: 'Academic', desc: 'Exam paper, serious serif', font: "'Crimson Pro', Georgia, serif", fw: 600, c: ['#fdfcf9', '#1b1b1f', '#2a3550'] },
     { id: 'notebook', name: 'Notebook', desc: 'Playful, ruled paper', font: "'Fraunces', Georgia, serif", fw: 900, c: ['#fdfdfb', '#1b2a4a', '#d62f2f'] },
     { id: 'future', name: 'Future', desc: 'Sci-fi, neon sans', font: "'Orbitron', system-ui, sans-serif", fw: 800, c: ['#060a16', '#22e3ff', '#ff3df2'] },
-    { id: 'cartoon', name: 'Cartoon', desc: 'Comic book, bold', font: "'Luckiest Guy', system-ui, sans-serif", fw: 400, c: ['#ffd23f', '#1a1a1a', '#ff3d7f'] }
+    { id: 'cartoon', name: 'Cartoon', desc: 'Comic book, bold', font: "'Luckiest Guy', system-ui, sans-serif", fw: 400, c: ['#ffd23f', '#1a1a1a', '#ff3d7f'] },
+    { id: 'modern-soft', name: 'Soft', desc: 'White cards, one blue', font: "'Figtree', system-ui, sans-serif", fw: 700, c: ['#ffffff', '#0a59e8', '#0a59e8'], group: 'Modern' },
+    { id: 'modern-grid', name: 'Grid', desc: 'Thin lines, lots of white', font: "'Instrument Sans', system-ui, sans-serif", fw: 400, c: ['#ffffff', '#14191b', '#00606e'], group: 'Modern' },
+    { id: 'modern-pastel', name: 'Pastel', desc: 'A colour for each exercise', font: "'Bricolage Grotesque', system-ui, sans-serif", fw: 800, c: ['#cbe2ff', '#1a1a1f', '#ffe58f'], group: 'Modern' },
+    { id: 'neon', name: 'Yellow', desc: 'Highlighter', font: "'Inter', system-ui, sans-serif", fw: 900, c: ['#e3f90c', '#0b0b0b', '#0b0b0b'], group: 'Neon' },
+    { id: 'neon-amber', name: 'Amber', desc: 'Warm', font: "'Inter', system-ui, sans-serif", fw: 900, c: ['#ffc72c', '#0b0b0b', '#0b0b0b'], group: 'Neon' },
+    { id: 'neon-cyan', name: 'Cyan', desc: 'Fresh', font: "'Inter', system-ui, sans-serif", fw: 900, c: ['#3dd9f0', '#0b0b0b', '#0b0b0b'], group: 'Neon' },
+    { id: 'neon-pink', name: 'Pink', desc: 'Loud', font: "'Inter', system-ui, sans-serif", fw: 900, c: ['#ff4f9a', '#0b0b0b', '#0b0b0b'], group: 'Neon' }
   ];
   var FONTS = {
     editorial: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;600;700&display=swap',
@@ -715,13 +730,25 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
     academic: 'https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap',
     notebook: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap',
     future: 'https://fonts.googleapis.com/css2?family=Orbitron:wght@500..900&family=Chakra+Petch:wght@500;600;700&family=Exo+2:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap',
-    cartoon: 'https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&display=swap'
+    cartoon: 'https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&display=swap',
+    'modern-soft': 'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap',
+    'modern-grid': 'https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap',
+    'modern-pastel': 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap',
+    neon: 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..700&display=swap'
   };
-  function looksHtml(cur) { return LOOKS.map(function (x) {
-    return '<label class="look" title="' + x.desc + '"><input type="radio" name="m-look" data-m="look" value="' + x.id + '"' + (x.id === cur ? ' checked' : '') + '><span class="sw" style="background:' + x.c[0] + '">' +
-      '<b style="font-family:' + esc(x.font) + ';font-weight:' + x.fw + ';color:' + x.c[1] + '">Aa</b><i style="background:' + x.c[2] + '"></i></span><span class="nm">' + x.name + '</span></label>';
-  }).join(''); }
-  (function () { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Crimson+Pro:wght@600&family=Orbitron:wght@800&family=Luckiest+Guy&display=swap'; document.head.appendChild(l); })();
+  FONTS['neon-amber'] = FONTS['neon-cyan'] = FONTS['neon-pink'] = FONTS.neon;
+  // A homework file carries its own styles: one made before a look existed can't use it.
+  function hasLook(x) { return new RegExp('data-style\\^?=' + x.id + '\\]').test(SRC); }
+  function looksHtml(cur) {
+    function card(x) { return '<label class="look" title="' + x.desc + '"><input type="radio" name="m-look" data-m="look" value="' + x.id + '"' + (x.id === cur ? ' checked' : '') + '><span class="sw" style="background:' + x.c[0] + '">' +
+      '<b style="font-family:' + esc(x.font) + ';font-weight:' + x.fw + ';color:' + x.c[1] + '">Aa</b><i style="background:' + x.c[2] + '"></i></span><span class="nm">' + x.name + '</span></label>'; }
+    var all = LOOKS.filter(function (x) { return x.id === cur || hasLook(x); });
+    function cards(g) { return all.filter(function (x) { return x.group === g; }).map(card).join(''); }
+    var more = ['Modern', 'Neon'].map(function (g) { var c = cards(g); return c && '<div><p>' + g + '</p><div class="looks ' + g.toLowerCase() + '">' + c + '</div></div>'; }).join('');
+    return cards() + (more ? '<div class="lgs">' + more + '</div>' : '') +
+      (all.length < LOOKS.length ? '<p class="lgn">This homework was made before the newest looks. To use them, make it again in HomeworkRender.</p>' : '');
+  }
+  (function () { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Crimson+Pro:wght@600&family=Orbitron:wght@800&family=Luckiest+Guy&family=Figtree:wght@700&family=Instrument+Sans:wght@400&family=Bricolage+Grotesque:wght@800&family=Inter:wght@900&display=swap'; document.head.appendChild(l); })();
   function lookOf(src) { var m = src.match(/<html[^>]*\sdata-style="([\w-]+)"/); return m && FONTS[m[1]] ? m[1] : 'academic'; }
 
   /* ================= state ================= */

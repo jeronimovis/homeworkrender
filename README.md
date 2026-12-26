@@ -105,11 +105,15 @@ From a LessonRender lesson, the homework reuses the class exercises, including t
 
 Every new gap is one word taken from the lesson's own sentences, so the answer key is always right. Each word bank has two extra words.
 
-## Six looks
+## Thirteen looks
 
 | Academic | Editorial | Concrete | Notebook | Future | Cartoon |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | Exam paper, serious serif | Magazine, warm paper | Modern, bold | Playful, ruled paper | Sci-fi, neon sans | Comic book, bold |
+
+| Modern Soft | Modern Grid | Modern Pastel | Neon |
+|:---:|:---:|:---:|:---:|
+| White cards, one blue | Thin lines, lots of white | A colour for each exercise | Highlighter colours: Yellow, Amber, Cyan or Pink |
 
 Each look has a light and a dark theme. Printed copies leave out the colours and keep the layout compact.
 
