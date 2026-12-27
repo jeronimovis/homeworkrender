@@ -247,7 +247,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
 /* toast */
 .credit{font-size:12px;color:var(--hd-muted);text-align:center;margin:0 0 28px;opacity:.85}
 
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);border-radius:10px;padding:10px 16px;font-size:15px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);display:flex;gap:14px;align-items:center}
+#toast{position:fixed;left:50%;bottom:22px;width:max-content;max-width:min(560px,calc(100vw - 24px));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);border-radius:10px;padding:10px 16px;font-size:15px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);display:flex;gap:14px;align-items:center}
 #toast button{border:0;background:none;color:var(--accent-soft);font-weight:800;cursor:pointer;text-decoration:underline}
 </style>
 </head>
@@ -263,7 +263,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
   <button type="button" class="tb" id="b-issues" title="Go to the next problem" aria-label="Problems" hidden><svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg><span class="badge" id="badge">0</span></button>
   <span class="sep"></span>
   <button type="button" class="tb" id="b-pv" title="Show or hide the preview" disabled><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16"/></svg><span class="l">Preview</span></button>
-  <button type="button" class="tb" id="b-share" title="Copy a link, or a message for WhatsApp" disabled><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="l">Share a link</span></button>
+  <button type="button" class="tb" id="b-share" title="Copies a link that opens the homework on any phone or computer" disabled><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="l">Copy link</span></button>
   <button type="button" class="tb primary" id="b-save" title="Download the homework file (Ctrl+S)" disabled><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span class="l">Save</span></button>
   <a class="tb" href="reference.html#edit" title="How the editor works">Help</a>
   <button type="button" class="tb" id="b-theme" title="Switch between light and dark" aria-label="Switch between light and dark"><svg class="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -287,7 +287,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
 <p class="credit">By Jerónimo Visñovezky</p>
 <div id="addmenu" class="pop" hidden></div>
 <dialog id="odlg" aria-label="Open a homework"><button type="button" class="x" aria-label="Close">✕</button><p style="margin-top:2px"><button type="button" class="btn" id="choose2">Choose a homework file</button></p><p class="orl"><span>or</span></p><form class="lkf"><label class="sr" for="lk2">Homework link</label><input type="text" id="lk2" placeholder="Paste a link or a WhatsApp message" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit" class="btn">Open link</button></form><p class="err" id="err2" hidden></p></dialog>
-<div id="toast" hidden></div>
+<div id="toast" role="status" hidden></div>
 <input type="file" id="fi" accept=".html,.htm,text/html" hidden>
 
 <script id="hr-share">
@@ -296,7 +296,7 @@ window.HRShare = (function () {
   'use strict';
   var HOME = 'https://jeronimovis.github.io/homeworkrender/';
   var BASE = location.protocol === 'https:' ? new URL('.', location.href).href : HOME;     // from a file on the computer, links use the public page
-  var ONLINE = BASE + 'online/', LONG = 1500;
+  var ONLINE = BASE + 'online/', LONG = 6000;
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function plain(s) { return String(s || '').replace(/[*`]/g, '').replace(/\s+/g, ' ').trim(); }
   function heading(o) {                       // "Homework: Life experiences"
@@ -373,75 +373,44 @@ window.HRShare = (function () {
       return hw;
     });
   }
-  function can() { return typeof CompressionStream !== 'undefined'; }
 
-  /* ---------- the box ---------- */
-  var css = '.shr{width:560px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;border:0;border-left:8px solid var(--c2);border-radius:12px;background:var(--paper);color:var(--ink);padding:24px 26px 22px;box-shadow:0 24px 60px -12px rgba(0,0,0,.6);font-family:var(--font);font-size:16px;line-height:1.5}' +
-    '.shr::backdrop{background:rgba(10,18,32,.6)}.shr h2{font-family:var(--head);font-weight:600;font-size:26px;letter-spacing:-.02em;line-height:1.2;margin:0 40px 14px 0;color:var(--ink);text-transform:none}' +
-    '.shr .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border:0;border-radius:8px;background:var(--slab);cursor:pointer;font-size:15px}' +
-    '.shr .wa{background:#e2f7cb;color:#111b21;border-radius:10px 10px 2px 10px;padding:10px 14px;margin:14px 0 10px;font-size:15px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}.shr .wa u{color:#027eb5}' +
-    ':root[data-theme=dark] .shr .wa{background:#144d37;color:#e9edef}:root[data-theme=dark] .shr .wa u{color:#6cc7f0}' +
-    '.shr .st{font-size:14px;color:var(--muted);margin:0 0 16px}.shr .st.warn{color:var(--no);background:var(--no-soft);border-radius:8px;padding:9px 12px}.shr .tr-out{font-size:14px;color:var(--muted);margin:0 0 6px}' +
-    '.shr .gos{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.shr .gos .btn:disabled{opacity:.45;cursor:not-allowed}.shr .gos .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--rule);box-shadow:none}.shr .gos .btn.ghost:hover:not(:disabled){border-color:var(--accent)}.shr .ok{color:var(--ok);font-weight:800;font-size:14.5px}';
-  var dlg = null, cur = null, inside = '', seq = 0, busy = false;
-  function q(s) { return dlg.querySelector(s); }
-  function message(l) {
-    var o = cur.o, es = o.lang === 'es', who = plain(o.teacher);
-    return '📝 *' + heading(o) + '*\n' + (who ? (es ? 'De ' : 'From ') + who + '\n' : '') + '\n' + (es ? 'Abrila acá:' : 'Open it here:') + '\n' + l;
-  }
+  /* ---------- copying the link ---------- */
   function localFiles(text) {
     var out = [], re = /^\s*\[(?:play|img)\s+([^\s\]]+)/gim, m;
     while ((m = re.exec(text))) if (!/^(https?:|data:)/i.test(m[1]) && out.indexOf(m[1]) < 0) out.push(m[1]);
     return out;
   }
-  function draw() {
-    var l = inside, st = q('.st'), warn = '', files = localFiles(cur.o.text), n = l.length.toLocaleString('en');
-    q('.ok').textContent = '';
-    q('.tr-out').hidden = !cur.cut;
-    if (!can()) warn = 'This browser is too old to make these links. Update it and try again.';
-    else if (busy) st.textContent = 'Making the link…';
-    else if (!l) warn = 'The link couldn’t be made. Close this box and try again.';
-    else if (files.length) warn = 'These files won’t load from this link: ' + files.join(', ') + '.';
-    else if (l.length > LONG) warn = 'This link is very long (' + n + ' characters), and WhatsApp may not let students tap it. ' + cur.fewer + ' and try again.';
-    else st.textContent = 'This link has ' + n + ' characters. The homework is inside it.';
-    if (warn) st.textContent = warn;
-    st.classList.toggle('warn', !!warn);
-    var shown = l.length > 90 ? l.slice(0, 84) + '…' : l;
-    q('.wa').innerHTML = esc(message('@@')).replace(/\*([^*]+)\*/, '<b>$1</b>').replace('@@', function () { return l ? '<u>' + esc(shown) + '</u>' : '…'; });
-    q('.c-wa').disabled = q('.c-l').disabled = !l;
-  }
-  function copy(t, what) {
-    function done() {
-      q('.ok').textContent = what;
-      if (cur.copied && !cur.cut) cur.copied();
-    }
-    function byHand() {
-      var ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; dlg.appendChild(ta); ta.select();
+  // Copies text that is still being made. Safari only allows copying during the click, so it gets a promise.
+  function toClipboard(made) {
+    function byHand(t) {
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(ta); ta.select();
       var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove();
-      if (ok) done(); else q('.ok').textContent = 'The browser didn’t allow copying.';
+      if (!ok) throw new Error('not copied');
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, byHand); else byHand();
+    function plainly() {
+      return made.then(function (t) {
+        return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).catch(function () { byHand(t); }) : byHand(t);
+      });
+    }
+    if (!navigator.clipboard || !navigator.clipboard.write || typeof ClipboardItem === 'undefined') return plainly();
+    try {
+      return navigator.clipboard.write([new ClipboardItem({ 'text/plain': made.then(function (t) { return new Blob([t], { type: 'text/plain' }); }) })]).catch(plainly);
+    } catch (e) { return plainly(); }
   }
-  function build() {
-    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    dlg = document.createElement('dialog'); dlg.className = 'shr'; dlg.setAttribute('aria-labelledby', 'shr-t');
-    dlg.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h2 id="shr-t">Share a link</h2>' +
-      '<div class="wa" aria-label="WhatsApp message"></div><p class="tr-out" hidden>To keep the link short, the transcripts are left out. The downloaded file has them.</p><p class="st" aria-live="polite"></p>' +
-      '<div class="gos"><button type="button" class="btn c-wa">Copy for WhatsApp</button><button type="button" class="btn ghost c-l">Copy link</button><span class="ok" aria-live="polite"></span></div>';
-    document.body.appendChild(dlg);
-    q('.x').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('mousedown', function (e) { if (e.target === dlg) { var r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
-    q('.c-l').addEventListener('click', function () { copy(inside, 'Link copied.'); });
-    q('.c-wa').addEventListener('click', function () { copy(message(inside), 'Copied. Paste it into the chat.'); });
+  // o: the homework, fewer: what to do when the link is too long. Gives { ok: was it copied, whole: with nothing left out, text, warn }.
+  function copy(o, fewer) {
+    if (typeof CompressionStream === 'undefined') return Promise.resolve({ ok: false, text: '', warn: 'Nothing was copied. This browser is too old to make links. Update it and try again.' });
+    var made = pack(o).then(function (s) { return ONLINE + '#' + s; }), copied = toClipboard(made);
+    return made.then(function (l) {
+      return copied.then(function () {
+        var whole = trim(o.text) === o.text, files = localFiles(o.text), warn = [];
+        if (files.length) warn.push('These files won’t load from the link: ' + files.join(', ') + '.');
+        if (l.length > LONG) warn.push('This link is very long (' + l.length.toLocaleString('en') + ' characters), and some chats may cut it. ' + fewer + ' and copy it again.');
+        return { ok: true, whole: whole, text: 'Link copied. Send it in its own message, with no other text.' + (whole ? '' : ' The transcripts are left out.'), warn: warn.join(' ') };
+      }, function () { return { ok: false, text: '', warn: 'Nothing was copied, because the browser didn’t allow it. Try again, or try another browser.' }; });
+    }, function () { return { ok: false, text: '', warn: 'Nothing was copied, because the link couldn’t be made. Try again.' }; });
   }
-  // x: { o: the homework, fewer: what to do when the link is too long, copied: called when a link with the complete homework is copied }
-  function open(x) {
-    if (!dlg) build();
-    cur = x; cur.cut = trim(x.o.text) !== x.o.text; inside = ''; busy = can(); var me = ++seq;
-    draw(); dlg.showModal();
-    if (busy) pack(x.o).then(function (s) { if (me === seq) { inside = ONLINE + '#' + s; busy = false; draw(); } }, function () { if (me === seq) { busy = false; draw(); } });
-  }
-  return { head: head, pack: pack, unpack: unpack, open: open };
+  return { head: head, pack: pack, unpack: unpack, copy: copy };
 })();
 </script>
 <script>
@@ -1042,10 +1011,14 @@ window.HRShare = (function () {
     var top = out.slice(0, e).replace(/<meta (?:name="(?:robots|description)"|property="og:[^"]*")[^>]*>\n?/g, '');
     return top.replace(/<\/title>\n?/, function () { return '</title>\n' + HRShare.head(current()); }) + out.slice(e);
   }
-  function share() {
+  function copyLink() {
     if (!doc) return;
     if (openTok) closeEditor();
-    HRShare.open({ o: current(), fewer: 'Delete an exercise', copied: function () { savedState = state(); updateBar(); } });
+    var now = state();
+    HRShare.copy(current(), 'Delete an exercise').then(function (r) {
+      if (r.ok && r.whole) { savedState = now; updateBar(); }     // without the transcripts, the homework still has to be saved
+      toast((r.text + ' ' + r.warn).trim(), false, r.warn ? 12000 : 7000);
+    });
   }
   function save() {
     if (!doc) return;
@@ -1416,7 +1389,7 @@ window.HRShare = (function () {
     var t = e.clipboardData ? e.clipboardData.getData('text') : '';
     if (/\/online\/#\S{40,}/.test(t)) { e.preventDefault(); openLink(t); }
   });
-  $('#b-share').addEventListener('click', share);
+  $('#b-share').addEventListener('click', copyLink);
   $('#choose').addEventListener('click', function () { $('#fi').click(); });
   $('#fi').addEventListener('change', function () { if (this.files && this.files[0]) { if ($('#odlg').open) $('#odlg').close(); openFile(this.files[0]); } this.value = ''; });
   $('#b-save').addEventListener('click', save);

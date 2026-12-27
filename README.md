@@ -70,9 +70,10 @@ Each part of the homework is a card you can change with a small form or as Markd
 
 ## Send a link
 
-**Share a link**, in the tool and in the editor, copies a link or a message ready for WhatsApp. The homework travels inside the link, so there's nothing to upload.
+**Copy link**, in the tool and in the editor, copies a link that opens the homework on any phone or computer. The homework travels inside the link, so there's nothing to upload.
 
-- **Long links** may not work on WhatsApp. The page tells you when a link is too long, so you can choose fewer exercises.
+- **Send it in its own message**, with no other text. WhatsApp hides the end of a long message behind "Read more", and the link doesn't work until the student taps it.
+- **Very long links** may be cut by some chats. The page tells you, so you can choose fewer exercises.
 - **Transcripts** are left out of the link to keep it short, unless students need them to do the exercise. The file you download always has them all.
 
 Homework pages have a preview card for WhatsApp and ask search engines not to list them.
