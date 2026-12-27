@@ -2546,9 +2546,44 @@ window.HRShare = (function () {
   }
 
   /* ---------- a homework as the last part of a link, and back ---------- */
+  // Links leave out the transcripts, and the sentences in the instructions that send students to them ("Read the transcript only when
+  // you have finished"). A transcript stays when it's the only source (no clip above it in the exercise) or when the exercise needs it to be done.
+  var TR = /\btranscri(?:pts?\b|pci[oó]n)/i;
+  function extra(s) {                         // a sentence about the transcript that isn't part of the task
+    return /^(?:(?:then|only|now|finally|afterwards),?\s+)?(?:read|check|open|look at|use|see|don[’']t|do not|you can|when|after|once)\b/i.test(s) &&
+      /\b(?:when|after|once|until|only|finish(?:ed)?|check your answers|do not|don[’']t)\b/i.test(s) &&
+      !/\b(?:underline|find|circle|highlight|complete|write|note|match|choose|fill|discuss|explain|identify|list)\b/i.test(s);
+  }
+  function sentences(t) { return t.match(/[^.!?]+(?:[.!?]+["”’)*]*|$)\s*/g) || [t]; }
+  function trim(text) {
+    return String(text).split(/\n(?=##? )/).map(function (ex) {
+      var L = ex.split('\n'), keep = [], clip = false, cut = false, need = false;
+      for (var i = 0; i < L.length; i++) {
+        var t = L[i].trim();
+        if (/^\[play\s/i.test(t)) clip = true;
+        if (!/^\[transcript\b[^\]]*\]/i.test(t)) {
+          if (TR.test(t) && !/^\[play\s/i.test(t)) need = need || t.charAt(0) !== '>' || sentences(t.slice(1).trim()).some(function (s) { return TR.test(s) && !extra(s.trim()); });
+          keep.push(L[i]); continue;
+        }
+        var j = i;                            // the end of the block, found as the homework page finds it
+        if (!/\[\/transcript\]\s*$/i.test(t)) {
+          j = i + 1; while (j < L.length && !/^\[\/transcript\]$/i.test(L[j].trim())) j++;
+          if (j >= L.length) { j = i + 1; while (j < L.length && L[j].trim()) j++; j--; }
+        }
+        if (clip) cut = true; else keep = keep.concat(L.slice(i, j + 1));
+        i = j;
+      }
+      if (!cut || need) return ex;
+      return keep.map(function (l) {
+        if (l.trim().charAt(0) !== '>' || !TR.test(l)) return l;
+        var left = sentences(l.trim().slice(1).trim()).filter(function (s) { return !TR.test(s); }).join('').trim();
+        return left ? '> ' + left : null;
+      }).filter(function (l) { return l !== null; }).join('\n').replace(/\n{3,}/g, '\n\n');
+    }).join('\n');
+  }
   function through(bytes, stream) { return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
   function pack(o) {
-    var hw = { title: o.title, teacher: o.teacher || undefined, key: o.key || undefined, show: o.show || undefined, name: o.name || undefined, date: o.date || undefined, lang: o.lang === 'es' ? 'es' : 'en', style: o.look, text: o.text };
+    var hw = { title: o.title, teacher: o.teacher || undefined, key: o.key || undefined, show: o.show || undefined, name: o.name || undefined, date: o.date || undefined, lang: o.lang === 'es' ? 'es' : 'en', style: o.look, text: trim(o.text) };
     var json = JSON.stringify(hw);
     function go(n) {
       return through(new TextEncoder().encode(json), new CompressionStream('deflate-raw')).then(function (b) {
@@ -2576,27 +2611,12 @@ window.HRShare = (function () {
   var css = '.shr{width:560px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;border:0;border-left:8px solid var(--c2);border-radius:12px;background:var(--paper);color:var(--ink);padding:24px 26px 22px;box-shadow:0 24px 60px -12px rgba(0,0,0,.6);font-family:var(--font);font-size:16px;line-height:1.5}' +
     '.shr::backdrop{background:rgba(10,18,32,.6)}.shr h2{font-family:var(--head);font-weight:600;font-size:26px;letter-spacing:-.02em;line-height:1.2;margin:0 40px 14px 0;color:var(--ink);text-transform:none}' +
     '.shr .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border:0;border-radius:8px;background:var(--slab);cursor:pointer;font-size:15px}' +
-    '.shr .way{display:flex;gap:11px;align-items:flex-start;border:2px solid var(--rule);border-radius:9px;padding:11px 14px;margin:0 0 8px;cursor:pointer}.shr .way:has(input:checked){border-color:var(--accent)}' +
-    '.shr .way input{width:17px;height:17px;margin:4px 0 0;accent-color:var(--accent);flex:none}.shr .way b{display:block}.shr .way small{font-size:14px;color:var(--muted)}' +
-    '.shr .site{margin:4px 0 12px}.shr .site label{display:block;font-size:14px;font-weight:800;margin:0 0 4px}.shr .site input{display:block;width:100%;border:2px solid var(--rule);border-radius:8px;background:var(--field);color:var(--ink);padding:8px 11px;outline:none}.shr .site input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--focus)}' +
-    '.shr .site p{font-size:14px;color:var(--muted);margin:8px 0 0}.shr .dl{border:0;background:none;padding:0;color:var(--accent);font-weight:800;cursor:pointer;text-decoration:underline}' +
     '.shr .wa{background:#e2f7cb;color:#111b21;border-radius:10px 10px 2px 10px;padding:10px 14px;margin:14px 0 10px;font-size:15px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}.shr .wa u{color:#027eb5}' +
     ':root[data-theme=dark] .shr .wa{background:#144d37;color:#e9edef}:root[data-theme=dark] .shr .wa u{color:#6cc7f0}' +
-    '.shr .st{font-size:14px;color:var(--muted);margin:0 0 16px}.shr .st.warn{color:var(--no);background:var(--no-soft);border-radius:8px;padding:9px 12px}.shr .st b{font-weight:800}' +
+    '.shr .st{font-size:14px;color:var(--muted);margin:0 0 16px}.shr .st.warn{color:var(--no);background:var(--no-soft);border-radius:8px;padding:9px 12px}.shr .tr-out{font-size:14px;color:var(--muted);margin:0 0 6px}' +
     '.shr .gos{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.shr .gos .btn:disabled{opacity:.45;cursor:not-allowed}.shr .gos .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--rule);box-shadow:none}.shr .gos .btn.ghost:hover:not(:disabled){border-color:var(--accent)}.shr .ok{color:var(--ok);font-weight:800;font-size:14.5px}';
   var dlg = null, cur = null, inside = '', seq = 0, busy = false;
   function q(s) { return dlg.querySelector(s); }
-  function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
-  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function site() {                           // the folder where the teacher uploads homework, always ending in "/"
-    var s = q('#shr-site').value.trim(); if (!s) return '';
-    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
-    s = s.replace(/[?#].*$/, '').replace(/\/[^\/]*\.html?$/i, '/');
-    if (!/^https?:\/\/[^\/\s]+\.[^\/\s]+/i.test(s) || /\s/.test(s)) return '';
-    return s.replace(/\/*$/, '/');
-  }
-  function way() { return q('[name=shr-way]:checked').value; }
-  function link() { return way() === 'site' ? (site() ? site() + encodeURIComponent(cur.file) : '') : inside; }
   function message(l) {
     var o = cur.o, es = o.lang === 'es', who = plain(o.teacher);
     return '📝 *' + heading(o) + '*\n' + (who ? (es ? 'De ' : 'From ') + who + '\n' : '') + '\n' + (es ? 'Abrila acá:' : 'Open it here:') + '\n' + l;
@@ -2607,19 +2627,15 @@ window.HRShare = (function () {
     return out;
   }
   function draw() {
-    var s = way() === 'site', l = link(), st = q('.st'), warn = '', files = localFiles(cur.o.text), n = l.length.toLocaleString('en');
-    q('.site').hidden = !s; q('.ok').textContent = '';
-    if (s) {
-      q('.fn').textContent = cur.file;
-      if (!l) st.textContent = q('#shr-site').value.trim() ? 'This doesn’t look like a web address.' : 'Type the address of your folder. The page remembers it.';
-      else if (files.length) st.textContent = 'Upload these files to the same folder too: ' + files.join(', ') + '.';
-      else st.textContent = 'The link works once the file is in that folder.';
-    } else if (!can()) warn = 'This browser is too old to make these links. Update it, or put the homework on your site.';
+    var l = inside, st = q('.st'), warn = '', files = localFiles(cur.o.text), n = l.length.toLocaleString('en');
+    q('.ok').textContent = '';
+    q('.tr-out').hidden = !cur.cut;
+    if (!can()) warn = 'This browser is too old to make these links. Update it and try again.';
     else if (busy) st.textContent = 'Making the link…';
     else if (!l) warn = 'The link couldn’t be made. Close this box and try again.';
-    else if (files.length) warn = 'This homework uses files that won’t load from this link: ' + files.join(', ') + '. Put the homework and the files on your site instead.';
-    else if (l.length > LONG) warn = 'This link has ' + n + ' characters. It fills the chat, and WhatsApp may not let students tap it. Try it on yourself first, or put the homework on your site for a short link.';
-    else st.textContent = 'This link has ' + n + ' characters. The whole homework is inside it.';
+    else if (files.length) warn = 'These files won’t load from this link: ' + files.join(', ') + '.';
+    else if (l.length > LONG) warn = 'This link is very long (' + n + ' characters), and WhatsApp may not let students tap it. ' + cur.fewer + ' and try again.';
+    else st.textContent = 'This link has ' + n + ' characters. The homework is inside it.';
     if (warn) st.textContent = warn;
     st.classList.toggle('warn', !!warn);
     var shown = l.length > 90 ? l.slice(0, 84) + '…' : l;
@@ -2629,7 +2645,7 @@ window.HRShare = (function () {
   function copy(t, what) {
     function done() {
       q('.ok').textContent = what;
-      if (way() === 'in' && cur.copied) cur.copied();
+      if (cur.copied && !cur.cut) cur.copied();
     }
     function byHand() {
       var ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; dlg.appendChild(ta); ta.select();
@@ -2642,27 +2658,18 @@ window.HRShare = (function () {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     dlg = document.createElement('dialog'); dlg.className = 'shr'; dlg.setAttribute('aria-labelledby', 'shr-t');
     dlg.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h2 id="shr-t">Share a link</h2>' +
-      '<label class="way"><input type="radio" name="shr-way" value="in" checked><span><b>The homework inside the link</b><small>Nothing to upload. Best for short homework.</small></span></label>' +
-      '<label class="way"><input type="radio" name="shr-way" value="site"><span><b>The homework on your site</b><small>A short link. Best for long homework, and for your own audio and pictures.</small></span></label>' +
-      '<div class="site" hidden><label for="shr-site">The folder where you upload homework</label><input type="text" id="shr-site" inputmode="url" placeholder="https://yourname.neocities.org/homework/" autocomplete="off" autocapitalize="off" spellcheck="false">' +
-      '<p>Upload <b class="fn"></b> there. <button type="button" class="dl">Download the file</button></p></div>' +
-      '<div class="wa" aria-label="WhatsApp message"></div><p class="st" aria-live="polite"></p>' +
+      '<div class="wa" aria-label="WhatsApp message"></div><p class="tr-out" hidden>To keep the link short, the transcripts are left out. The downloaded file has them.</p><p class="st" aria-live="polite"></p>' +
       '<div class="gos"><button type="button" class="btn c-wa">Copy for WhatsApp</button><button type="button" class="btn ghost c-l">Copy link</button><span class="ok" aria-live="polite"></span></div>';
     document.body.appendChild(dlg);
-    q('#shr-site').value = get('hr-site');
-    if (get('hr-way') === 'site') q('[value=site]').checked = true;
-    dlg.addEventListener('change', function (e) { if (e.target.name === 'shr-way') { set('hr-way', way()); draw(); if (way() === 'site' && !site()) q('#shr-site').focus(); } });
-    q('#shr-site').addEventListener('input', function () { set('hr-site', this.value.trim()); draw(); });
     q('.x').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('mousedown', function (e) { if (e.target === dlg) { var r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); } });
-    q('.c-l').addEventListener('click', function () { copy(link(), 'Link copied.'); });
-    q('.c-wa').addEventListener('click', function () { copy(message(link()), 'Copied. Paste it into the chat.'); });
-    q('.dl').addEventListener('click', function () { cur.download(); });
+    q('.c-l').addEventListener('click', function () { copy(inside, 'Link copied.'); });
+    q('.c-wa').addEventListener('click', function () { copy(message(inside), 'Copied. Paste it into the chat.'); });
   }
-  // x: { o: the homework, file: its file name, download: makes the file, copied: called when a link with the homework inside is copied }
+  // x: { o: the homework, fewer: what to do when the link is too long, copied: called when a link with the complete homework is copied }
   function open(x) {
     if (!dlg) build();
-    cur = x; inside = ''; busy = can(); var me = ++seq;
+    cur = x; cur.cut = trim(x.o.text) !== x.o.text; inside = ''; busy = can(); var me = ++seq;
     draw(); dlg.showModal();
     if (busy) pack(x.o).then(function (s) { if (me === seq) { inside = ONLINE + '#' + s; busy = false; draw(); } }, function () { if (me === seq) { busy = false; draw(); } });
   }
@@ -3406,7 +3413,7 @@ window.HRShare = (function () {
   }
   function share(o) {
     o.teacher = teacherName();
-    HRShare.open({ o: o, file: fileName(o), download: function () { download(o); } });
+    HRShare.open({ o: o, fewer: 'Choose fewer exercises' });
   }
   // The editor opens a homework link by asking this page, in a hidden frame, for the homework file.
   if (window.parent !== window) {
