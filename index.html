@@ -211,6 +211,7 @@ details.prompt pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,
 .ver{font-size:12px;color:var(--muted)}
 .credit{font-size:12px;color:var(--hd-muted);text-align:center;margin:6px 0 0;opacity:.85}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef" data-domains="jeronimov.org,www.jeronimov.org,jeronimovis.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body>
 <div class="top"><div class="top-in">
@@ -3364,6 +3365,7 @@ window.HRShare = (function () {
     var blob = new Blob([homeworkHtml(o)], { type: 'text/html' }), a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = fileName(o);
     document.body.appendChild(a); a.click(); a.remove();
+    window.umami?.track('homework-export');
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
   function preview(o) {
@@ -3391,6 +3393,7 @@ window.HRShare = (function () {
     hideNotes(); var me = noteN;
     o.teacher = teacherName();
     HRShare.copy(o, 'Choose fewer exercises').then(function (r) {
+      if (r.ok) window.umami?.track('homework-link');
       if (me !== noteN) return;
       $(note).innerHTML = (r.text ? '<p>' + esc(r.text) + '</p>' : '') + (r.warn ? '<p class="warn">' + esc(r.warn) + '</p>' : '');
       $(note).hidden = false;

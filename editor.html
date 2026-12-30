@@ -250,6 +250,7 @@ mark.gap{background:var(--accent-soft);color:var(--accent);font-weight:700;borde
 #toast{position:fixed;left:50%;bottom:22px;width:max-content;max-width:min(560px,calc(100vw - 24px));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);border-radius:10px;padding:10px 16px;font-size:15px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);display:flex;gap:14px;align-items:center}
 #toast button{border:0;background:none;color:var(--accent-soft);font-weight:800;cursor:pointer;text-decoration:underline}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3b6162e0-f244-4a9e-94c4-9623dac773ef" data-domains="jeronimov.org,www.jeronimov.org,jeronimovis.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -956,7 +957,7 @@ window.HRShare = (function () {
         else if (e.data.type === 'hr-built' && typeof e.data.html === 'string') { end(); ok(e.data); }
       }
       window.addEventListener('message', on);
-      fr.hidden = true; fr.src = 'index.html'; document.body.appendChild(fr);
+      fr.hidden = true; fr.name = 'umami.disabled'; fr.src = 'index.html'; document.body.appendChild(fr);
     });
   }
   function openLink(txt) {
@@ -1016,6 +1017,7 @@ window.HRShare = (function () {
     if (openTok) closeEditor();
     var now = state();
     HRShare.copy(current(), 'Delete an exercise').then(function (r) {
+      if (r.ok) window.umami?.track('homework-link');
       if (r.ok && r.whole) { savedState = now; updateBar(); }     // without the transcripts, the homework still has to be saved
       toast((r.text + ' ' + r.warn).trim(), false, r.warn ? 12000 : 7000);
     });
@@ -1023,7 +1025,7 @@ window.HRShare = (function () {
   function save() {
     if (!doc) return;
     if (openTok) closeEditor();
-    var html = output(), done = function (n) { savedState = state(); updateBar(); toast('Saved: ' + n); };
+    var html = output(), done = function (n) { savedState = state(); updateBar(); toast('Saved: ' + n); window.umami?.track('homework-export'); };
     function download() {
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = fileName;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
